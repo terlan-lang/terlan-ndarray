@@ -32,12 +32,12 @@ struct NegativeCase {
 }.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[ndarray.package]: ", message));
+    let _printed = eprintln(("error[ndarray.package]: ").append(message));
     false.
 
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
@@ -58,7 +58,7 @@ run_command(
             .with_environment(environment)
             .with_timeout_ms(1_800_000)
             .with_output_limit_bytes(16_777_216);
-    case Process.run(command) {
+    case command.run() {
         Err(reason) -> Err(String.concat(["cannot run `", reason.program, "`: ", reason.message]));
         Ok(output) ->
             if {
@@ -85,7 +85,7 @@ run_with_stdin(
             .with_stdin(stdin)
             .with_timeout_ms(1_800_000)
             .with_output_limit_bytes(16_777_216);
-    case Process.run(command) {
+    case command.run() {
         Err(reason) -> Err(String.concat(["cannot run `", reason.program, "`: ", reason.message]));
         Ok(output) ->
             if {
@@ -123,7 +123,7 @@ read_json(path: String): Result[Json, String] ->
         Ok(source) <- File.read_text(path);
         Ok(value) <- Json.parse(source)
     } else {
-        _ -> Err(String.append("cannot parse JSON: ", path))
+        _ -> Err(("cannot parse JSON: ").append(path))
     };
     Ok(value).
 
@@ -135,7 +135,7 @@ hash_file(path: String): Result[String, String] ->
 
 json_member(value: Json, key: String): Result[Json, String] ->
     case value.get(key) {
-        Err(_reason) -> Err(String.append("missing JSON member: ", key));
+        Err(_reason) -> Err(("missing JSON member: ").append(key));
         Ok(member) -> Ok(member)
     }.
 
@@ -144,7 +144,7 @@ json_string(value: Json, key: String): Result[String, String] ->
         Ok(member) <- json_member(value, key);
         Ok(text) <- member.as_string()
     } else {
-        _ -> Err(String.append("invalid JSON string member: ", key))
+        _ -> Err(("invalid JSON string member: ").append(key))
     };
     Ok(text).
 
@@ -153,8 +153,8 @@ nonempty_words(values: List[String], output: List[String]): List[String] ->
         [] -> output;
         [value | rest] ->
             if {
-                String.trim(value) == "" -> nonempty_words(rest, output);
-                true -> nonempty_words(rest, concat(output, [String.trim(value)]))
+                value.trim() == "" -> nonempty_words(rest, output);
+                true -> nonempty_words(rest, output.concat([value.trim()]))
             }
     }.
 
@@ -164,15 +164,12 @@ external_header_flags(values: List[String], output: List[String]): List[String] 
         [value | rest] ->
             external_header_flags(
                 rest,
-                concat(
-                    output,
-                    [
+                output.concat([
                         if {
-                            String.starts_with(value, "-I") -> String.replace(value, "-I", "-isystem");
+                            value.starts_with("-I") -> value.replace("-I", "-isystem");
                             true -> value
                         },
-                    ],
-                ),
+                    ],),
             )
     }.
 
@@ -200,7 +197,7 @@ let root =
         child(
             child(child(base, "openblas"), revision),
             String.concat(
-                [String.lowercase(host.architecture), "-", String.lowercase(host.operating_system)],
+                [host.architecture.lowercase(), "-", host.operating_system.lowercase()],
             ),
         ),
         "install",
@@ -227,7 +224,7 @@ case run_command(
         Ok(
             NativeProvider(
                 environment = environment,
-                flags = external_header_flags(nonempty_words(String.split(output.stdout, " "), []), []),
+                flags = external_header_flags(nonempty_words(output.stdout.split(" "), []), []),
                 revision = revision,
             ),
         )
@@ -283,15 +280,15 @@ check_helper_lifecycle(
             let mismatch = Base64.encode("handle_type_mismatch");
             let handle_type = Base64.encode("ndarray.Array.Array");
             if {
-                not String.contains(stdout, "reply 1 1 ok_handle") -> Err(stdout);
-                not String.contains(stdout, "reply 2 1 ok_unit") -> Err(stdout);
-                not String.contains(stdout, String.concat(["reply 3 1 err ", stale])) -> Err(stdout);
-                not String.contains(stdout, "reply 4 1 ok_handle") -> Err(stdout);
-                not String.contains(stdout, String.concat([" 1 2 ", handle_type])) -> Err(stdout);
-                not String.contains(stdout, String.concat(["reply 5 1 err ", stale])) -> Err(stdout);
-                not String.contains(stdout, String.concat(["reply 6 1 err ", mismatch])) -> Err(stdout);
-                not String.contains(stdout, "reply 7 1 ok_unit") -> Err(stdout);
-                not String.contains(stdout, "reply 8 1 ok_int 0") -> Err(stdout);
+                not stdout.contains("reply 1 1 ok_handle") -> Err(stdout);
+                not stdout.contains("reply 2 1 ok_unit") -> Err(stdout);
+                not stdout.contains(String.concat(["reply 3 1 err ", stale])) -> Err(stdout);
+                not stdout.contains("reply 4 1 ok_handle") -> Err(stdout);
+                not stdout.contains(String.concat([" 1 2 ", handle_type])) -> Err(stdout);
+                not stdout.contains(String.concat(["reply 5 1 err ", stale])) -> Err(stdout);
+                not stdout.contains(String.concat(["reply 6 1 err ", mismatch])) -> Err(stdout);
+                not stdout.contains("reply 7 1 ok_unit") -> Err(stdout);
+                not stdout.contains("reply 8 1 ok_int 0") -> Err(stdout);
                 true -> Ok(
                     Json.object()
                         .put("double_disposal", Json.string("passed"))
@@ -314,7 +311,7 @@ string_array(value: Json, index: Int, output: List[String]): Result[List[String]
                     Ok(item) ->
                         case item.as_string() {
                             Err(_reason) -> Err("JSON array item is not a string");
-                            Ok(text) -> string_array(value, index + 1, concat(output, [text]))
+                            Ok(text) -> string_array(value, index + 1, output.concat([text]))
                         }
                 }
             }
@@ -323,7 +320,7 @@ string_array(value: Json, index: Int, output: List[String]): Result[List[String]
 prefix_paths(values: List[String], root: String, output: List[String]): List[String] ->
     case values {
         [] -> output;
-        [value | rest] -> prefix_paths(rest, root, concat(output, [child(root, value)]))
+        [value | rest] -> prefix_paths(rest, root, output.concat([child(root, value)]))
     }.
 
 native_sources(repository: String): Result[List[String], String] ->
@@ -378,22 +375,10 @@ compile_native_test(
             Some(value) -> value;
             None -> "cc"
         };
-    let binary = child(temporary, String.concat([prefix, String.replace(test, ".c", "")]));
+    let binary = child(temporary, String.concat([prefix, test.replace(".c", "")]));
     case run_command(
         compiler,
-        concat(
-            ["-std=c11", "-Wall", "-Wextra", "-Wpedantic", "-Werror"],
-            concat(
-                extra_flags,
-                concat(
-                    sources,
-                    concat(
-                        [child(child(repository, "tests"), test), "-lm"],
-                        concat(provider_flags, ["-o", binary]),
-                    ),
-                ),
-            ),
-        ),
+        (["-std=c11", "-Wall", "-Wextra", "-Wpedantic", "-Werror"]).concat(extra_flags.concat(sources.concat(([child(child(repository, "tests"), test), "-lm"]).concat(provider_flags.concat(["-o", binary]),),),),),
         repository,
         environment,
         true,
@@ -421,16 +406,13 @@ run_sanitized_tests(
             );
         [test | rest] ->
             let environment =
-                concat(
-                    provider.environment,
-                    [
+                provider.environment.concat([
                         Process.environment_entry("ASAN_OPTIONS", "detect_leaks=1:halt_on_error=1"),
                         Process.environment_entry(
                             "UBSAN_OPTIONS",
                             "halt_on_error=1:print_stacktrace=1",
                         ),
-                    ],
-                );
+                    ],);
             when {
                 Ok(binary) <-
                     compile_native_test(
@@ -507,7 +489,7 @@ tooling(
                     .with_environment(provider.environment)
                     .with_timeout_ms(1_800_000)
                     .with_output_limit_bytes(16_777_216);
-            case Process.run(version) {
+            case version.run() {
                 Err(reason) ->
                     if {
                         reason.code == SpawnFailed -> Ok(
@@ -643,7 +625,7 @@ run_negative_consumers(
                             "--target",
                             "terlan-vm",
                             "--out-dir",
-                            child(temporary, String.append("negative-", test_case.name)),
+                            child(temporary, ("negative-").append(test_case.name)),
                         ],
                         temporary,
                         environment,
@@ -657,8 +639,8 @@ run_negative_consumers(
             };
             (let observed = diagnostic(output);
 if {
-    not String.contains(observed, test_case.code)
-        or not String.contains(observed, test_case.operation) -> Err(
+    not observed.contains(test_case.code)
+        or not observed.contains(test_case.operation) -> Err(
         String.concat(
             ["negative consumer `", test_case.name, "` returned unexpected diagnostics: ", observed],
         ),
@@ -717,7 +699,7 @@ fresh_consumer(
                         "[dependencies]\nndarray = { git = \"",
                         package,
                         "\", rev = \"",
-                        String.trim(revision_output.stdout),
+                        revision_output.stdout.trim(),
                         "\" }\n",
                     ],
                 ),
@@ -747,11 +729,11 @@ fresh_consumer(
                     true,
                 )
         } else {
-            Err(reason) -> Err(String.append("fresh consumer execution failed: ", reason))
+            Err(reason) -> Err(("fresh consumer execution failed: ").append(reason))
         };
         if {
-            not String.contains(output.stdout, "NDARRAY_PACKAGE_CONSUMER_OK")
-                or String.contains(output.stdout, "NDARRAY_PACKAGE_CONSUMER_FAILED") -> Err(output.stdout);
+            not output.stdout.contains("NDARRAY_PACKAGE_CONSUMER_OK")
+                or output.stdout.contains("NDARRAY_PACKAGE_CONSUMER_FAILED") -> Err(output.stdout);
             true -> case run_negative_consumers(
                 negative_cases(),
                 source,
@@ -774,9 +756,9 @@ fresh_consumer(
     }.
 
 write_report(path: String, value: Json): Result[Unit, String] ->
-    case Json.stringify_pretty(value) {
+    case value.stringify_pretty() {
         Err(reason) -> Err(reason.message);
-        Ok(source) -> write_file(path, String.append(source, "\n"))
+        Ok(source) -> write_file(path, source.append("\n"))
     }.
 
 operations(): Json ->
@@ -846,7 +828,7 @@ prepare_helper(
         Some(helper) ->
             if {
                 File.exists(helper) -> Ok(helper);
-                true -> Err(String.append("configured package helper does not exist: ", helper))
+                true -> Err(("configured package helper does not exist: ").append(helper))
             };
         None ->
             let helper = child(target, "debug/native-boundary-helper");
@@ -861,7 +843,7 @@ prepare_helper(
                     "native-boundary-helper",
                 ],
                 repository,
-                concat(environment, [Process.environment_entry("CARGO_TARGET_DIR", target)]),
+                environment.concat([Process.environment_entry("CARGO_TARGET_DIR", target)]),
                 true,
             ) {
                 Err(reason) -> Err(reason);
@@ -882,31 +864,25 @@ workflow(repository: String, terlc: String, temporary: String): Result[Unit, Str
                 terlc,
                 ["run", child(repository, "scripts/CheckTerlanTests.terls"), "--", "--terlc", terlc],
                 repository,
-                concat(
-                    provider.environment,
-                    [
+                provider.environment.concat([
                         Process.environment_entry(
                             "TERLAN_NDARRAY_NATIVE_BOUNDARY_HELPER_PATH",
                             helper,
                         ),
-                    ],
-                ),
+                    ],),
                 true,
             )
     } else {
         Err(reason) -> Err(reason)
     };
     if {
-        not String.contains(test_output.stdout, "terlan-ndarray Terlan tests passed: 109") -> Err(test_output.stdout);
+        not test_output.stdout.contains("terlan-ndarray Terlan tests passed: 109") -> Err(test_output.stdout);
         true -> let environment =
-            concat(
-                provider.environment,
-                [
+            provider.environment.concat([
                     Process.environment_entry("CARGO_NET_OFFLINE", "true"),
                     Process.environment_entry("CARGO_TARGET_DIR", target),
                     Process.environment_entry("TERLAN_NDARRAY_NATIVE_BOUNDARY_HELPER_PATH", helper),
-                ],
-            );
+                ],);
         when {
             Ok(consumer) <- fresh_consumer(generated, terlc, temporary, environment);
             Ok(tooling) <- tooling(sources, provider, repository, temporary);
@@ -927,7 +903,7 @@ execute(terlc_argument: String): Bool ->
     let repository = Environment.current_directory();
     let terlc =
         if {
-            String.starts_with(terlc_argument, "/") -> terlc_argument;
+            terlc_argument.starts_with("/") -> terlc_argument;
             true -> child(repository, terlc_argument)
         };
     case Directory.create_temporary("terlan_ndarray_package_") {

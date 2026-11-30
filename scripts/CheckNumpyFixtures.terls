@@ -16,7 +16,7 @@ import type std.core.Option.
 import type std.system.Process.{Command, Output}.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[ndarray.numpy_fixture]: ", message));
+    let _printed = eprintln(("error[ndarray.numpy_fixture]: ").append(message));
     false.
 
 fixture_valid(path: String, digest: String): Bool ->
@@ -37,19 +37,10 @@ fixture_valid(path: String, digest: String): Bool ->
         and case_count > 0.
 
 command(program: String, arguments: List[String]): Command ->
-    Process.with_output_limit_bytes(
-        Process.with_timeout_ms(
-            Process.with_working_directory(
-                Process.with_arguments(Process.command(program), arguments),
-                Environment.current_directory(),
-            ),
-            120_000,
-        ),
-        8_388_608,
-    ).
+    ((((Process.command(program)).with_arguments(arguments)).with_working_directory(Environment.current_directory(),)).with_timeout_ms(120_000,)).with_output_limit_bytes(8_388_608,).
 
 run(program: String, arguments: List[String]): Option[Output] ->
-    case Process.run(command(program, arguments)) {
+    case (command(program, arguments)).run() {
         Ok(output) -> Some(output);
         Err(reason) ->
             let _reported = failure(reason.message);
@@ -105,7 +96,7 @@ nd15(): Bool ->
                             binary,
                         ],
                     );
-                let executed = built and successful(binary, List.new[String]());
+                let executed = built and successful(binary, List[String]());
                 let _removed = Directory.remove_all(root);
                 if {
                     executed -> let _printed = println("terlan-ndarray NumPy 1.21.5 ND15 fixtures passed");
@@ -123,11 +114,11 @@ nd18_markers(): Bool ->
     } else {
         _ -> false
     };
-    String.contains(polynomial, "numpy_power_polynomial_arithmetic_matches_degree_first_loops")
-        and String.contains(polynomial_fit, "polyfit")
-        and String.contains(polynomial, "polyroots")
-        and String.contains(algebra, "tensordot")
-        and String.contains(algebra, "einsum").
+    polynomial.contains("numpy_power_polynomial_arithmetic_matches_degree_first_loops")
+        and polynomial_fit.contains("polyfit")
+        and polynomial.contains("polyroots")
+        and algebra.contains("tensordot")
+        and algebra.contains("einsum").
 
 nd18(): Bool ->
     if {

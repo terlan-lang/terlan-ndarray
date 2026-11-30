@@ -22,12 +22,12 @@ struct Inputs {
 }.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[ndarray.closure]: ", message));
+    let _printed = eprintln(("error[ndarray.closure]: ").append(message));
     false.
 
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
@@ -71,7 +71,7 @@ passed_integer_report(path: String, schema: Int): Option[Json] ->
 contains_all(source: String, markers: List[String]): Bool ->
     case markers {
         [] -> true;
-        [marker | rest] -> String.contains(source, marker) and contains_all(source, rest)
+        [marker | rest] -> source.contains(marker) and contains_all(source, rest)
     }.
 
 requires(path: String, markers: List[String]): Bool ->
@@ -96,7 +96,7 @@ integration_contracts_valid(contracts: Json): Bool ->
 
 opencv_cuda_enabled(repository: String): Bool ->
     case File.read_text(child(repository, "upstream/build/CMakeCache.txt")) {
-        Ok(source) -> String.contains(source, "WITH_CUDA:BOOL=ON");
+        Ok(source) -> source.contains("WITH_CUDA:BOOL=ON");
         Err(_reason) -> false
     }.
 
@@ -230,8 +230,8 @@ if {
     let _packages = output.put("package_content", packages);
     let _schema = output.put("schema", Json.string("terlan.ndarray.feature-complete-report.v1"));
     let _status = output.put("status", Json.string("passed"));
-    case Json.stringify_pretty(output) {
-        Ok(rendered) -> Some(String.append(rendered, "\n"));
+    case output.stringify_pretty() {
+        Ok(rendered) -> Some(rendered.append("\n"));
         Err(_reason) -> None
     }
 }).

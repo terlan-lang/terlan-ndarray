@@ -244,3 +244,14 @@ pub linspace_arrays_are_broadcast_complex_axis_and_retstep_compatible(): Bool ->
     dispose(stop);
     dispose(start);
     valid and live_count() == 0.
+
+
+/** Exercises native receiver dispatch and explicit ownership disposal. */
+@test
+pub receiver_methods_preserve_owned_array_results(): Bool ->
+    let values = from_ints([2, 4], [2]);
+    let doubled = values.add(values);
+    values.dispose();
+    let valid = doubled.shape() == [2] and doubled.to_ints() == [4, 8];
+    doubled.dispose();
+    valid and live_count() == 0.

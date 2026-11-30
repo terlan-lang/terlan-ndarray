@@ -1864,7 +1864,7 @@ block_leaf_layout(values: List[Array]): List[Int] ->
  * Prefix-encodes one list of array leaves.
  */
 block_array_list_layout(values: List[Array]): List[Int] ->
-    [length(values) | block_leaf_layout(values)].
+    [values.length() | block_leaf_layout(values)].
 
 /**
  * Flattens rows in source order.
@@ -1872,7 +1872,7 @@ block_array_list_layout(values: List[Array]): List[Int] ->
 block_flatten_rows(rows: List[List[Array]]): List[Array] ->
     case rows {
         [] -> [];
-        [first | rest] -> concat(first, block_flatten_rows(rest))
+        [first | rest] -> first.concat(block_flatten_rows(rest))
     }.
 
 /**
@@ -1881,14 +1881,14 @@ block_flatten_rows(rows: List[List[Array]]): List[Array] ->
 block_rows_layout(rows: List[List[Array]]): List[Int] ->
     case rows {
         [] -> [];
-        [first | rest] -> concat(block_array_list_layout(first), block_rows_layout(rest))
+        [first | rest] -> (block_array_list_layout(first)).concat(block_rows_layout(rest))
     }.
 
 /**
  * Prefix-encodes one list of rows.
  */
 block_matrix_layout(rows: List[List[Array]]): List[Int] ->
-    [length(rows) | block_rows_layout(rows)].
+    [rows.length() | block_rows_layout(rows)].
 
 /**
  * Flattens planes in source order.
@@ -1896,7 +1896,7 @@ block_matrix_layout(rows: List[List[Array]]): List[Int] ->
 block_flatten_planes(planes: List[List[List[Array]]]): List[Array] ->
     case planes {
         [] -> [];
-        [first | rest] -> concat(block_flatten_rows(first), block_flatten_planes(rest))
+        [first | rest] -> (block_flatten_rows(first)).concat(block_flatten_planes(rest))
     }.
 
 /**
@@ -1905,7 +1905,7 @@ block_flatten_planes(planes: List[List[List[Array]]]): List[Array] ->
 block_planes_layout(planes: List[List[List[Array]]]): List[Int] ->
     case planes {
         [] -> [];
-        [first | rest] -> concat(block_matrix_layout(first), block_planes_layout(rest))
+        [first | rest] -> (block_matrix_layout(first)).concat(block_planes_layout(rest))
     }.
 
 /**
@@ -1930,7 +1930,7 @@ pub block(rows: List[List[Array]]): Array ->
  * Assembles a three-level block tree.
  */
 pub block(planes: List[List[List[Array]]]): Array ->
-    block_native(block_flatten_planes(planes), [length(planes) | block_planes_layout(planes)]).
+    block_native(block_flatten_planes(planes), [planes.length() | block_planes_layout(planes)]).
 
 /**
  * Assembles an arbitrary-depth block tree from leaves and validated prefix tokens.
@@ -2067,7 +2067,7 @@ histogramdd_edge_dtypes(edges: List[Array]): List[Int] ->
  * Builds a multidimensional histogram from one bin count per axis.
  */
 pub histogramdd_bins(samples: Array, bins: List[Int], density: Bool = false): List[Array] ->
-    let bins_array = from_ints(bins, [length(bins)]);
+    let bins_array = from_ints(bins, [bins.length()]);
     let result = histogramdd_bins_array(samples, bins_array, density);
     dispose(bins_array);
     result.
@@ -2082,9 +2082,9 @@ pub histogramdd_range(
     maxima: List[Float],
     density: Bool = false,
 ): List[Array] ->
-    let bins_array = from_ints(bins, [length(bins)]);
-    let minima_array = from_floats(minima, [length(minima)]);
-    let maxima_array = from_floats(maxima, [length(maxima)]);
+    let bins_array = from_ints(bins, [bins.length()]);
+    let minima_array = from_floats(minima, [minima.length()]);
+    let maxima_array = from_floats(maxima, [maxima.length()]);
     let result = histogramdd_range_arrays(samples, bins_array, minima_array, maxima_array, density);
     dispose(maxima_array);
     dispose(minima_array);
@@ -2098,8 +2098,8 @@ pub histogramdd_edges(samples: Array, edges: List[Array], density: Bool = false)
     let offset_values = histogramdd_edge_offsets(edges, 0);
     let dtype_values = histogramdd_edge_dtypes(edges);
     let packed = concatenate(edges, 0);
-    let offsets = from_ints(offset_values, [length(offset_values)]);
-    let dtypes = from_ints(dtype_values, [length(dtype_values)]);
+    let offsets = from_ints(offset_values, [offset_values.length()]);
+    let dtypes = from_ints(dtype_values, [dtype_values.length()]);
     let result = histogramdd_edges_packed(samples, packed, offsets, dtypes, density);
     dispose(dtypes);
     dispose(offsets);
@@ -2115,7 +2115,7 @@ pub histogramdd_weighted_bins(
     bins: List[Int],
     density: Bool = false,
 ): List[Array] ->
-    let bins_array = from_ints(bins, [length(bins)]);
+    let bins_array = from_ints(bins, [bins.length()]);
     let result = histogramdd_weighted_bins_array(samples, weights, bins_array, density);
     dispose(bins_array);
     result.
@@ -2131,9 +2131,9 @@ pub histogramdd_weighted_range(
     maxima: List[Float],
     density: Bool = false,
 ): List[Array] ->
-    let bins_array = from_ints(bins, [length(bins)]);
-    let minima_array = from_floats(minima, [length(minima)]);
-    let maxima_array = from_floats(maxima, [length(maxima)]);
+    let bins_array = from_ints(bins, [bins.length()]);
+    let minima_array = from_floats(minima, [minima.length()]);
+    let maxima_array = from_floats(maxima, [maxima.length()]);
     let result =
         histogramdd_weighted_range_arrays(
             samples,
@@ -2160,8 +2160,8 @@ pub histogramdd_weighted_edges(
     let offset_values = histogramdd_edge_offsets(edges, 0);
     let dtype_values = histogramdd_edge_dtypes(edges);
     let packed = concatenate(edges, 0);
-    let offsets = from_ints(offset_values, [length(offset_values)]);
-    let dtypes = from_ints(dtype_values, [length(dtype_values)]);
+    let offsets = from_ints(offset_values, [offset_values.length()]);
+    let dtypes = from_ints(dtype_values, [dtype_values.length()]);
     let result = histogramdd_weighted_edges_packed(samples, weights, packed, offsets, dtypes, density);
     dispose(dtypes);
     dispose(offsets);

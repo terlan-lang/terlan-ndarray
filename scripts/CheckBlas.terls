@@ -40,12 +40,12 @@ struct BenchmarkRow {
 }.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[ndarray.blas]: ", message));
+    let _printed = eprintln(("error[ndarray.blas]: ").append(message));
     false.
 
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
@@ -84,7 +84,7 @@ run_command(
             .with_environment(environment)
             .with_timeout_ms(1_200_000)
             .with_output_limit_bytes(16_777_216);
-    case Process.run(command) {
+    case command.run() {
         Err(reason) -> Err(reason.message);
         Ok(output) ->
             if {
@@ -101,9 +101,9 @@ run_command(
 json_string_member(value: Json, key: String): Result[String, String] ->
     when {
         Ok(member) <- value.get(key);
-        Ok(text) <- Json.as_string(member)
+        Ok(text) <- member.as_string()
     } else {
-        _ -> Err(String.append("missing JSON string member: ", key))
+        _ -> Err(("missing JSON string member: ").append(key))
     };
     Ok(text).
 
@@ -141,14 +141,14 @@ let root =
         child(
             child(child(base, "openblas"), revision),
             String.concat(
-                [String.lowercase(host.architecture), "-", String.lowercase(host.operating_system)],
+                [host.architecture.lowercase(), "-", host.operating_system.lowercase()],
             ),
         ),
         "install",
     );
 if {
     base == "" -> Err("HOME or TERLAN_NDARRAY_NATIVE_CACHE is required");
-    not File.exists(child(root, "lib/pkgconfig/openblas.pc")) -> Err(String.append("pinned OpenBLAS cache is missing: ", root));
+    not File.exists(child(root, "lib/pkgconfig/openblas.pc")) -> Err(("pinned OpenBLAS cache is missing: ").append(root));
     true -> Ok({root, revision, digest})
 }).
 
@@ -168,8 +168,8 @@ nonempty_words(values: List[String], output: List[String]): List[String] ->
         [] -> output;
         [value | rest] ->
             if {
-                String.trim(value) == "" -> nonempty_words(rest, output);
-                true -> nonempty_words(rest, concat(output, [String.trim(value)]))
+                value.trim() == "" -> nonempty_words(rest, output);
+                true -> nonempty_words(rest, output.concat([value.trim()]))
             }
     }.
 
@@ -179,15 +179,12 @@ external_header_flags(values: List[String], output: List[String]): List[String] 
         [value | rest] ->
             external_header_flags(
                 rest,
-                concat(
-                    output,
-                    [
+                output.concat([
                         if {
-                            String.starts_with(value, "-I") -> String.replace(value, "-I", "-isystem");
+                            value.starts_with("-I") -> value.replace("-I", "-isystem");
                             true -> value
                         },
-                    ],
-                ),
+                    ],),
             )
     }.
 
@@ -204,7 +201,7 @@ compiler_flags(
     ) {
         Err(reason) -> Err(reason);
         Ok(output) ->
-            Ok(external_header_flags(nonempty_words(String.split(output.stdout, " "), []), []))
+            Ok(external_header_flags(nonempty_words(output.stdout.split(" "), []), []))
     }.
 
 native_sources(repository: String): List[String] ->
@@ -256,13 +253,7 @@ compile_native(
         };
     case run_command(
         compiler,
-        concat(
-            ["-std=c11", "-Wall", "-Wextra", "-Wpedantic", "-Werror"],
-            concat(
-                native_sources(repository),
-                concat([child(repository, source), "-lm"], concat(flags, ["-o", output])),
-            ),
-        ),
+        (["-std=c11", "-Wall", "-Wextra", "-Wpedantic", "-Werror"]).concat((native_sources(repository)).concat(([child(repository, source), "-lm"]).concat(flags.concat(["-o", output])),),),
         repository,
         environment,
         true,
@@ -278,7 +269,7 @@ field(lines: List[String], name: String): Option[String] ->
     case lines {
         [] -> None;
         [line | rest] ->
-            case String.split_once(line, "=") {
+            case line.split_once("=") {
                 Some({key, value}) where key == name -> Some(value);
                 _ -> field(rest, name)
             }
@@ -320,19 +311,16 @@ inspect_provider(
         Ok(_compiled) <-
             run_command(
                 compiler,
-                concat(
-                    ["-std=c11", "-Wall", "-Wextra", "-Werror", source],
-                    concat(flags, ["-o", executable]),
-                ),
+                (["-std=c11", "-Wall", "-Wextra", "-Werror", source]).concat(flags.concat(["-o", executable]),),
                 repository,
                 environment,
                 true,
             );
         Ok(probe_output) <- run_command(executable, [], repository, environment, true);
-        Some(integer_bits) <- parse_int(field(String.split(probe_output.stdout, "\n"), "integer_bits"));
-        Some(config) <- field(String.split(probe_output.stdout, "\n"), "config");
-        Some(core) <- field(String.split(probe_output.stdout, "\n"), "core");
-        Some(parallel_mode) <- parse_int(field(String.split(probe_output.stdout, "\n"), "parallel"));
+        Some(integer_bits) <- parse_int(field(probe_output.stdout.split("\n"), "integer_bits"));
+        Some(config) <- field(probe_output.stdout.split("\n"), "config");
+        Some(core) <- field(probe_output.stdout.split("\n"), "core");
+        Some(parallel_mode) <- parse_int(field(probe_output.stdout.split("\n"), "parallel"));
         Ok(library_sha256) <- Hash.sha256_file(child(root, "lib/libopenblas.a"))
     } else {
         _ -> Err("OpenBLAS provider probe failed")
@@ -340,7 +328,7 @@ inspect_provider(
     (let host = Platform.current();
 Ok(
     Provider(
-        architecture = String.lowercase(host.architecture),
+        architecture = host.architecture.lowercase(),
         config = config,
         core = core,
         integer_bits = integer_bits,
@@ -348,7 +336,7 @@ Ok(
         parallel_mode = parallel_mode,
         revision = revision,
         source_sha256 = source_sha256,
-        version = String.trim(version_output.stdout),
+        version = version_output.stdout.trim(),
     ),
 )).
 
@@ -360,13 +348,10 @@ adversarial_provider_checks(
 ): Result[Unit, String] ->
     let empty = child(temporary, "empty-pkg-config");
     let missing_environment =
-        concat(
-            environment,
-            [
+        environment.concat([
                 Process.environment_entry("PKG_CONFIG_LIBDIR", empty),
                 Process.environment_entry("PKG_CONFIG_PATH", empty),
-            ],
-        );
+            ],);
     let host = Platform.current();
     when {
         Ok(Unit) <- create_directory(empty);
@@ -391,18 +376,18 @@ adversarial_provider_checks(
     };
     if {
         provider.integer_bits == 64 -> Err("64-bit BLAS integer mismatch was not detected");
-        String.lowercase(host.architecture) == "incompatible-test-architecture" -> Err("incompatible BLAS architecture was not detected");
+        host.architecture.lowercase() == "incompatible-test-architecture" -> Err("incompatible BLAS architecture was not detected");
         true -> Ok(Unit)
     }.
 
 parse_sample(line: String, expected_size: Int): Option[Sample] ->
-    case String.split(line, " ") {
+    case line.split(" ") {
         [size_text, sample_text, elapsed_text, checksum_text] ->
             when {
-                Some({"size", size_value}) <- String.split_once(size_text, "=");
-                Some({"sample", sample_value}) <- String.split_once(sample_text, "=");
-                Some({"elapsed_ns", elapsed_value}) <- String.split_once(elapsed_text, "=");
-                Some({"checksum", checksum}) <- String.split_once(checksum_text, "=");
+                Some({"size", size_value}) <- size_text.split_once("=");
+                Some({"sample", sample_value}) <- sample_text.split_once("=");
+                Some({"elapsed_ns", elapsed_value}) <- elapsed_text.split_once("=");
+                Some({"checksum", checksum}) <- checksum_text.split_once("=");
                 Some(size) <- Int.from_string(size_value);
                 Some(sample) <- Int.from_string(sample_value);
                 Some(elapsed_ns) <- Int.from_string(elapsed_value)
@@ -427,7 +412,7 @@ parse_samples(lines: List[String], size: Int, output: List[Sample]): Option[List
         [line | rest] ->
             case parse_sample(line, size) {
                 None -> None;
-                Some(sample) -> parse_samples(rest, size, concat(output, [sample]))
+                Some(sample) -> parse_samples(rest, size, output.concat([sample]))
             }
     }.
 
@@ -441,16 +426,16 @@ benchmark_rows(
     case sizes {
         [] -> Ok(output);
         [size | rest] ->
-            case run_command(executable, [Int.to_string(size)], repository, environment, true) {
+            case run_command(executable, [size.to_string()], repository, environment, true) {
                 Err(reason) -> Err(reason);
                 Ok(result) ->
-                    case parse_samples(String.split(result.stdout, "\n"), size, []) {
+                    case parse_samples(result.stdout.split("\n"), size, []) {
                         None ->
                             Err(
                                 String.concat(
                                     [
                                         "malformed CBLAS benchmark output for size ",
-                                        Int.to_string(size),
+                                        size.to_string(),
                                     ],
                                 ),
                             );
@@ -460,7 +445,7 @@ benchmark_rows(
                                 executable,
                                 repository,
                                 environment,
-                                concat(output, [BenchmarkRow(size = size, samples = samples)]),
+                                output.concat([BenchmarkRow(size = size, samples = samples)]),
                             )
                     }
             }
@@ -514,10 +499,10 @@ provider_json(provider: Provider): Json ->
         .put("version", Json.string(provider.version)).
 
 write_report(path: String, value: Json): Result[Unit, String] ->
-    case Json.stringify_pretty(value) {
+    case value.stringify_pretty() {
         Err(reason) -> Err(reason.message);
         Ok(source) ->
-            case File.write_text(path, String.append(source, "\n")) {
+            case File.write_text(path, source.append("\n")) {
                 Err(reason) -> Err(reason.message);
                 Ok(Unit) -> Ok(Unit)
             }
@@ -537,8 +522,8 @@ write_reports(
             .push(Json.string("ndarray.blas.version"));
     let host_json =
         Json.object()
-            .put("architecture", Json.string(String.lowercase(host.architecture)))
-            .put("operating_system", Json.string(String.lowercase(host.operating_system)));
+            .put("architecture", Json.string(host.architecture.lowercase()))
+            .put("operating_system", Json.string(host.operating_system.lowercase()));
     let semantics =
         Json.object()
             .put("float64_rank2_row_major", Json.string("passed"))

@@ -29,12 +29,12 @@ struct AbiResult {
 }.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[ndarray.abi]: ", message));
+    let _printed = eprintln(("error[ndarray.abi]: ").append(message));
     false.
 
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
@@ -52,7 +52,7 @@ run_command(
             .with_environment(environment)
             .with_timeout_ms(1_200_000)
             .with_output_limit_bytes(16_777_216);
-    case Process.run(command) {
+    case command.run() {
         Err(reason) -> Err(reason.message);
         Ok(output) ->
             let diagnostic = String.concat([output.stdout, output.stderr]);
@@ -105,7 +105,7 @@ list_files(path: String): Result[List[String], String] ->
 
 json_member(value: Json, key: String): Result[Json, String] ->
     case value.get(key) {
-        Err(_reason) -> Err(String.append("missing JSON member: ", key));
+        Err(_reason) -> Err(("missing JSON member: ").append(key));
         Ok(member) -> Ok(member)
     }.
 
@@ -114,7 +114,7 @@ json_string(value: Json, key: String): Result[String, String] ->
         Ok(member) <- json_member(value, key);
         Ok(text) <- member.as_string()
     } else {
-        _ -> Err(String.append("invalid JSON string member: ", key))
+        _ -> Err(("invalid JSON string member: ").append(key))
     };
     Ok(text).
 
@@ -123,12 +123,12 @@ read_manifest(path: String): Result[Json, String] ->
         Ok(source) <- File.read_text(path);
         Ok(value) <- Json.parse(source)
     } else {
-        _ -> Err(String.append("cannot parse manifest: ", path))
+        _ -> Err(("cannot parse manifest: ").append(path))
     };
     Ok(value).
 
 render_json(value: Json): Result[String, String] ->
-    case Json.stringify_pretty(value) {
+    case value.stringify_pretty() {
         Err(reason) -> Err(reason.message);
         Ok(rendered) -> Ok(rendered)
     }.
@@ -310,7 +310,7 @@ run_adversarial_cases(
                 Ok(manifest) <- read_manifest(manifest_path);
                 Ok(mutated) <- mutate_manifest(manifest, test_case.mutation);
                 Ok(rendered) <- render_json(mutated);
-                Ok(Unit) <- write_file(manifest_path, String.append(rendered, "\n"));
+                Ok(Unit) <- write_file(manifest_path, rendered.append("\n"));
                 Ok(output) <-
                     run_command(
                         terlc,
@@ -324,13 +324,13 @@ run_adversarial_cases(
             };
             (let diagnostic = String.concat([output.stdout, output.stderr]);
 if {
-    not String.contains(diagnostic, test_case.diagnostic) -> Err(String.concat([test_case.name, " produced wrong diagnostic:\n", diagnostic]));
+    not diagnostic.contains(test_case.diagnostic) -> Err(String.concat([test_case.name, " produced wrong diagnostic:\n", diagnostic]));
     true -> run_adversarial_cases(rest, repository, temporary, terlc)
 })
     }.
 
 relative_path(root: String, path: String): String ->
-    case String.split_once(path, String.append(root, "/")) {
+    case path.split_once(root.append("/")) {
         Some({_prefix, relative}) -> relative;
         None -> path
     }.
@@ -371,7 +371,7 @@ string_array(value: Json, index: Int, output: List[String]): Result[List[String]
                     Ok(item) ->
                         case item.as_string() {
                             Err(_reason) -> Err("JSON array item is not a string");
-                            Ok(text) -> string_array(value, index + 1, concat(output, [text]))
+                            Ok(text) -> string_array(value, index + 1, output.concat([text]))
                         }
                 }
             }
@@ -390,7 +390,7 @@ native_sources(repository: String, manifest: Json): Result[List[String], String]
 prefix_paths(values: List[String], root: String, output: List[String]): List[String] ->
     case values {
         [] -> output;
-        [value | rest] -> prefix_paths(rest, root, concat(output, [child(root, value)]))
+        [value | rest] -> prefix_paths(rest, root, output.concat([child(root, value)]))
     }.
 
 openblas_environment(repository: String): Result[{List[EnvironmentEntry], List[String]}, String] ->
@@ -417,7 +417,7 @@ let root =
         child(
             child(child(base, "openblas"), revision),
             String.concat(
-                [String.lowercase(host.architecture), "-", String.lowercase(host.operating_system)],
+                [host.architecture.lowercase(), "-", host.operating_system.lowercase()],
             ),
         ),
         "install",
@@ -443,7 +443,7 @@ case run_command(
         Ok(
             {
                 environment,
-                external_header_flags(nonempty_words(String.split(output.stdout, " "), []), []),
+                external_header_flags(nonempty_words(output.stdout.split(" "), []), []),
             },
         )
 }).
@@ -453,8 +453,8 @@ nonempty_words(values: List[String], output: List[String]): List[String] ->
         [] -> output;
         [value | rest] ->
             if {
-                String.trim(value) == "" -> nonempty_words(rest, output);
-                true -> nonempty_words(rest, concat(output, [String.trim(value)]))
+                value.trim() == "" -> nonempty_words(rest, output);
+                true -> nonempty_words(rest, output.concat([value.trim()]))
             }
     }.
 
@@ -464,15 +464,12 @@ external_header_flags(values: List[String], output: List[String]): List[String] 
         [value | rest] ->
             external_header_flags(
                 rest,
-                concat(
-                    output,
-                    [
+                output.concat([
                         if {
-                            String.starts_with(value, "-I") -> String.replace(value, "-I", "-isystem");
+                            value.starts_with("-I") -> value.replace("-I", "-isystem");
                             true -> value
                         },
-                    ],
-                ),
+                    ],),
             )
     }.
 
@@ -518,7 +515,7 @@ run_native_tests(
     case tests {
         [] -> Ok(Unit);
         [test | rest] ->
-            let binary = child(temporary, String.append("native-", String.replace(test, ".c", "")));
+            let binary = child(temporary, ("native-").append(test.replace(".c", "")));
             let compiler =
                 case Environment.get("CC") {
                     Some(value) -> value;
@@ -528,16 +525,7 @@ run_native_tests(
                 Ok(_compiled) <-
                     run_command(
                         compiler,
-                        concat(
-                            ["-std=c11", "-Wall", "-Wextra", "-Wpedantic", "-Werror"],
-                            concat(
-                                sources,
-                                concat(
-                                    [child(child(repository, "tests"), test), "-lm"],
-                                    concat(flags, ["-o", binary]),
-                                ),
-                            ),
-                        ),
+                        (["-std=c11", "-Wall", "-Wextra", "-Wpedantic", "-Werror"]).concat(sources.concat(([child(child(repository, "tests"), test), "-lm"]).concat(flags.concat(["-o", binary]),),),),
                         repository,
                         environment,
                         true,
@@ -552,7 +540,7 @@ run_native_tests(
 write_report(path: String, value: Json): Result[Unit, String] ->
     case render_json(value) {
         Err(reason) -> Err(reason);
-        Ok(source) -> write_file(path, String.append(source, "\n"))
+        Ok(source) -> write_file(path, source.append("\n"))
     }.
 
 report(result: AbiResult): Json ->
@@ -606,6 +594,8 @@ workflow(
                 [],
                 true,
             );
+        Ok(_first_receivers) <- run_command("python3", [child(repository, "scripts/PreferReceivers.py"), terlc, child(first, "src")], repository, [], true);
+        Ok(_second_receivers) <- run_command("python3", [child(repository, "scripts/PreferReceivers.py"), terlc, child(second, "src")], repository, [], true);
         Ok(first_digest) <- Hash.sha256_tree(first);
         Ok(second_digest) <- Hash.sha256_tree(second)
     } else {
@@ -651,10 +641,7 @@ workflow(
                     "cargo",
                     ["test", "--offline", "--manifest-path", child(first, "native/rust/Cargo.toml")],
                     repository,
-                    concat(
-                        provider_environment,
-                        [Process.environment_entry("CARGO_TARGET_DIR", cargo_target)],
-                    ),
+                    provider_environment.concat([Process.environment_entry("CARGO_TARGET_DIR", cargo_target)],),
                     true,
                 );
             Ok(_helper) <-
@@ -669,10 +656,7 @@ workflow(
                         "native-boundary-helper",
                     ],
                     repository,
-                    concat(
-                        provider_environment,
-                        [Process.environment_entry("CARGO_TARGET_DIR", cargo_target)],
-                    ),
+                    provider_environment.concat([Process.environment_entry("CARGO_TARGET_DIR", cargo_target)],),
                     true,
                 );
             Ok(Unit) <- create_directory(child(first, "tests/ndarray"));
@@ -714,12 +698,12 @@ execute(terlc_argument: String, manifest_argument: String): Bool ->
     let repository = Environment.current_directory();
     let terlc =
         if {
-            String.starts_with(terlc_argument, "/") -> terlc_argument;
+            terlc_argument.starts_with("/") -> terlc_argument;
             true -> child(repository, terlc_argument)
         };
     let manifest =
         if {
-            String.starts_with(manifest_argument, "/") -> manifest_argument;
+            manifest_argument.starts_with("/") -> manifest_argument;
             true -> child(repository, manifest_argument)
         };
     case Directory.create_temporary("terlan_ndarray_abi_") {
@@ -739,7 +723,7 @@ execute(terlc_argument: String, manifest_argument: String): Bool ->
                                     String.concat(
                                         [
                                             "terlan-ndarray ABI v1 passed: ",
-                                            Int.to_string(completed.file_count),
+                                            completed.file_count.to_string(),
                                             " generated files, 7 adversarial metadata cases",
                                         ],
                                     ),

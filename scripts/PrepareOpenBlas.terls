@@ -21,12 +21,12 @@ struct Dependency {
 }.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[ndarray.openblas.prepare]: ", message));
+    let _printed = eprintln(("error[ndarray.openblas.prepare]: ").append(message));
     false.
 
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
@@ -35,7 +35,7 @@ json_string(value: Json, key: String): Result[String, String] ->
         Ok(member) <- value.get(key);
         Ok(text) <- member.as_string()
     } else {
-        _ -> Err(String.append("missing dependency field: ", key))
+        _ -> Err(("missing dependency field: ").append(key))
     };
     Ok(text).
 
@@ -66,7 +66,7 @@ cache_base(): Result[String, String] ->
 host_name(): String ->
     let host = Platform.current();
     String.concat(
-        [String.lowercase(host.architecture), "-", String.lowercase(host.operating_system)],
+        [host.architecture.lowercase(), "-", host.operating_system.lowercase()],
     ).
 
 provider_valid(root: String): Bool ->
@@ -108,7 +108,7 @@ run(program: String, arguments: List[String], repository: String): Bool ->
             .with_working_directory(repository)
             .with_timeout_ms(3_600_000)
             .with_output_limit_bytes(16_777_216);
-    case Process.run(command) {
+    case command.run() {
         Err(reason) -> failure(reason.message);
         Ok(output) ->
             if {
@@ -124,7 +124,7 @@ capture(program: String, arguments: List[String], repository: String): Result[St
             .with_working_directory(repository)
             .with_timeout_ms(600_000)
             .with_output_limit_bytes(16_777_216);
-    case Process.run(command) {
+    case command.run() {
         Err(reason) -> Err(reason.message);
         Ok(output) ->
             if {
@@ -161,8 +161,8 @@ safe_archive_paths(paths: List[String]): Bool ->
         [path | rest] ->
             if {
                 path == "" -> safe_archive_paths(rest);
-                String.starts_with(path, "/") -> false;
-                not safe_path_parts(String.split(path, "/")) -> false;
+                path.starts_with("/") -> false;
+                not safe_path_parts(path.split("/")) -> false;
                 true -> safe_archive_paths(rest)
             }
     }.
@@ -173,7 +173,7 @@ safe_archive_kinds(lines: List[String]): Bool ->
         [line | rest] ->
             if {
                 line == "" -> safe_archive_kinds(rest);
-                String.starts_with(line, "-") or String.starts_with(line, "d") -> safe_archive_kinds(rest);
+                line.starts_with("-") or line.starts_with("d") -> safe_archive_kinds(rest);
                 true -> false
             }
     }.
@@ -185,7 +185,7 @@ archive_safe(archive: String, repository: String): Bool ->
     } else {
         _ -> false
     };
-    safe_archive_paths(String.split(paths, "\n")) and safe_archive_kinds(String.split(kinds, "\n")).
+    safe_archive_paths(paths.split("\n")) and safe_archive_kinds(kinds.split("\n")).
 
 extract_archive(archive: String, destination: String, repository: String): Bool ->
     if {
@@ -230,7 +230,7 @@ build_provider(source: String, root: String, repository: String): Bool ->
     [
         "-C",
         source,
-        String.append("PREFIX=", root),
+        ("PREFIX=").append(root),
         "NO_SHARED=1",
         "NO_LAPACK=1",
         "NO_LAPACKE=1",
@@ -255,7 +255,7 @@ let host_root = child(revision_root, host_name());
 let root = child(host_root, "install");
 let archive = child(revision_root, "source.tar.gz");
 let extracted = child(host_root, "source");
-let source = child(extracted, String.append("OpenBLAS-", dependency.revision));
+let source = child(extracted, ("OpenBLAS-").append(dependency.revision));
 if {
     provider_valid(root) -> Ok(root);
     true -> case Directory.create_all(revision_root) {

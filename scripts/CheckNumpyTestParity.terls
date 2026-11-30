@@ -50,11 +50,11 @@ struct Inventory {
 }.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[ndarray.numpy_test_parity]: ", message));
+    let _printed = eprintln(("error[ndarray.numpy_test_parity]: ").append(message));
     false.
 
 reverse[T](values: List[T]): List[T] ->
-    reverse_into(values, std.collections.List.new[T]()).
+    reverse_into(values, std.collections.List[T]()).
 
 reverse_into[T](values: List[T], output: List[T]): List[T] ->
     case values {
@@ -68,7 +68,7 @@ json_strings(value: Json): Option[List[String]] ->
     } else {
         _ -> None
     };
-    json_strings_at(value, 0, length, std.collections.List.new[String]()).
+    json_strings_at(value, 0, length, std.collections.List[String]()).
 
 json_strings_at(
     value: Json,
@@ -102,7 +102,7 @@ read_inventory(path: String): Option[Inventory] ->
         [declared_count] <- header.ints;
         Ok(test_values) <- document.get("tests");
         Ok(actual_count) <- test_values.length();
-        Some(tests) <- read_tests(test_values, 0, actual_count, std.collections.List.new[UpstreamTest]())
+        Some(tests) <- read_tests(test_values, 0, actual_count, std.collections.List[UpstreamTest]())
     } else {
         _ -> None
     };
@@ -138,7 +138,7 @@ read_tests(
     }.
 
 test_id_index(tests: List[UpstreamTest]): Map[String, Bool] ->
-    test_id_index_into(tests, Map.new[String, Bool]()).
+    test_id_index_into(tests, Map[String, Bool]()).
 
 test_id_index_into(tests: List[UpstreamTest], output: Map[String, Bool]): Map[String, Bool] ->
     case tests {
@@ -149,7 +149,7 @@ test_id_index_into(tests: List[UpstreamTest], output: Map[String, Bool]): Map[St
     }.
 
 classified_id_index(covered: List[String], excluded: List[String]): Map[String, Bool] ->
-    classified_id_index_into(concat(covered, excluded), Map.new[String, Bool]()).
+    classified_id_index_into(covered.concat(excluded), Map[String, Bool]()).
 
 classified_id_index_into(ids: List[String], output: Map[String, Bool]): Map[String, Bool] ->
     case ids {
@@ -225,7 +225,7 @@ classify_evidence(
                     expand_patterns(
                         patterns,
                         test_ids,
-                        std.collections.List.new[String](),
+                        std.collections.List[String](),
                         occupied,
                     )
             } else {
@@ -238,12 +238,12 @@ classify_evidence(
                     )
             };
             if {
-                not String.contains(source, marker) -> Classification(valid = false, ids = covered, occupied = occupied, counts = counts);
+                not source.contains(marker) -> Classification(valid = false, ids = covered, occupied = occupied, counts = counts);
                 true -> classify_evidence(
                     rest,
                     object,
                     test_ids,
-                    concat(covered, matches),
+                    covered.concat(matches),
                     occupied,
                     [Count(name = key, count = matches.length()) | counts],
                 )
@@ -271,7 +271,7 @@ classify_exclusions(
                     expand_patterns(
                         patterns,
                         test_ids,
-                        std.collections.List.new[String](),
+                        std.collections.List[String](),
                         occupied,
                     )
             } else {
@@ -284,20 +284,20 @@ classify_exclusions(
                     )
             };
             if {
-                String.trim(reason) == "" -> Classification(valid = false, ids = excluded, occupied = occupied, counts = counts);
+                reason.trim() == "" -> Classification(valid = false, ids = excluded, occupied = occupied, counts = counts);
                 true -> classify_exclusions(
                     rest,
                     object,
                     test_ids,
                     occupied,
-                    concat(excluded, matches),
+                    excluded.concat(matches),
                     [Count(name = key, count = matches.length()) | counts],
                 )
             }
     }.
 
 uncovered_tests(tests: List[UpstreamTest], occupied: Map[String, Bool]): List[UpstreamTest] ->
-    reverse(uncovered_into(tests, occupied, std.collections.List.new[UpstreamTest]())).
+    reverse(uncovered_into(tests, occupied, std.collections.List[UpstreamTest]())).
 
 uncovered_into(
     tests: List[UpstreamTest],
@@ -316,7 +316,7 @@ uncovered_into(
 operation_counts(tests: List[UpstreamTest]): OperationCounts ->
     operation_counts_into(
         tests,
-        OperationCounts(values = Map.new[String, Int](), names = std.collections.List.new[String]()),
+        OperationCounts(values = Map[String, Int](), names = std.collections.List[String]()),
     ).
 
 operation_counts_into(tests: List[UpstreamTest], counts: OperationCounts): OperationCounts ->
@@ -362,7 +362,7 @@ best_available(counts: List[Count], current: CountSelection): CountSelection ->
     }.
 
 operation_count_list(counts: OperationCounts): List[Count] ->
-    operation_count_list_into(counts.names, counts.values, std.collections.List.new[Count]()).
+    operation_count_list_into(counts.names, counts.values, std.collections.List[Count]()).
 
 operation_count_list_into(
     names: List[String],
@@ -428,7 +428,7 @@ sorted_test_ids(tests: List[UpstreamTest]): List[String] ->
     let populated = index_test_ids(index, tests);
     case populated.keys() {
         Ok(keys) -> keys;
-        Err(_reason) -> std.collections.List.new[String]()
+        Err(_reason) -> std.collections.List[String]()
     }.
 
 index_test_ids(index: Json, tests: List[UpstreamTest]): Json ->
@@ -442,7 +442,7 @@ index_test_ids(index: Json, tests: List[UpstreamTest]): Json ->
 priority_array(counts: OperationCounts): Json ->
     let output = Json.array();
     let entries = operation_count_list(counts);
-    push_priorities(output, entries, length(entries)).
+    push_priorities(output, entries, entries.length()).
 
 push_priorities(output: Json, counts: List[Count], remaining: Int): Json ->
     if {
@@ -459,7 +459,7 @@ push_priorities(output: Json, counts: List[Count], remaining: Int): Json ->
             let _operation = row.put("operation", Json.string(entry.name));
             let _count = row.put("uncovered_count", Json.int(entry.count));
             let _push = output.push(row);
-            push_priorities(output, subtract(counts, [entry]), remaining - 1)
+            push_priorities(output, counts.subtract([entry]), remaining - 1)
         }
     }.
 
@@ -498,8 +498,8 @@ render_report(
     let _test_count = report.put("test_count", Json.int(inventory.tests.length()));
     let _uncovered_count = report.put("uncovered_count", Json.int(uncovered.length()));
     let _uncovered_tests = report.put("uncovered_tests", string_array(sorted_test_ids(uncovered)));
-    case Json.stringify_pretty(report) {
-        Ok(source) -> Some(String.append(source, "\n"));
+    case report.stringify_pretty() {
+        Ok(source) -> Some(source.append("\n"));
         Err(_reason) -> None
     }.
 
@@ -531,9 +531,9 @@ let evidence =
         evidence_keys,
         evidence_object,
         test_ids,
-        std.collections.List.new[String](),
-        Map.new[String, Bool](),
-        std.collections.List.new[Count](),
+        std.collections.List[String](),
+        Map[String, Bool](),
+        std.collections.List[Count](),
     );
 let exclusions =
     classify_exclusions(
@@ -541,8 +541,8 @@ let exclusions =
         exclusion_object,
         test_ids,
         evidence.occupied,
-        std.collections.List.new[String](),
-        std.collections.List.new[Count](),
+        std.collections.List[String](),
+        std.collections.List[Count](),
     );
 (when {
     Some(rendered) <- render_report(inventory, evidence, exclusions)
@@ -559,22 +559,7 @@ if {
     uncovered > 0 and not allow_uncovered -> failure("uncovered NumPy tests remain");
     true -> let _printed =
         println(
-            String.append(
-                "terlan-ndarray NumPy test parity: ",
-                String.append(
-                    Int.to_string(evidence.ids.length()),
-                    String.append(
-                        " covered, ",
-                        String.append(
-                            Int.to_string(exclusions.ids.length()),
-                            String.append(
-                                " excluded, ",
-                                String.append(Int.to_string(uncovered), " uncovered"),
-                            ),
-                        ),
-                    ),
-                ),
-            ),
+            ("terlan-ndarray NumPy test parity: ").append(((evidence.ids.length()).to_string()).append((" covered, ").append(((exclusions.ids.length()).to_string()).append((" excluded, ").append((uncovered.to_string()).append(" uncovered"),),),),),),
         );
     true
 }))).

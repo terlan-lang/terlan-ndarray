@@ -21,12 +21,12 @@ struct WorkflowResult {
 }.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[ndarray.dlpack]: ", message));
+    let _printed = eprintln(("error[ndarray.dlpack]: ").append(message));
     false.
 
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
@@ -78,7 +78,7 @@ run_command(
             .with_environment(environment)
             .with_timeout_ms(1_200_000)
             .with_output_limit_bytes(16_777_216);
-    case Process.run(command) {
+    case command.run() {
         Err(reason) -> Err(command_error(program, arguments, reason.message));
         Ok(output) ->
             if {
@@ -97,8 +97,8 @@ nonempty_words(values: List[String], output: List[String]): List[String] ->
         [] -> output;
         [value | rest] ->
             if {
-                String.trim(value) == "" -> nonempty_words(rest, output);
-                true -> nonempty_words(rest, concat(output, [String.trim(value)]))
+                value.trim() == "" -> nonempty_words(rest, output);
+                true -> nonempty_words(rest, output.concat([value.trim()]))
             }
     }.
 
@@ -108,24 +108,21 @@ external_header_flags(values: List[String], output: List[String]): List[String] 
         [value | rest] ->
             external_header_flags(
                 rest,
-                concat(
-                    output,
-                    [
+                output.concat([
                         if {
-                            String.starts_with(value, "-I") -> String.replace(value, "-I", "-isystem");
+                            value.starts_with("-I") -> value.replace("-I", "-isystem");
                             true -> value
                         },
-                    ],
-                ),
+                    ],),
             )
     }.
 
 json_string_member(value: Json, key: String): Result[String, String] ->
     when {
         Ok(member) <- value.get(key);
-        Ok(text) <- Json.as_string(member)
+        Ok(text) <- member.as_string()
     } else {
-        _ -> Err(String.append("missing JSON string member: ", key))
+        _ -> Err(("missing JSON string member: ").append(key))
     };
     Ok(text).
 
@@ -162,7 +159,7 @@ let root =
         child(
             child(child(base, "openblas"), revision),
             String.concat(
-                [String.lowercase(host.architecture), "-", String.lowercase(host.operating_system)],
+                [host.architecture.lowercase(), "-", host.operating_system.lowercase()],
             ),
         ),
         "install",
@@ -170,7 +167,7 @@ let root =
 let pkg_config = child(root, "lib/pkgconfig");
 if {
     base == "" -> Err("HOME or TERLAN_NDARRAY_NATIVE_CACHE is required");
-    not File.exists(child(pkg_config, "openblas.pc")) -> Err(String.append("pinned OpenBLAS cache is missing: ", pkg_config));
+    not File.exists(child(pkg_config, "openblas.pc")) -> Err(("pinned OpenBLAS cache is missing: ").append(pkg_config));
     true -> Ok(
         [
             Process.environment_entry("PKG_CONFIG_LIBDIR", pkg_config),
@@ -195,7 +192,7 @@ openblas_flags(
     ) {
         Err(reason) -> Err(reason);
         Ok(output) ->
-            Ok(external_header_flags(nonempty_words(String.split(output.stdout, " "), []), []))
+            Ok(external_header_flags(nonempty_words(output.stdout.split(" "), []), []))
     }.
 
 native_sources(repository: String): List[String] ->
@@ -250,13 +247,7 @@ native_audit(
         Ok(_built) <-
             run_command(
                 compiler,
-                concat(
-                    ["-std=c11", "-Wall", "-Wextra", "-Wpedantic", "-Werror"],
-                    concat(
-                        native_sources(repository),
-                        concat(["-lm"], concat(flags, ["-o", binary])),
-                    ),
-                ),
+                (["-std=c11", "-Wall", "-Wextra", "-Wpedantic", "-Werror"]).concat((native_sources(repository)).concat((["-lm"]).concat(flags.concat(["-o", binary])),),),
                 repository,
                 environment,
                 true,
@@ -274,7 +265,7 @@ build_helper(
     environment: List[EnvironmentEntry],
 ): Result[String, String] ->
     let manifest = child(package, "native/rust/Cargo.toml");
-    let build_environment = concat(environment, [Process.environment_entry("CARGO_TARGET_DIR", target)]);
+    let build_environment = environment.concat([Process.environment_entry("CARGO_TARGET_DIR", target)]);
     case run_command(
         "cargo",
         [
@@ -332,7 +323,7 @@ commit_package(source: String, destination: String, name: String): Result[String
     } else {
         Err(reason) -> Err(reason)
     };
-    Ok(String.trim(revision.stdout)).
+    Ok(revision.stdout.trim()).
 
 main_source(body: String): String ->
     String.concat(
@@ -378,7 +369,7 @@ run_case(
                     "--target",
                     "terlan-vm",
                     "--out-dir",
-                    child(temporary, String.append("run-", name)),
+                    child(temporary, ("run-").append(name)),
                 ],
                 temporary,
                 environment,
@@ -388,7 +379,7 @@ run_case(
         Err(reason) -> Err(reason)
     };
     if {
-        String.contains(diagnostic(output), expected) -> Ok(Unit);
+        (diagnostic(output)).contains(expected) -> Ok(Unit);
         true -> Err(
             String.concat(
                 [
@@ -517,13 +508,10 @@ workflow(repository: String, terlc: String, temporary: String): Result[WorkflowR
         Err(reason) -> Err(reason)
     };
     (let environment =
-    concat(
-        [
+    ([
             Process.environment_entry("CARGO_NET_OFFLINE", "true"),
             Process.environment_entry("OPENBLAS_NUM_THREADS", "1"),
-        ],
-        provider_environment,
-    );
+        ]).concat(provider_environment,);
 let generated = child(repository, "generated");
 let sink_generated = child(temporary, "tensor-sink-generated");
 let ndarray_package = child(temporary, "ndarray-package");
@@ -571,9 +559,7 @@ if {
                 terlc,
                 consumer,
                 temporary,
-                concat(
-                    environment,
-                    [
+                environment.concat([
                         Process.environment_entry(
                             "CARGO_TARGET_DIR",
                             child(temporary, "runtime-target"),
@@ -586,8 +572,7 @@ if {
                             "TERLAN_TENSOR_SINK_NATIVE_BOUNDARY_HELPER_PATH",
                             consumer_helper,
                         ),
-                    ],
-                ),
+                    ],),
             )
     } else {
         Err(reason) -> Err(reason)
@@ -635,7 +620,7 @@ execute(terlc: String): Bool ->
     let repository = Environment.current_directory();
     let compiler =
         if {
-            String.starts_with(terlc, "/") -> terlc;
+            terlc.starts_with("/") -> terlc;
             true -> child(repository, terlc)
         };
     case Directory.create_temporary("terlan_ndarray_dlpack_") {
@@ -647,12 +632,12 @@ execute(terlc: String): Bool ->
                 {Err(reason), _cleanup} -> failure(reason);
                 {_workflow, Err(reason)} -> failure(reason.message);
                 {Ok(completed), Ok(Unit)} ->
-                    case Json.stringify_pretty(report(completed)) {
+                    case (report(completed)).stringify_pretty() {
                         Err(reason) -> failure(reason.message);
                         Ok(source) ->
                             case File.write_text(
                                 child(repository, "reports/ndarray-dlpack-report.json"),
-                                String.append(source, "\n"),
+                                source.append("\n"),
                             ) {
                                 Err(reason) -> failure(reason.message);
                                 Ok(Unit) ->

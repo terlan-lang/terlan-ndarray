@@ -33,18 +33,18 @@ struct ReportSnapshot {
 }.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[ndarray.release]: ", message));
+    let _printed = eprintln(("error[ndarray.release]: ").append(message));
     false.
 
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
 absolute(repository: String, path: String): String ->
     if {
-        String.starts_with(path, "/") -> path;
+        path.starts_with("/") -> path;
         true -> child(repository, path)
     }.
 
@@ -64,7 +64,7 @@ run_command(
             .with_environment(environment)
             .with_timeout_ms(3_600_000)
             .with_output_limit_bytes(16_777_216);
-    case Process.run(command) {
+    case command.run() {
         Err(reason) -> Err(String.concat(["cannot run `", reason.program, "`: ", reason.message]));
         Ok(output) ->
             if {
@@ -138,12 +138,12 @@ read_reports(
                 Err(reason) -> Err(String.concat([spec.name, ": ", reason]));
                 Ok({source, report}) ->
                     if {
-                        json_string(report, "schema") != Some(spec.schema) -> Err(String.append(spec.name, " has an invalid schema"));
-                        json_string(report, "status") != Some("passed") -> Err(String.append(spec.name, " does not record passed status"));
+                        json_string(report, "schema") != Some(spec.schema) -> Err(spec.name.append(" has an invalid schema"));
+                        json_string(report, "status") != Some("passed") -> Err(spec.name.append(" does not record passed status"));
                         true -> read_reports(
                             rest,
                             repository,
-                            concat(output, [ReportSnapshot(name = spec.name, source = source)]),
+                            output.concat([ReportSnapshot(name = spec.name, source = source)]),
                         )
                     }
             }
@@ -166,8 +166,8 @@ nonempty_words(values: List[String], output: List[String]): List[String] ->
         [] -> output;
         [value | rest] ->
             if {
-                String.trim(value) == "" -> nonempty_words(rest, output);
-                true -> nonempty_words(rest, concat(output, [String.trim(value)]))
+                value.trim() == "" -> nonempty_words(rest, output);
+                true -> nonempty_words(rest, output.concat([value.trim()]))
             }
     }.
 
@@ -180,7 +180,7 @@ provider_environment(repository: String): Result[List[EnvironmentEntry], String]
         Ok(revision_value) <- openblas.get("revision");
         Ok(revision) <- revision_value.as_string()
     } else {
-        _ -> Err(String.append("cannot read pinned OpenBLAS revision from ", lock_path))
+        _ -> Err(("cannot read pinned OpenBLAS revision from ").append(lock_path))
     };
     (let base =
     case Environment.get("TERLAN_NDARRAY_NATIVE_CACHE") {
@@ -197,7 +197,7 @@ let root =
         child(
             child(child(base, "openblas"), revision),
             String.concat(
-                [String.lowercase(host.architecture), "-", String.lowercase(host.operating_system)],
+                [host.architecture.lowercase(), "-", host.operating_system.lowercase()],
             ),
         ),
         "install",
@@ -217,7 +217,7 @@ case run_command("pkg-config", ["--static", "--cflags", "--libs", "openblas"], r
     Err(reason) -> Err(reason);
     Ok(output) ->
         if {
-            nonempty_words(String.split(output.stdout, " "), []) == [] -> Err("pinned OpenBLAS provider returned no compiler flags");
+            nonempty_words(output.stdout.split(" "), []) == [] -> Err("pinned OpenBLAS provider returned no compiler flags");
             true -> Ok(environment)
         }
 }).
@@ -231,7 +231,7 @@ run_terlan_script(
 ): Result[Output, String] ->
     run_command(
         terlc,
-        concat(["run", child(repository, script), "--"], arguments),
+        (["run", child(repository, script), "--"]).concat(arguments),
         repository,
         environment,
     ).
@@ -257,6 +257,7 @@ produce_reports(
                 repository,
                 environment,
             );
+        Ok(_receivers) <- run_command("python3", [child(repository, "scripts/PreferReceivers.py"), terlc, child(repository, "generated/src")], repository, environment);
         Ok(_abi) <-
             run_terlan_script(
                 terlc,
@@ -398,10 +399,10 @@ workflow(inputs: Inputs): Result[Unit, String] ->
             libtorch = absolute(repository, inputs.libtorch),
         );
     if {
-        not File.exists(normalized.terlc) -> Err(String.append("missing terlc: ", normalized.terlc));
-        not File.exists(child(normalized.polars, "terlan.toml")) -> Err(String.append("missing polars package: ", normalized.polars));
-        not File.exists(child(normalized.pytorch, "terlan.toml")) -> Err(String.append("missing pytorch package: ", normalized.pytorch));
-        not File.exists(child(normalized.libtorch, "build-version")) -> Err(String.append("missing LibTorch distribution: ", normalized.libtorch));
+        not File.exists(normalized.terlc) -> Err(("missing terlc: ").append(normalized.terlc));
+        not File.exists(child(normalized.polars, "terlan.toml")) -> Err(("missing polars package: ").append(normalized.polars));
+        not File.exists(child(normalized.pytorch, "terlan.toml")) -> Err(("missing pytorch package: ").append(normalized.pytorch));
+        not File.exists(child(normalized.libtorch, "build-version")) -> Err(("missing LibTorch distribution: ").append(normalized.libtorch));
         true -> when {
             Ok(environment) <- provider_environment(repository);
             Ok(Unit) <- produce_reports(repository, normalized.terlc, environment);

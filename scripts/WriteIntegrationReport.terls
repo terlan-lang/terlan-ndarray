@@ -31,24 +31,24 @@ struct PackageEvidence {
 }.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(String.append("error[ndarray.integration]: ", message));
+    let _printed = eprintln(("error[ndarray.integration]: ").append(message));
     false.
 
 child(parent: String, relative: String): String ->
     if {
-        String.ends_with(parent, "/") -> String.append(parent, relative);
+        parent.ends_with("/") -> parent.append(relative);
         true -> String.concat([parent, "/", relative])
     }.
 
 relative_path(root: String, path: String): Option[String] ->
     let prefix = child(root, "");
     if {
-        String.starts_with(path, prefix) -> Some(path.utf8_slice(prefix.byte_size(), path.byte_size() - prefix.byte_size()));
+        path.starts_with(prefix) -> Some(path.utf8_slice(prefix.byte_size(), path.byte_size() - prefix.byte_size()));
         true -> None
     }.
 
 reverse[T](values: List[T]): List[T] ->
-    reverse_into(values, List.new[T]()).
+    reverse_into(values, List[T]()).
 
 reverse_into[T](values: List[T], output: List[T]): List[T] ->
     case values {
@@ -98,7 +98,7 @@ package_files(repository: String): Option[List[LabeledFile]] ->
 
 manifest_version(repository: String): Option[String] ->
     case File.read_text(child(repository, "terlan.toml")) {
-        Ok(source) -> version_line(String.split(source, "\n"));
+        Ok(source) -> version_line(source.split("\n"));
         Err(_reason) -> None
     }.
 
@@ -106,10 +106,10 @@ version_line(lines: List[String]): Option[String] ->
     case lines {
         [] -> None;
         [line | rest] ->
-            case String.split_once(line, "=") {
+            case line.split_once("=") {
                 Some({left, right}) ->
                     if {
-                        String.trim(left) == "version" -> quoted(String.trim(right));
+                        left.trim() == "version" -> quoted(right.trim());
                         true -> version_line(rest)
                     };
                 None -> version_line(rest)
@@ -118,14 +118,14 @@ version_line(lines: List[String]): Option[String] ->
 
 quoted(value: String): Option[String] ->
     if {
-        value.byte_size() >= 2 and String.starts_with(value, "\"") and String.ends_with(value, "\"") -> Some(value.utf8_slice(1, value.byte_size() - 2));
+        value.byte_size() >= 2 and value.starts_with("\"") and value.ends_with("\"") -> Some(value.utf8_slice(1, value.byte_size() - 2));
         true -> None
     }.
 
 contains_all(source: String, markers: List[String]): Bool ->
     case markers {
         [] -> true;
-        [marker | rest] -> String.contains(source, marker) and contains_all(source, rest)
+        [marker | rest] -> source.contains(marker) and contains_all(source, rest)
     }.
 
 contract(path: String, markers: List[String]): Bool ->
@@ -200,8 +200,8 @@ render(inputs: Inputs): Option[String] ->
         let _packages = report.put("packages", packages);
         let _schema = report.put("schema", Json.string("terlan.ndarray.integration-report.v1"));
         let _status = report.put("status", Json.string("passed"));
-        case Json.stringify_pretty(report) {
-            Ok(value) -> Some(String.append(value, "\n"));
+        case report.stringify_pretty() {
+            Ok(value) -> Some(value.append("\n"));
             Err(_reason) -> None
         }
     }.

@@ -6,7 +6,7 @@ import ndarray.Numpy.{allclose}.
 import std.core.Float.{abs}.
 
 close(actual: Float, expected: Float): Bool ->
-    abs(actual - expected) < 1e-12.
+    (actual - expected).abs() < 1e-12.
 
 @test
 pub condition_orders_match_numpy_matrix_norms(): Bool ->
@@ -125,7 +125,7 @@ pub generalized_norm_supports_orders_axes_keepdims_complex_and_empty_arrays(): B
             and close(to_floats_cast(batched_norms)[0], 10.0)
             and close(to_floats_cast(batched_norms)[1], 2.0)
             and dtype_code(complex_norm) == 11
-            and abs(to_floats_cast(complex_norm)[0] - 11.615898132184) < 0.00001
+            and (to_floats_cast(complex_norm)[0] - 11.615898132184).abs() < 0.00001
             and shape(empty_norm) == [1]
             and to_floats_cast(empty_norm) == [0.0];
     dispose(empty_norm);

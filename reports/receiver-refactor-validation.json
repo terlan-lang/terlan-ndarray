@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-30",
+  "package": "terlan-ndarray",
+  "base_commit": "cf9fc517adb904e2589f0a0cd90d6434c47c4d74",
+  "compiler": {
+    "version": "0.0.10",
+    "binary_sha256": "731efbf2e59c4d9a4587d0f80f513824ab9d0382dc87f9f8a67c22eb5c289534",
+    "source_head": "da563f83ec3cd151c8a65ea207c34030655b5b88",
+    "stdlib": "Current local standard-library receiver refactor, including uncommitted compiler/std changes; this is not verification against the published 0.0.10 distribution."
+  },
+  "migration": "Prefer receiver declarations for type-owned operations and receiver calls for standard-library capabilities; replace removed factories with constructors. Preserve native ownership and explicit disposal.",
+  "source_sha256": {
+    "Makefile": "950bfc1bb7aa5c0b7a22294f7ec5bd99d2a7f99ba2e5e3c037b00344c280de9b",
+    "scripts/CheckAbi.terls": "94131224d5b8e33ca428a833b22b5df342c32d06fc27ec5deda37d4c314365e6",
+    "scripts/CheckBlas.terls": "f3df1ff2ead158a62969f16cf71fef91f758bf4b78eb65755230d4485e1388ca",
+    "scripts/CheckDlpack.terls": "dba679d08abe7f9f84125d332ca8d6ccaf7a038a4679c06aa818e521b512a07b",
+    "scripts/CheckFeatureComplete.terls": "0453a25f997383f7a96961bbfccef1be2086696c5c3797b246295b6b9f3f8355",
+    "scripts/CheckNumpyApi.terls": "fa9526c7f7af59e2318fe64db5a518d1afb3528f582af58143bb3b44c5406f5b",
+    "scripts/CheckNumpyFixtures.terls": "ce5a6a0deb75fc4d4473e4d15b6d366f4ca800cef81b5e8751324065a6e3bb26",
+    "scripts/CheckNumpyTestParity.terls": "6f31a26c76085bdc3d0b284b54aaf3a062405b679086ed9904ad29ebd52023cd",
+    "scripts/CheckPackage.terls": "9c376b045a7815f8c555f5be8e1c8fbc9dce539f6228547e52966d8eddbb8e7d",
+    "scripts/CheckQuality.terls": "7cd43047bc144a9a0ed4d7144496042093c58b7dcad9300e44ad2a20dcbf5484",
+    "scripts/CheckReleaseReports.terls": "43470d8790dec62e1418a00e90b92f89527eca78192cf98217cd3ce8517cbc38",
+    "scripts/CheckTerlanTests.terls": "ed74d01cffec3bda10338406c0aa6f140b0b9d861924799a95051e3c29107313",
+    "scripts/PrepareOpenBlas.terls": "d2b4b7bc032d45d32326380b51f891e2ee8a7be6ac8e6902a9fc8149d46cdb30",
+    "scripts/WriteIntegrationReport.terls": "f2d218db13db8902d7adc29331954958bddd3ee555ba27de2d29c4734714cc03",
+    "src/ndarray/Array.terl": "35211f2f853ba8a6d173de5b99d20d1f2ffa58b6cb689829698f42d26c0ba743",
+    "src/ndarray/ArrowArray.terl": "bf1d41106e513db9226825b32da2325cb23b45c657895fad7201a9afe38840f6",
+    "src/ndarray/Numpy.terl": "4d4d565769841756dde874d1fb0576910670cdcb2a98f1785d445de21c21b397",
+    "src/ndarray/RandomStream.terl": "5a5a68c9f31ff77d9831ba6f100a71450755e61fabd25a820987261af21377d2",
+    "tests/ndarray/AbiTest.terl": "97b79bcece6ed934e0f7c6c1355a1a1df1cdd532830d1676e4fc279c1627cb0b",
+    "tests/ndarray/LinearAlgebraTest.terl": "93397d76ff41373e7068a67d6f97075d00a4c63ce5b46409dfded5b763cd88fa",
+    "scripts/PreferReceivers.py": "24717a8f085c9332dcdbee8e13cfb6dc590d3ff0aa8b2f67586928bd16aada7d"
+  },
+  "tests": {
+    "modules": 40,
+    "passed": 131,
+    "failed": 0,
+    "force_rerun": true,
+    "log_sha256": "cbf54e471bc2ef81bfd7a4d8ee5b078380d01e5bb508ac2b572511801bb711e6"
+  },
+  "known_exceptions": [
+    "19 declarations in eight overloaded API families remain free functions: Array.expand_dims, roll, partition, argpartition, partition_flat, argpartition_flat, partition_inplace; RandomStream.integers. The compiler rejects their same-name/same-arity receiver overloads. PreferReceivers.py preserves these exceptions in generated packages."
+  ]
+}
