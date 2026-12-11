@@ -5,7 +5,7 @@ import ndarray.Indexing.{compress_flat_into, compress_into}.
 import ndarray.Numpy.{column_stack, dsplit, dstack, hsplit, hstack, meshgrid, putmask, vsplit, vstack}.
 import ndarray.Shape.{atleast_1d, atleast_2d, atleast_3d, concatenate_flat, concatenate_flat_into, concatenate_flat_with_dtype, concatenate_into, concatenate_with_dtype, flip_all, fliplr, flipud, rot90}.
 
-import type ndarray.Numpy.{MeshIndexing}.
+import ndarray.Numpy.{MeshIndexing}.
 
 @test
 pub rank_adaptation_preserves_values_and_numpy_axis_placement(): Bool ->

@@ -11,7 +11,7 @@ import std.io.Console.{eprintln, println}.
 import std.io.File.
 import std.system.Arguments.
 
-import type std.core.Option.
+import std.core.Option.
 
 struct Classification {
     valid: Bool,

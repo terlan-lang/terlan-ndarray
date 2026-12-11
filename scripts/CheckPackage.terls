@@ -14,9 +14,9 @@ import std.io.{Directory, File}.
 import std.system.Process.{SpawnFailed}.
 import std.system.{Arguments, Environment, Platform, Process}.
 
-import type std.core.{Option, Result}.
-import type std.data.Json.
-import type std.system.Process.{EnvironmentEntry, Output}.
+import std.core.{Option, Result}.
+import std.data.Json.
+import std.system.Process.{EnvironmentEntry, Output}.
 
 struct NativeProvider {
     environment: List[EnvironmentEntry],

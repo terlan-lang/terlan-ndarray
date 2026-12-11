@@ -3,7 +3,7 @@ module ndarray.HistogramTest.
 import ndarray.Array.{complex_imags, complex_reals, dispose, from_complex, from_floats, from_ints, live_count, shape, to_floats, to_ints}.
 import ndarray.Numpy.{allclose, histogram, histogram2d, histogram2d_edges, histogram2d_range, histogram2d_x_edges, histogram2d_y_edges, histogram_bin_edges, histogram_edges, histogram_estimator, histogram_estimator_range, histogram_range, histogram_weighted_edges, histogramdd_bins, histogramdd_edges, histogramdd_range, histogramdd_weighted_bins}.
 
-import type ndarray.Numpy.{HistogramEstimator}.
+import ndarray.Numpy.{HistogramEstimator}.
 
 @test
 pub histogram_counts_edges_density_and_weights_match_numpy(): Bool ->

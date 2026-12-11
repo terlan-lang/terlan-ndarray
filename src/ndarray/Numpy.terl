@@ -7,8 +7,8 @@ import ndarray.Array.{Array, CastingRule, concatenate, dispose, dtype_code, from
 import ndarray.Indexing.{take_indices_into, take_indices_mode}.
 import std.collections.List.{concat, length}.
 
-import type ndarray.Array.{ArrayOrder}.
-import type std.vm.Bytes.
+import ndarray.Array.{ArrayOrder}.
+import std.vm.Bytes.
 
 /**
  * Returns stable lexicographic indexes for stacked keys along one normalized key axis, using the final key as primary.

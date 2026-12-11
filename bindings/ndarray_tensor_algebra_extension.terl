@@ -1,4 +1,4 @@
-import type ndarray.Array.{ArrayOrder}.
+import ndarray.Array.{ArrayOrder}.
 
 /** Executes Einstein summation using a typed output memory-order policy. */
 pub einsum(operands: List[Array], equation: String, order: ArrayOrder): Array ->

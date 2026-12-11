@@ -1,4 +1,4 @@
-import type ndarray.Array.{ArrayOrder}.
+import ndarray.Array.{ArrayOrder}.
 
 import ndarray.Indexing.{take_indices_into, take_indices_mode}.
 

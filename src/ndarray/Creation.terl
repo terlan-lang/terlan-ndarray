@@ -5,7 +5,7 @@ module ndarray.Creation.
 
 import ndarray.Array.{Array, ArrayOrder}.
 
-import type ndarray.Array.{ArrayOrder}.
+import ndarray.Array.{ArrayOrder}.
 
 /**
  * Broadcasts numerical endpoint arrays and inserts evenly spaced samples at the requested axis.

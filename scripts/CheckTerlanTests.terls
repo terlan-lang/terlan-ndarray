@@ -9,9 +9,9 @@ import std.io.Console.{eprintln, println}.
 import std.io.Directory.
 import std.system.{Arguments, Environment, Process}.
 
-import type std.collections.List.
-import type std.core.Result.
-import type std.system.Process.Output.
+import std.collections.List.
+import std.core.Result.
+import std.system.Process.Output.
 
 failure(message: String): Bool ->
     let _printed = eprintln(("error[ndarray.terlan-tests]: ").append(message));

@@ -12,8 +12,8 @@ import std.io.Console.{eprintln, println}.
 import std.io.{Directory, File}.
 import std.system.{Arguments, Environment, Process}.
 
-import type std.core.Option.
-import type std.system.Process.{Command, Output}.
+import std.core.Option.
+import std.system.Process.{Command, Output}.
 
 failure(message: String): Bool ->
     let _printed = eprintln(("error[ndarray.numpy_fixture]: ").append(message));

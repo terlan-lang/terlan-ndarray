@@ -5,7 +5,7 @@ module ndarray.Array.
 
 import ndarray.ArrowArray.
 
-import type std.vm.Bytes.
+import std.vm.Bytes.
 
 /**
  * Opaque CPU array with package-owned shared storage, shape, offset, and element strides.

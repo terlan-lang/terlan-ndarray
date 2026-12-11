@@ -12,9 +12,9 @@ import std.io.Console.{eprintln, println}.
 import std.io.{Directory, File}.
 import std.system.{Environment, Platform, Process}.
 
-import type std.core.{Option, Result}.
-import type std.data.Json.
-import type std.system.Process.{EnvironmentEntry, Output}.
+import std.core.{Option, Result}.
+import std.data.Json.
+import std.system.Process.{EnvironmentEntry, Output}.
 
 struct Provider {
     architecture: String,

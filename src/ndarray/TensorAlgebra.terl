@@ -5,7 +5,7 @@ module ndarray.TensorAlgebra.
 
 import ndarray.Array.
 
-import type ndarray.Array.{ArrayOrder}.
+import ndarray.Array.{ArrayOrder}.
 
 /**
  * Contracts two tensors over paired normalized axis lists.

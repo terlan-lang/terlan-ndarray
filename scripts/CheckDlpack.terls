@@ -11,9 +11,9 @@ import std.io.Console.{eprintln, println}.
 import std.io.{Directory, File}.
 import std.system.{Arguments, Environment, Platform, Process}.
 
-import type std.core.Result.
-import type std.data.Json.
-import type std.system.Process.{EnvironmentEntry, Output}.
+import std.core.Result.
+import std.data.Json.
+import std.system.Process.{EnvironmentEntry, Output}.
 
 struct WorkflowResult {
     ndarray_revision: String,

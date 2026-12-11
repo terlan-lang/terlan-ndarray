@@ -12,10 +12,10 @@ import std.io.{Directory, File}.
 import std.regex.Regex.
 import std.system.{Arguments, Environment, Platform, Process}.
 
-import type std.core.Option.
-import type std.io.File.TextFile.
-import type std.regex.Regex.{Regex}.
-import type std.system.Process.{EnvironmentEntry}.
+import std.core.Option.
+import std.io.File.TextFile.
+import std.regex.Regex.{Regex}.
+import std.system.Process.{EnvironmentEntry}.
 
 struct SourceStats {
     valid: Bool,

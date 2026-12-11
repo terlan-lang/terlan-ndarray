@@ -6,3 +6,6 @@
 *.log
 *.pyc
 __pycache__/
+
+# Compiler interfaces and execution caches
+**/.terlan/

@@ -1,4 +1,4 @@
-import type ndarray.Array.{ArrayOrder}.
+import ndarray.Array.{ArrayOrder}.
 
 /** Owns the samples and broadcast-shaped step returned by a linspace call. */
 pub struct LinspaceWithStep {

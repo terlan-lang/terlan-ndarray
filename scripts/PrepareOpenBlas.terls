@@ -11,8 +11,8 @@ import std.io.Console.{eprintln, println}.
 import std.io.{Directory, File}.
 import std.system.{Environment, Platform, Process}.
 
-import type std.core.Result.
-import type std.data.Json.
+import std.core.Result.
+import std.data.Json.
 
 struct Dependency {
     archive_url: String,
