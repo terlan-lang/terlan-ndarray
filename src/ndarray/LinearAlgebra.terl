@@ -208,6 +208,14 @@ pub type HermitianTriangle: Int = LOWER = 0 | UPPER = 1.
  */
 pub type QrMode: Int = REDUCED = 0 | COMPLETE = 1 | R = 2 | RAW = 3.
 
+(mode: QrMode) qr_mode_code(): Int ->
+    case mode {
+        QrMode.REDUCED -> 0;
+        QrMode.COMPLETE -> 1;
+        QrMode.R -> 2;
+        QrMode.RAW -> 3
+    }.
+
 /**
  * Computes a Hermitian eigendecomposition from the selected triangle.
  */
@@ -236,7 +244,7 @@ pub lstsq(coefficients: Array, rhs: Array, rcond: Float = 0.0): List[Array] ->
  * Computes reduced, complete, R-only, or raw QR output.
  */
 pub qr(array: Array, mode: QrMode = QrMode.REDUCED): List[Array] ->
-    qr_mode(array, mode).
+    qr_mode(array, mode.qr_mode_code()).
 
 /**
  * Computes a named norm over all dimensions or one/two explicit axes.

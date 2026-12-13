@@ -1818,21 +1818,41 @@ pub type HistogramEstimator: Int = SQUARE_ROOT = 0 | STURGES = 1 | RICE = 2 | SC
  */
 pub type MeshIndexing: Int = XY = 0 | IJ = 1.
 
+(mode: MeshIndexing) indexing_code(): Int ->
+    case mode {
+        MeshIndexing.XY -> 0;
+        MeshIndexing.IJ -> 1
+    }.
+
 /**
  * Selects how out-of-bounds coordinates are handled by `ravel_multi_index`.
  */
 pub type RavelMode: Int = RAISE = 0 | WRAP = 1 | CLIP = 2.
+
+(mode: RavelMode) ravel_mode_code(): Int ->
+    case mode {
+        RavelMode.RAISE -> 0;
+        RavelMode.WRAP -> 1;
+        RavelMode.CLIP -> 2
+    }.
 
 /**
  * Selects how `take` handles indexes outside the selected axis.
  */
 pub type TakeMode: Int = RAISE = 0 | WRAP = 1 | CLIP = 2.
 
+(mode: TakeMode) take_mode_code(): Int ->
+    case mode {
+        TakeMode.RAISE -> 0;
+        TakeMode.WRAP -> 1;
+        TakeMode.CLIP -> 2
+    }.
+
 /**
  * Takes values with an integer index Array while preserving every index dimension.
  */
 pub take(array: Array, indices: Array, axis: Int, mode: TakeMode = TakeMode.RAISE): Array ->
-    take_indices_mode(array, indices, axis, mode).
+    take_indices_mode(array, indices, axis, mode.take_mode_code()).
 
 /**
  * Atomically writes a shaped `take` result into an exact destination Array.
@@ -1844,7 +1864,7 @@ pub take_into(
     axis: Int,
     mode: TakeMode = TakeMode.RAISE,
 ): Unit ->
-    take_indices_into(destination, array, indices, axis, mode).
+    take_indices_into(destination, array, indices, axis, mode.take_mode_code()).
 
 /**
  * Represents the directly typed block-tree forms admitted by `block`.
@@ -1953,7 +1973,7 @@ pub meshgrid(
     sparse: Bool = false,
     copy: Bool = true,
 ): List[Array] ->
-    meshgrid_native(first, remaining, indexing, sparse, copy).
+    meshgrid_native(first, remaining, indexing.indexing_code(), sparse, copy).
 
 /**
  * Returns square-matrix coordinates selected by a typed triangular mask.
@@ -1990,7 +2010,12 @@ pub ravel_multi_index(
     modes: List[RavelMode] = [RavelMode.RAISE],
     order: ArrayOrder = ArrayOrder.C,
 ): Array ->
-    ravel_multi_index_native(coordinates, dimensions, modes, index_order_code(order)).
+    ravel_multi_index_native(
+        coordinates,
+        dimensions,
+        [mode.ravel_mode_code() | mode <- modes],
+        index_order_code(order),
+    ).
 
 /**
  * Converts flat indexes into coordinate arrays with explicit memory order.
