@@ -9,71 +9,61 @@ import ndarray.Array.
  * Evaluates low-to-high power-basis coefficients at every coordinate.
  */
 @compiler.native {ndarray.array.polyval}
-pub polyval(coordinates: Array, coefficients: Array): Array ->
-    native.
+pub polyval(coordinates: Array, coefficients: Array): Array.
 
 /**
  * Returns all complex roots of a finite nonconstant power-basis polynomial.
  */
 @compiler.native {ndarray.array.polyroots}
-pub polyroots(coefficients: Array): Array ->
-    native.
+pub polyroots(coefficients: Array): Array.
 
 /**
  * Fits low-to-high power-basis coefficients by finite SVD least squares.
  */
 @compiler.native {ndarray.array.polyfit}
-pub polyfit(coordinates: Array, values: Array, degree: Int): Array ->
-    native.
+pub polyfit(coordinates: Array, values: Array, degree: Int): Array.
 
 /**
  * Adds two low-to-high polynomial coefficient vectors.
  */
 @compiler.native {ndarray.array.polyadd}
-pub polyadd(lhs: Array, rhs: Array): Array ->
-    native.
+pub polyadd(lhs: Array, rhs: Array): Array.
 
 /**
  * Subtracts two low-to-high polynomial coefficient vectors.
  */
 @compiler.native {ndarray.array.polysub}
-pub polysub(lhs: Array, rhs: Array): Array ->
-    native.
+pub polysub(lhs: Array, rhs: Array): Array.
 
 /**
  * Multiplies two low-to-high polynomial coefficient vectors.
  */
 @compiler.native {ndarray.array.polymul}
-pub polymul(lhs: Array, rhs: Array): Array ->
-    native.
+pub polymul(lhs: Array, rhs: Array): Array.
 
 /**
  * Returns polynomial quotient and remainder as two owned arrays.
  */
 @compiler.native {ndarray.array.polydiv_all}
-pub polydiv_all(lhs: Array, rhs: Array): List[Array] ->
-    native.
+pub polydiv_all(lhs: Array, rhs: Array): List[Array].
 
 /**
  * Differentiates low-to-high polynomial coefficients by a nonnegative order.
  */
 @compiler.native {ndarray.array.polyder}
-pub polyder(coefficients: Array, order: Int): Array ->
-    native.
+pub polyder(coefficients: Array, order: Int): Array.
 
 /**
  * Integrates low-to-high polynomial coefficients with a repeated constant.
  */
 @compiler.native {ndarray.array.polyint}
-pub polyint(coefficients: Array, order: Int, constant: Float): Array ->
-    native.
+pub polyint(coefficients: Array, order: Int, constant: Float): Array.
 
 /**
  * Returns the power-basis companion matrix used for root finding.
  */
 @compiler.native {ndarray.array.polycompanion}
-pub polycompanion(coefficients: Array): Array ->
-    native.
+pub polycompanion(coefficients: Array): Array.
 
 /**
  * Converts coefficients among power, Chebyshev, and Legendre bases over a finite domain and window.
@@ -87,57 +77,49 @@ pub polyconvert(
     domain_maximum: Float,
     window_minimum: Float,
     window_maximum: Float,
-): Array ->
-    native.
+): Array.
 
 /**
  * Returns low-to-high coefficients for a monic polynomial with the supplied roots.
  */
 @compiler.native {ndarray.array.polyfromroots}
-pub polyfromroots(roots: Array): Array ->
-    native.
+pub polyfromroots(roots: Array): Array.
 
 /**
  * Returns coefficients for offset plus scale times x.
  */
 @compiler.native {ndarray.array.polyline}
-pub polyline(offset: Float, scale: Float): Array ->
-    native.
+pub polyline(offset: Float, scale: Float): Array.
 
 /**
  * Multiplies a coefficient vector by x.
  */
 @compiler.native {ndarray.array.polymulx}
-pub polymulx(coefficients: Array): Array ->
-    native.
+pub polymulx(coefficients: Array): Array.
 
 /**
  * Raises a coefficient vector to a nonnegative integer power.
  */
 @compiler.native {ndarray.array.polypow}
-pub polypow(coefficients: Array, exponent: Int): Array ->
-    native.
+pub polypow(coefficients: Array, exponent: Int): Array.
 
 /**
  * Removes redundant leading coefficients under a tolerance.
  */
 @compiler.native {ndarray.array.polytrim}
-pub polytrim(coefficients: Array, tolerance: Float): Array ->
-    native.
+pub polytrim(coefficients: Array, tolerance: Float): Array.
 
 /**
  * Evaluates a monic polynomial directly from roots.
  */
 @compiler.native {ndarray.array.polyvalfromroots}
-pub polyvalfromroots(coordinates: Array, roots: Array): Array ->
-    native.
+pub polyvalfromroots(coordinates: Array, roots: Array): Array.
 
 /**
  * Differentiates tensor coefficients along one axis with linear-variable scaling.
  */
 @compiler.native {ndarray.array.polyder_axis}
-pub polyder_axis(coefficients: Array, order: Int, scale: Float, axis: Int): Array ->
-    native.
+pub polyder_axis(coefficients: Array, order: Int, scale: Float, axis: Int): Array.
 
 /**
  * Integrates tensor coefficients along one axis with per-order constants, a lower bound, and scaling.
@@ -150,22 +132,19 @@ pub polyint_axis(
     lower_bound: Float,
     scale: Float,
     axis: Int,
-): Array ->
-    native.
+): Array.
 
 /**
  * Evaluates root-defined polynomial tensors in Cartesian or broadcast mode.
  */
 @compiler.native {ndarray.array.polyvalfromroots_tensor}
-pub polyvalfromroots_tensor(coordinates: Array, roots: Array, tensor: Bool): Array ->
-    native.
+pub polyvalfromroots_tensor(coordinates: Array, roots: Array, tensor: Bool): Array.
 
 /**
  * Fits selected power-basis degrees to vector or matrix observations.
  */
 @compiler.native {ndarray.array.polyfit_degrees}
-pub polyfit_degrees(coordinates: Array, values: Array, degrees: Array): Array ->
-    native.
+pub polyfit_degrees(coordinates: Array, values: Array, degrees: Array): Array.
 
 /**
  * Fits selected power-basis degrees with one weight per observation.
@@ -176,8 +155,7 @@ pub polyfit_weighted_degrees(
     values: Array,
     degrees: Array,
     weights: Array,
-): Array ->
-    native.
+): Array.
 
 /**
  * Fits contiguous power degrees and returns coefficients plus scaled or unscaled covariance.
@@ -188,8 +166,7 @@ pub polyfit_covariance(
     values: Array,
     degree: Int,
     scale_covariance: Bool,
-): List[Array] ->
-    native.
+): List[Array].
 
 /**
  * Fits weighted contiguous power degrees and returns coefficients plus scaled or unscaled covariance.
@@ -201,54 +178,46 @@ pub polyfit_weighted_covariance(
     degree: Int,
     weights: Array,
     scale_covariance: Bool,
-): List[Array] ->
-    native.
+): List[Array].
 
 /**
  * Builds a power Vandermonde matrix with columns from degree zero upward.
  */
 @compiler.native {ndarray.array.polyvander}
-pub polyvander(coordinates: Array, degree: Int): Array ->
-    native.
+pub polyvander(coordinates: Array, degree: Int): Array.
 
 /**
  * Evaluates a two-dimensional coefficient grid over broadcast coordinates.
  */
 @compiler.native {ndarray.array.polyval2d}
-pub polyval2d(x: Array, y: Array, coefficients: Array): Array ->
-    native.
+pub polyval2d(x: Array, y: Array, coefficients: Array): Array.
 
 /**
  * Evaluates a three-dimensional coefficient grid over broadcast coordinates.
  */
 @compiler.native {ndarray.array.polyval3d}
-pub polyval3d(x: Array, y: Array, z: Array, coefficients: Array): Array ->
-    native.
+pub polyval3d(x: Array, y: Array, z: Array, coefficients: Array): Array.
 
 /**
  * Evaluates a two-dimensional coefficient grid over a Cartesian product.
  */
 @compiler.native {ndarray.array.polygrid2d}
-pub polygrid2d(x: Array, y: Array, coefficients: Array): Array ->
-    native.
+pub polygrid2d(x: Array, y: Array, coefficients: Array): Array.
 
 /**
  * Evaluates a three-dimensional coefficient grid over a Cartesian product.
  */
 @compiler.native {ndarray.array.polygrid3d}
-pub polygrid3d(x: Array, y: Array, z: Array, coefficients: Array): Array ->
-    native.
+pub polygrid3d(x: Array, y: Array, z: Array, coefficients: Array): Array.
 
 /**
  * Builds a two-dimensional broadcast power Vandermonde matrix.
  */
 @compiler.native {ndarray.array.polyvander2d}
-pub polyvander2d(x: Array, y: Array, x_degree: Int, y_degree: Int): Array ->
-    native.
+pub polyvander2d(x: Array, y: Array, x_degree: Int, y_degree: Int): Array.
 
 /**
  * Builds a three-dimensional broadcast power Vandermonde matrix.
  */
 @compiler.native {ndarray.array.polyvander3d}
-pub polyvander3d(x: Array, y: Array, z: Array, x_degree: Int, y_degree: Int, z_degree: Int): Array ->
-    native.
+pub polyvander3d(x: Array, y: Array, z: Array, x_degree: Int, y_degree: Int, z_degree: Int): Array.

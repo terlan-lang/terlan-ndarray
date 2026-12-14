@@ -9,211 +9,181 @@ import ndarray.Array.
  * Converts coefficients to the power basis.
  */
 @compiler.native {ndarray.array.cheb2poly}
-pub cheb2poly(coefficients: Array): Array ->
-    native.
+pub cheb2poly(coefficients: Array): Array.
 
 /**
  * Converts power coefficients to the cheb basis.
  */
 @compiler.native {ndarray.array.poly2cheb}
-pub poly2cheb(coefficients: Array): Array ->
-    native.
+pub poly2cheb(coefficients: Array): Array.
 
 /**
  * Adds coefficient vectors.
  */
 @compiler.native {ndarray.array.chebadd}
-pub chebadd(lhs: Array, rhs: Array): Array ->
-    native.
+pub chebadd(lhs: Array, rhs: Array): Array.
 
 /**
  * Subtracts coefficient vectors.
  */
 @compiler.native {ndarray.array.chebsub}
-pub chebsub(lhs: Array, rhs: Array): Array ->
-    native.
+pub chebsub(lhs: Array, rhs: Array): Array.
 
 /**
  * Multiplies coefficient vectors.
  */
 @compiler.native {ndarray.array.chebmul}
-pub chebmul(lhs: Array, rhs: Array): Array ->
-    native.
+pub chebmul(lhs: Array, rhs: Array): Array.
 
 /**
  * Returns quotient and remainder.
  */
 @compiler.native {ndarray.array.chebdiv}
-pub chebdiv(lhs: Array, rhs: Array): List[Array] ->
-    native.
+pub chebdiv(lhs: Array, rhs: Array): List[Array].
 
 /**
  * Multiplies coefficients by x.
  */
 @compiler.native {ndarray.array.chebmulx}
-pub chebmulx(coefficients: Array): Array ->
-    native.
+pub chebmulx(coefficients: Array): Array.
 
 /**
  * Raises coefficients to a nonnegative power.
  */
 @compiler.native {ndarray.array.chebpow}
-pub chebpow(coefficients: Array, exponent: Int): Array ->
-    native.
+pub chebpow(coefficients: Array, exponent: Int): Array.
 
 /**
  * Differentiates coefficients.
  */
 @compiler.native {ndarray.array.chebder}
-pub chebder(coefficients: Array, order: Int): Array ->
-    native.
+pub chebder(coefficients: Array, order: Int): Array.
 
 /**
  * Integrates coefficients.
  */
 @compiler.native {ndarray.array.chebint}
-pub chebint(coefficients: Array, order: Int, constant: Float): Array ->
-    native.
+pub chebint(coefficients: Array, order: Int, constant: Float): Array.
 
 /**
  * Fits coefficients to samples.
  */
 @compiler.native {ndarray.array.chebfit}
-pub chebfit(coordinates: Array, values: Array, degree: Int): Array ->
-    native.
+pub chebfit(coordinates: Array, values: Array, degree: Int): Array.
 
 /**
  * Builds coefficients from roots.
  */
 @compiler.native {ndarray.array.chebfromroots}
-pub chebfromroots(roots: Array): Array ->
-    native.
+pub chebfromroots(roots: Array): Array.
 
 /**
  * Builds a companion matrix.
  */
 @compiler.native {ndarray.array.chebcompanion}
-pub chebcompanion(coefficients: Array): Array ->
-    native.
+pub chebcompanion(coefficients: Array): Array.
 
 /**
  * Returns polynomial roots.
  */
 @compiler.native {ndarray.array.chebroots}
-pub chebroots(coefficients: Array): Array ->
-    native.
+pub chebroots(coefficients: Array): Array.
 
 /**
  * Removes insignificant high-order coefficients.
  */
 @compiler.native {ndarray.array.chebtrim}
-pub chebtrim(coefficients: Array, tolerance: Float): Array ->
-    native.
+pub chebtrim(coefficients: Array, tolerance: Float): Array.
 
 /**
  * Builds coefficients for offset plus scale times x.
  */
 @compiler.native {ndarray.array.chebline}
-pub chebline(offset: Float, scale: Float): Array ->
-    native.
+pub chebline(offset: Float, scale: Float): Array.
 
 /**
  * Evaluates coefficients.
  */
 @compiler.native {ndarray.array.chebval}
-pub chebval(coordinates: Array, coefficients: Array): Array ->
-    native.
+pub chebval(coordinates: Array, coefficients: Array): Array.
 
 /**
  * Evaluates a two-dimensional coefficient tensor.
  */
 @compiler.native {ndarray.array.chebval2d}
-pub chebval2d(x: Array, y: Array, coefficients: Array): Array ->
-    native.
+pub chebval2d(x: Array, y: Array, coefficients: Array): Array.
 
 /**
  * Evaluates a three-dimensional coefficient tensor.
  */
 @compiler.native {ndarray.array.chebval3d}
-pub chebval3d(x: Array, y: Array, z: Array, coefficients: Array): Array ->
-    native.
+pub chebval3d(x: Array, y: Array, z: Array, coefficients: Array): Array.
 
 /**
  * Evaluates over a two-dimensional Cartesian grid.
  */
 @compiler.native {ndarray.array.chebgrid2d}
-pub chebgrid2d(x: Array, y: Array, coefficients: Array): Array ->
-    native.
+pub chebgrid2d(x: Array, y: Array, coefficients: Array): Array.
 
 /**
  * Evaluates over a three-dimensional Cartesian grid.
  */
 @compiler.native {ndarray.array.chebgrid3d}
-pub chebgrid3d(x: Array, y: Array, z: Array, coefficients: Array): Array ->
-    native.
+pub chebgrid3d(x: Array, y: Array, z: Array, coefficients: Array): Array.
 
 /**
  * Builds a Vandermonde matrix.
  */
 @compiler.native {ndarray.array.chebvander}
-pub chebvander(coordinates: Array, degree: Int): Array ->
-    native.
+pub chebvander(coordinates: Array, degree: Int): Array.
 
 /**
  * Builds a two-dimensional Vandermonde matrix.
  */
 @compiler.native {ndarray.array.chebvander2d}
-pub chebvander2d(x: Array, y: Array, x_degree: Int, y_degree: Int): Array ->
-    native.
+pub chebvander2d(x: Array, y: Array, x_degree: Int, y_degree: Int): Array.
 
 /**
  * Builds a three-dimensional Vandermonde matrix.
  */
 @compiler.native {ndarray.array.chebvander3d}
-pub chebvander3d(x: Array, y: Array, z: Array, x_degree: Int, y_degree: Int, z_degree: Int): Array ->
-    native.
+pub chebvander3d(x: Array, y: Array, z: Array, x_degree: Int, y_degree: Int, z_degree: Int): Array.
 
 /**
  * Returns Gaussian quadrature nodes and weights.
  */
 @compiler.native {ndarray.array.chebgauss}
-pub chebgauss(degree: Int): Array ->
-    native.
+pub chebgauss(degree: Int): Array.
 
 /**
  * Evaluates the orthogonality weight function.
  */
 @compiler.native {ndarray.array.chebweight}
-pub chebweight(coordinates: Array): Array ->
-    native.
+pub chebweight(coordinates: Array): Array.
 
 /**
  * Returns first-kind Chebyshev points.
  */
 @compiler.native {ndarray.array.chebpts1}
-pub chebpts1(count: Int): Array ->
-    native.
+pub chebpts1(count: Int): Array.
 
 /**
  * Returns second-kind Chebyshev points.
  */
 @compiler.native {ndarray.array.chebpts2}
-pub chebpts2(count: Int): Array ->
-    native.
+pub chebpts2(count: Int): Array.
 
 /**
  * Interpolates sampled values in the Chebyshev basis.
  */
 @compiler.native {ndarray.array.chebinterpolate}
-pub chebinterpolate(values: Array): Array ->
-    native.
+pub chebinterpolate(values: Array): Array.
 
 /**
  * Differentiates Chebyshev coefficient lanes along an axis with derivative scaling.
  */
 @compiler.native {ndarray.array.chebder_axis}
-pub chebder(coefficients: Array, order: Int, scale: Float, axis: Int): Array ->
-    native.
+pub chebder(coefficients: Array, order: Int, scale: Float, axis: Int): Array.
 
 /**
  * Integrates Chebyshev coefficient lanes along an axis with constants, a lower bound, and scaling.
@@ -226,26 +196,22 @@ pub chebint(
     lower_bound: Float,
     scale: Float,
     axis: Int,
-): Array ->
-    native.
+): Array.
 
 /**
  * Evaluates Chebyshev coefficient tensors with Cartesian or broadcast semantics.
  */
 @compiler.native {ndarray.array.chebval_tensor}
-pub chebval(coordinates: Array, coefficients: Array, tensor: Bool): Array ->
-    native.
+pub chebval(coordinates: Array, coefficients: Array, tensor: Bool): Array.
 
 /**
  * Fits selected Chebyshev degrees to scalar or matrix-valued samples.
  */
 @compiler.native {ndarray.array.chebfit_degrees}
-pub chebfit(coordinates: Array, values: Array, degrees: Array): Array ->
-    native.
+pub chebfit(coordinates: Array, values: Array, degrees: Array): Array.
 
 /**
  * Fits selected Chebyshev degrees using sample weights.
  */
 @compiler.native {ndarray.array.chebfit_weighted_degrees}
-pub chebfit(coordinates: Array, values: Array, degrees: Array, weights: Array): Array ->
-    native.
+pub chebfit(coordinates: Array, values: Array, degrees: Array, weights: Array): Array.

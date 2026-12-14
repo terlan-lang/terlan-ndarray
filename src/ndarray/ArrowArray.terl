@@ -12,19 +12,16 @@ pub opaque type ArrowArray.
  * Returns the flattened Arrow element count.
  */
 @compiler.native {ndarray.arrow_array.length}
-pub (arrow: ArrowArray) length(): Int ->
-    native.
+pub (arrow: ArrowArray) length(): Int.
 
 /**
  * Returns zero under the ndarray no-null Arrow policy.
  */
 @compiler.native {ndarray.arrow_array.null_count}
-pub (arrow: ArrowArray) null_count(): Int ->
-    native.
+pub (arrow: ArrowArray) null_count(): Int.
 
 /**
  * Releases the Arrow C Data callbacks exactly once.
  */
 @compiler.native {ndarray.arrow_array.dispose}
-pub (arrow: ArrowArray) dispose(): Unit ->
-    native.
+pub (arrow: ArrowArray) dispose(): Unit.

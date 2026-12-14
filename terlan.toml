@@ -1,5 +1,5 @@
 [package]
-compiler = ">= 0.0.10"
+compiler = ">= 0.0.11"
 name = "terlan-ndarray"
 version = "0.0.7"
 namespace = "ndarray"

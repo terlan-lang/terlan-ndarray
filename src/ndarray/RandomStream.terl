@@ -14,8 +14,7 @@ pub opaque type RandomStream.
  * Creates a deterministic ChaCha8 stream at an explicit seed.
  */
 @compiler.native {ndarray.random_stream.new}
-pub new(seed: Int): RandomStream ->
-    native.
+pub new(seed: Int): RandomStream.
 
 /**
  * Samples one package-private broadcast distribution family.
@@ -26,269 +25,187 @@ sample_broadcast(
     parameter_handles: List[Array],
     distribution: Int,
     dtype: Int,
-): Array ->
-    native.
+): Array.
 
 /**
  * Advances the stream while creating uniform floating samples.
  */
 @compiler.native {ndarray.random_stream.uniform}
-pub (stream: RandomStream) uniform(shape: List[Int], low: Float, high: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) uniform(shape: List[Int], low: Float, high: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while atomically filling a C-contiguous floating destination with uniform samples in the half-open interval from zero through one.
  */
 @compiler.native {ndarray.random_stream.uniform_into}
-pub (stream: RandomStream) uniform_into(destination: Array): Unit ->
-    native.
+pub (stream: RandomStream) uniform_into(destination: Array): Unit.
 
 /**
  * Advances the stream while creating normally distributed floating samples.
  */
 @compiler.native {ndarray.random_stream.normal}
-pub (stream: RandomStream) normal(
-    shape: List[Int],
-    mean: Float,
-    standard_deviation: Float,
-    dtype: Int,
-): Array ->
-    native.
+pub (stream: RandomStream) normal(shape: List[Int], mean: Float, standard_deviation: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling a beta distribution.
  */
 @compiler.native {ndarray.random_stream.beta}
-pub (stream: RandomStream) beta(shape: List[Int], alpha: Float, beta: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) beta(shape: List[Int], alpha: Float, beta: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling a gamma distribution.
  */
 @compiler.native {ndarray.random_stream.gamma}
-pub (stream: RandomStream) gamma(
-    shape: List[Int],
-    distribution_shape: Float,
-    scale: Float,
-    dtype: Int,
-): Array ->
-    native.
+pub (stream: RandomStream) gamma(shape: List[Int], distribution_shape: Float, scale: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling binomial counts.
  */
 @compiler.native {ndarray.random_stream.binomial}
-pub (stream: RandomStream) binomial(
-    shape: List[Int],
-    trials: Int,
-    probability: Float,
-    dtype: Int,
-): Array ->
-    native.
+pub (stream: RandomStream) binomial(shape: List[Int], trials: Int, probability: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling Poisson counts.
  */
 @compiler.native {ndarray.random_stream.poisson}
-pub (stream: RandomStream) poisson(shape: List[Int], lambda: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) poisson(shape: List[Int], lambda: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling a standard normal distribution.
  */
 @compiler.native {ndarray.random_stream.standard_normal}
-pub (stream: RandomStream) standard_normal(shape: List[Int], dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) standard_normal(shape: List[Int], dtype: Int): Array.
 
 /**
  * Advances the stream while atomically filling a C-contiguous floating destination with standard normal samples.
  */
 @compiler.native {ndarray.random_stream.standard_normal_into}
-pub (stream: RandomStream) standard_normal_into(destination: Array): Unit ->
-    native.
+pub (stream: RandomStream) standard_normal_into(destination: Array): Unit.
 
 /**
  * Advances the stream while sampling a chi-square distribution.
  */
 @compiler.native {ndarray.random_stream.chisquare}
-pub (stream: RandomStream) chisquare(shape: List[Int], degrees_of_freedom: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) chisquare(shape: List[Int], degrees_of_freedom: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling a Fisher F distribution.
  */
 @compiler.native {ndarray.random_stream.f}
-pub (stream: RandomStream) f(
-    shape: List[Int],
-    numerator_degrees: Float,
-    denominator_degrees: Float,
-    dtype: Int,
-): Array ->
-    native.
+pub (stream: RandomStream) f(shape: List[Int], numerator_degrees: Float, denominator_degrees: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling a Gumbel distribution.
  */
 @compiler.native {ndarray.random_stream.gumbel}
-pub (stream: RandomStream) gumbel(shape: List[Int], location: Float, scale: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) gumbel(shape: List[Int], location: Float, scale: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling a log-normal distribution.
  */
 @compiler.native {ndarray.random_stream.lognormal}
-pub (stream: RandomStream) lognormal(shape: List[Int], mean: Float, sigma: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) lognormal(shape: List[Int], mean: Float, sigma: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling NumPy's zero-based Pareto distribution.
  */
 @compiler.native {ndarray.random_stream.pareto}
-pub (stream: RandomStream) pareto(shape: List[Int], distribution_shape: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) pareto(shape: List[Int], distribution_shape: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling NumPy's power distribution.
  */
 @compiler.native {ndarray.random_stream.power}
-pub (stream: RandomStream) power(shape: List[Int], distribution_shape: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) power(shape: List[Int], distribution_shape: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling an exponential distribution parameterized by scale.
  */
 @compiler.native {ndarray.random_stream.exponential}
-pub (stream: RandomStream) exponential(shape: List[Int], scale: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) exponential(shape: List[Int], scale: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling a unit-scale exponential distribution.
  */
 @compiler.native {ndarray.random_stream.standard_exponential}
-pub (stream: RandomStream) standard_exponential(shape: List[Int], dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) standard_exponential(shape: List[Int], dtype: Int): Array.
 
 /**
  * Advances the stream while atomically filling a C-contiguous floating destination with unit-scale exponential samples.
  */
 @compiler.native {ndarray.random_stream.standard_exponential_into}
-pub (stream: RandomStream) standard_exponential_into(destination: Array): Unit ->
-    native.
+pub (stream: RandomStream) standard_exponential_into(destination: Array): Unit.
 
 /**
  * Advances the stream while sampling a unit-scale gamma distribution.
  */
 @compiler.native {ndarray.random_stream.standard_gamma}
-pub (stream: RandomStream) standard_gamma(
-    shape: List[Int],
-    distribution_shape: Float,
-    dtype: Int,
-): Array ->
-    native.
+pub (stream: RandomStream) standard_gamma(shape: List[Int], distribution_shape: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while atomically filling a C-contiguous floating destination with unit-scale gamma samples using broadcast distribution-shape parameters.
  */
 @compiler.native {ndarray.random_stream.standard_gamma_into}
-pub (stream: RandomStream) standard_gamma_into(destination: Array, distribution_shapes: Array): Unit ->
-    native.
+pub (stream: RandomStream) standard_gamma_into(destination: Array, distribution_shapes: Array): Unit.
 
 /**
  * Advances the stream while sampling a standard Student t distribution.
  */
 @compiler.native {ndarray.random_stream.standard_t}
-pub (stream: RandomStream) standard_t(shape: List[Int], degrees_of_freedom: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) standard_t(shape: List[Int], degrees_of_freedom: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling a bounded triangular distribution.
  */
 @compiler.native {ndarray.random_stream.triangular}
-pub (stream: RandomStream) triangular(
-    shape: List[Int],
-    left: Float,
-    mode: Float,
-    right: Float,
-    dtype: Int,
-): Array ->
-    native.
+pub (stream: RandomStream) triangular(shape: List[Int], left: Float, mode: Float, right: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling NumPy's unit-scale Weibull distribution.
  */
 @compiler.native {ndarray.random_stream.weibull}
-pub (stream: RandomStream) weibull(shape: List[Int], distribution_shape: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) weibull(shape: List[Int], distribution_shape: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling one-based geometric trial counts.
  */
 @compiler.native {ndarray.random_stream.geometric}
-pub (stream: RandomStream) geometric(shape: List[Int], probability: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) geometric(shape: List[Int], probability: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling hypergeometric success counts.
  */
 @compiler.native {ndarray.random_stream.hypergeometric}
-pub (stream: RandomStream) hypergeometric(
-    shape: List[Int],
-    good: Int,
-    bad: Int,
-    samples: Int,
-    dtype: Int,
-): Array ->
-    native.
+pub (stream: RandomStream) hypergeometric(shape: List[Int], good: Int, bad: Int, samples: Int, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling Zipf counts through a zeta distribution.
  */
 @compiler.native {ndarray.random_stream.zipf}
-pub (stream: RandomStream) zipf(shape: List[Int], exponent: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) zipf(shape: List[Int], exponent: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling a standard Cauchy distribution.
  */
 @compiler.native {ndarray.random_stream.standard_cauchy}
-pub (stream: RandomStream) standard_cauchy(shape: List[Int], dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) standard_cauchy(shape: List[Int], dtype: Int): Array.
 
 /**
  * Advances the stream while sampling a Laplace distribution.
  */
 @compiler.native {ndarray.random_stream.laplace}
-pub (stream: RandomStream) laplace(
-    shape: List[Int],
-    location: Float,
-    scale: Float,
-    dtype: Int,
-): Array ->
-    native.
+pub (stream: RandomStream) laplace(shape: List[Int], location: Float, scale: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling a logistic distribution.
  */
 @compiler.native {ndarray.random_stream.logistic}
-pub (stream: RandomStream) logistic(
-    shape: List[Int],
-    location: Float,
-    scale: Float,
-    dtype: Int,
-): Array ->
-    native.
+pub (stream: RandomStream) logistic(shape: List[Int], location: Float, scale: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling negative-binomial failure counts.
  */
 @compiler.native {ndarray.random_stream.negative_binomial}
-pub (stream: RandomStream) negative_binomial(
-    shape: List[Int],
-    successes: Float,
-    probability: Float,
-    dtype: Int,
-): Array ->
-    native.
+pub (stream: RandomStream) negative_binomial(shape: List[Int], successes: Float, probability: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling a noncentral chi-square distribution.
@@ -299,8 +216,7 @@ pub (stream: RandomStream) noncentral_chisquare(
     degrees_of_freedom: Float,
     noncentrality: Float,
     dtype: Int,
-): Array ->
-    native.
+): Array.
 
 /**
  * Advances the stream while sampling a noncentral Fisher F distribution.
@@ -312,53 +228,37 @@ pub (stream: RandomStream) noncentral_f(
     denominator_degrees: Float,
     noncentrality: Float,
     dtype: Int,
-): Array ->
-    native.
+): Array.
 
 /**
  * Advances the stream while sampling a Rayleigh distribution.
  */
 @compiler.native {ndarray.random_stream.rayleigh}
-pub (stream: RandomStream) rayleigh(shape: List[Int], scale: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) rayleigh(shape: List[Int], scale: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling a Wald distribution.
  */
 @compiler.native {ndarray.random_stream.wald}
-pub (stream: RandomStream) wald(shape: List[Int], mean: Float, scale: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) wald(shape: List[Int], mean: Float, scale: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling positive logarithmic-series counts.
  */
 @compiler.native {ndarray.random_stream.logseries}
-pub (stream: RandomStream) logseries(shape: List[Int], probability: Float, dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) logseries(shape: List[Int], probability: Float, dtype: Int): Array.
 
 /**
  * Advances the stream while sampling circular von Mises values.
  */
 @compiler.native {ndarray.random_stream.vonmises}
-pub (stream: RandomStream) vonmises(
-    shape: List[Int],
-    mean: Float,
-    concentration: Float,
-    dtype: Int,
-): Array ->
-    native.
+pub (stream: RandomStream) vonmises(shape: List[Int], mean: Float, concentration: Float, dtype: Int): Array.
 
 /**
  * Samples rank-one source values with weighted replacement policy.
  */
 @compiler.native {ndarray.random_stream.choice}
-pub (stream: RandomStream) choice(
-    source: Array,
-    shape: List[Int],
-    probabilities: Array,
-    replacement: Bool,
-): Array ->
-    native.
+pub (stream: RandomStream) choice(source: Array, shape: List[Int], probabilities: Array, replacement: Bool): Array.
 
 /**
  * Samples source values along one axis with explicit output-order policy.
@@ -372,8 +272,7 @@ sample_choice_axis(
     replacement: Bool,
     axis: Int,
     shuffle: Bool,
-): Array ->
-    native.
+): Array.
 
 /**
  * Samples uniformly along one source axis without a probability array.
@@ -386,86 +285,61 @@ sample_choice_uniform_axis(
     replacement: Bool,
     axis: Int,
     shuffle: Bool,
-): Array ->
-    native.
+): Array.
 
 /**
  * Samples simplex vectors parameterized by rank-one positive concentrations.
  */
 @compiler.native {ndarray.random_stream.dirichlet}
-pub (stream: RandomStream) dirichlet(alpha: Array, shape: List[Int], dtype: Int): Array ->
-    native.
+pub (stream: RandomStream) dirichlet(alpha: Array, shape: List[Int], dtype: Int): Array.
 
 /**
  * Samples category counts whose final axis sums to the trial count.
  */
 @compiler.native {ndarray.random_stream.multinomial}
-pub (stream: RandomStream) multinomial(
-    trials: Int,
-    probabilities: Array,
-    shape: List[Int],
-    dtype: Int,
-): Array ->
-    native.
+pub (stream: RandomStream) multinomial(trials: Int, probabilities: Array, shape: List[Int], dtype: Int): Array.
 
 /**
  * Samples category counts without replacement from a finite population.
  */
 @compiler.native {ndarray.random_stream.multivariate_hypergeometric}
-pub (stream: RandomStream) multivariate_hypergeometric(
-    colors: Array,
-    samples: Int,
-    shape: List[Int],
-    dtype: Int,
-): Array ->
-    native.
+pub (stream: RandomStream) multivariate_hypergeometric(colors: Array, samples: Int, shape: List[Int], dtype: Int): Array.
 
 /**
  * Samples correlated vectors from a positive-definite covariance matrix.
  */
 @compiler.native {ndarray.random_stream.multivariate_normal}
-pub (stream: RandomStream) multivariate_normal(
-    mean: Array,
-    covariance: Array,
-    shape: List[Int],
-    dtype: Int,
-): Array ->
-    native.
+pub (stream: RandomStream) multivariate_normal(mean: Array, covariance: Array, shape: List[Int], dtype: Int): Array.
 
 /**
  * Advances the stream while creating bounded integer samples.
  */
 @compiler.native {ndarray.random_stream.integers}
-pub integers(stream: RandomStream, shape: List[Int], low: Int, high: Int, dtype: Int): Array ->
-    native.
+pub integers(stream: RandomStream, shape: List[Int], low: Int, high: Int, dtype: Int): Array.
 
 /**
  * Advances the stream while creating Bernoulli samples.
  */
 @compiler.native {ndarray.random_stream.bernoulli}
-pub (stream: RandomStream) bernoulli(shape: List[Int], probability: Float): Array ->
-    native.
+pub (stream: RandomStream) bernoulli(shape: List[Int], probability: Float): Array.
 
 /**
  * Advances the stream while creating a permutation of consecutive integers.
  */
 @compiler.native {ndarray.random_stream.permutation}
-pub (stream: RandomStream) permutation(length: Int): Array ->
-    native.
+pub (stream: RandomStream) permutation(length: Int): Array.
 
 /**
  * Advances the stream while returning an independently owned shuffled array.
  */
 @compiler.native {ndarray.random_stream.shuffle}
-pub (stream: RandomStream) shuffle(array: Array, axis: Int): Array ->
-    native.
+pub (stream: RandomStream) shuffle(array: Array, axis: Int): Array.
 
 /**
  * Disposes an owned stream exactly once.
  */
 @compiler.native {ndarray.random_stream.dispose}
-pub (stream: RandomStream) dispose(): Unit ->
-    native.
+pub (stream: RandomStream) dispose(): Unit.
 
 /**
  * Samples uniform values in the half-open unit interval.
@@ -495,13 +369,7 @@ pub (stream: RandomStream) choice(
 /**
  * Samples source values uniformly along one axis.
  */
-pub (stream: RandomStream) choice(
-    source: Array,
-    shape: List[Int],
-    replacement: Bool,
-    axis: Int,
-    shuffle: Bool,
-): Array ->
+pub (stream: RandomStream) choice(source: Array, shape: List[Int], replacement: Bool, axis: Int, shuffle: Bool): Array ->
     sample_choice_uniform_axis(stream, source, shape, replacement, axis, shuffle).
 
 /**
@@ -510,8 +378,7 @@ pub (stream: RandomStream) choice(
 pub (stream: RandomStream) choice(population: Int, shape: List[Int], replacement: Bool): Array ->
     let source = arange(population);
     let output = sample_choice_uniform_axis(stream, source, shape, replacement, 0, true);
-    ndarray.Array.dispose(source);
-    output.
+    (ndarray.Array.dispose(source); output).
 
 /**
  * Samples a broadcast-compatible normal distribution from array parameters.
@@ -552,11 +419,7 @@ pub (stream: RandomStream) chisquare(degrees_of_freedom: Array, dtype: Int = 3):
 /**
  * Samples a broadcast-compatible Fisher F distribution from array parameters.
  */
-pub (stream: RandomStream) f(
-    numerator_degrees: Array,
-    denominator_degrees: Array,
-    dtype: Int = 3,
-): Array ->
+pub (stream: RandomStream) f(numerator_degrees: Array, denominator_degrees: Array, dtype: Int = 3): Array ->
     sample_broadcast(stream, [numerator_degrees, denominator_degrees], 7, dtype).
 
 /**
@@ -616,11 +479,7 @@ pub (stream: RandomStream) logistic(location: Array, scale: Array, dtype: Int = 
 /**
  * Samples a broadcast-compatible noncentral chi-square distribution from array parameters.
  */
-pub (stream: RandomStream) noncentral_chisquare(
-    degrees_of_freedom: Array,
-    noncentrality: Array,
-    dtype: Int = 3,
-): Array ->
+pub (stream: RandomStream) noncentral_chisquare(degrees_of_freedom: Array, noncentrality: Array, dtype: Int = 3): Array ->
     sample_broadcast(stream, [degrees_of_freedom, noncentrality], 17, dtype).
 
 /**
@@ -667,12 +526,7 @@ pub (stream: RandomStream) geometric(probability: Array, dtype: Int = 2): Array 
 /**
  * Samples broadcast-compatible hypergeometric counts from array parameters.
  */
-pub (stream: RandomStream) hypergeometric(
-    good: Array,
-    bad: Array,
-    samples: Array,
-    dtype: Int = 2,
-): Array ->
+pub (stream: RandomStream) hypergeometric(good: Array, bad: Array, samples: Array, dtype: Int = 2): Array ->
     sample_broadcast(stream, [good, bad, samples], 24, dtype).
 
 /**
@@ -690,11 +544,7 @@ pub (stream: RandomStream) zipf(exponent: Array, dtype: Int = 2): Array ->
 /**
  * Samples broadcast-compatible negative-binomial counts from array parameters.
  */
-pub (stream: RandomStream) negative_binomial(
-    successes: Array,
-    probability: Array,
-    dtype: Int = 2,
-): Array ->
+pub (stream: RandomStream) negative_binomial(successes: Array, probability: Array, dtype: Int = 2): Array ->
     sample_broadcast(stream, [successes, probability], 27, dtype).
 
 /**
@@ -706,7 +556,8 @@ pub (stream: RandomStream) logseries(probability: Array, dtype: Int = 2): Array 
 /**
  * Samples broadcast-compatible bounded integers with optional inclusive upper bounds.
  */
-pub integers(stream: RandomStream,
+pub integers(
+    stream: RandomStream,
     low: Array,
     high: Array,
     dtype: Int = 2,
@@ -714,13 +565,14 @@ pub integers(stream: RandomStream,
 ): Array ->
     if {
         endpoint -> sample_broadcast(stream, [low, high], 30, dtype);
-        true -> sample_broadcast(stream, [low, high], 29, dtype)
+        _ -> sample_broadcast(stream, [low, high], 29, dtype)
     }.
 
 /**
  * Samples one requested shape of bounded integers with optional inclusive upper bounds.
  */
-pub integers(stream: RandomStream,
+pub integers(
+    stream: RandomStream,
     shape: List[Int],
     low: Int,
     high: Int,
