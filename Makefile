@@ -12,6 +12,7 @@ generate:
 	rm -rf "$(GENERATED)"
 	"$(TERLC)" bind c --manifest "$(MANIFEST)" --out "$(GENERATED)"
 	python3 scripts/PreferReceivers.py "$(TERLC)" "$(GENERATED)/src"
+	cd "$(GENERATED)" && "$(abspath $(TERLC))" check src
 
 prepare-openblas:
 	@test -x "$(TERLC)" || { echo "missing terlc: $(TERLC)" >&2; exit 1; }
