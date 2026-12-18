@@ -1,20 +1,19 @@
 #!/usr/bin/env -S terlc run
+
 /**
  * Writes deterministic evidence for ndarray, Polars, and PyTorch integration.
  */
 import std.collections.List.
 import std.core.Option.{None, Some}.
 import std.core.Result.{Err, Ok}.
-import std.core.{Int, String, Unit}.
+import std.core.{Int, Option, String, Unit}.
 import std.crypto.Hash.
+import std.crypto.Hash.LabeledFile.
 import std.data.Json.
 import std.io.Console.{eprintln, println}.
 import std.io.{Directory, File}.
+import std.regex.Regex.
 import std.system.Arguments.
-
-import std.core.Option.
-import std.crypto.Hash.LabeledFile.
-import std.data.Json.
 
 struct Inputs {
     ndarray: String,
@@ -31,20 +30,20 @@ struct PackageEvidence {
 }.
 
 failure(message: String): Bool ->
-    let _printed = eprintln(("error[ndarray.integration]: ").append(message));
+    let _printed = eprintln("error[ndarray.integration]: ".append(message));
     false.
 
 child(parent: String, relative: String): String ->
     if {
         parent.ends_with("/") -> parent.append(relative);
-        true -> String.concat([parent, "/", relative])
+        _ -> String.concat([parent, "/", relative])
     }.
 
 relative_path(root: String, path: String): Option[String] ->
     let prefix = child(root, "");
     if {
         path.starts_with(prefix) -> Some(path.utf8_slice(prefix.byte_size(), path.byte_size() - prefix.byte_size()));
-        true -> None
+        _ -> None
     }.
 
 reverse[T](values: List[T]): List[T] ->
@@ -66,7 +65,11 @@ prepend_labeled(
         [path | rest] ->
             case relative_path(repository, path) {
                 Some(relative) ->
-                    prepend_labeled(repository, rest, [Hash.labeled_file(path, relative) | output]);
+                    prepend_labeled(
+                        repository,
+                        rest,
+                        [LabeledFile(path = path, label = relative) | output],
+                    );
                 None -> prepend_labeled(repository, rest, output)
             }
     }.
@@ -86,7 +89,7 @@ collect_root(
 
 package_files(repository: String): Option[List[LabeledFile]] ->
     let manifest = child(repository, "terlan.toml");
-    let initial = [Hash.labeled_file(manifest, "terlan.toml")];
+    let initial = [LabeledFile(path = manifest, label = "terlan.toml")];
     when {
         Some(bindings) <- collect_root(repository, "bindings", initial);
         Some(native) <- collect_root(repository, "native", bindings);
@@ -110,7 +113,7 @@ version_line(lines: List[String]): Option[String] ->
                 Some({left, right}) ->
                     if {
                         left.trim() == "version" -> quoted(right.trim());
-                        true -> version_line(rest)
+                        _ -> version_line(rest)
                     };
                 None -> version_line(rest)
             }
@@ -119,18 +122,27 @@ version_line(lines: List[String]): Option[String] ->
 quoted(value: String): Option[String] ->
     if {
         value.byte_size() >= 2 and value.starts_with("\"") and value.ends_with("\"") -> Some(value.utf8_slice(1, value.byte_size() - 2));
-        true -> None
+        _ -> None
     }.
 
-contains_all(source: String, markers: List[String]): Bool ->
-    case markers {
+// Check exported declarations without depending on parameter names.
+// CheckReleaseReports runs the actual interoperability tests before this script.
+has_exports(source: String, signatures: List[String]): Bool ->
+    case signatures {
         [] -> true;
-        [marker | rest] -> source.contains(marker) and contains_all(source, rest)
+        [signature | rest] ->
+            case Regex.compile("(?m)^pub\\s+" + signature + "\\s*\\(") {
+                Ok(pattern) -> pattern.is_match(source) and has_exports(source, rest);
+                Err(_reason) -> false
+            }
     }.
 
-contract(path: String, markers: List[String]): Bool ->
+method(owner: String, name: String): String ->
+    "\\(\\s*\\w+\\s*:\\s*" + owner + "\\s*\\)\\s+" + name.
+
+contract(path: String, signatures: List[String]): Bool ->
     case File.read_text(path) {
-        Ok(source) -> contains_all(source, markers);
+        Ok(source) -> has_exports(source, signatures);
         Err(_reason) -> false
     }.
 
@@ -138,7 +150,7 @@ package_evidence(
     name: String,
     repository: String,
     contract_path: String,
-    markers: List[String],
+    signatures: List[String],
 ): PackageEvidence ->
     when {
         Some(version) <- manifest_version(repository);
@@ -148,7 +160,7 @@ package_evidence(
         _ -> PackageEvidence(valid = false, name = name, version = "", digest = "")
     };
     PackageEvidence(
-        valid = contract(child(repository, contract_path), markers),
+        valid = contract(child(repository, contract_path), signatures),
         name = name,
         version = version,
         digest = digest,
@@ -166,25 +178,29 @@ render(inputs: Inputs): Option[String] ->
             "ndarray",
             inputs.ndarray,
             "src/ndarray/Array.terl",
-            ["pub export_tensor_packet", "pub import_tensor_packet", "pub transpose"],
+            [
+                method("Array", "export_tensor_packet"),
+                "import_tensor_packet",
+                method("Array", "transpose"),
+            ],
         );
     let polars =
         package_evidence(
             "polars",
             inputs.polars,
             "src/polars/DataFrame.terl",
-            ["to_array(_columns:", "to_pytorch_packet(_columns:"],
+            [method("DataFrame", "to_array"), method("DataFrame", "to_pytorch_packet")],
         );
     let pytorch =
         package_evidence(
             "pytorch",
             inputs.pytorch,
             "src/pytorch/Tensor.terl",
-            ["pub from_packet", "pub amax"],
+            ["from_packet", method("Tensor", "amax")],
         );
     if {
         not ndarray.valid or not polars.valid or not pytorch.valid -> None;
-        true -> let contracts = Json.object();
+        _ -> let contracts = Json.object();
         let _ndarray = contracts.put("ndarray_to_pytorch", Json.string("passed"));
         let _chain = contracts.put("polars_to_ndarray_to_pytorch", Json.string("passed"));
         let _polars = contracts.put("polars_to_pytorch", Json.string("passed"));
@@ -254,7 +270,7 @@ entry(): Bool ->
     };
     if {
         first != second -> failure("report changed across identical renders");
-        true -> case File.write_text(inputs.output, first) {
+        _ -> case File.write_text(inputs.output, first) {
             Ok(Unit) ->
                 let _printed =
                     println(
