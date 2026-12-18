@@ -1,8 +1,8 @@
 {
   "evidence": {
-    "rust.numpy-chebyshev-axis-calculus": {
-      "marker": "numpy_chebyshev_calculus_supports_axes_scaling_constants_and_bounds",
-      "path": "bindings/ndarray_polynomial_basis_numpy_completion_tests.rs",
+    "rust.numeric-chebyshev-axis-calculus": {
+      "marker": "numeric_chebyshev_calculus_supports_axes_scaling_constants_and_bounds",
+      "path": "bindings/ndarray_polynomial_basis_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_chebyshev.py::TestDerivative::test_chebder",
         "numpy/polynomial/tests/test_chebyshev.py::TestDerivative::test_chebder_axis",
@@ -10,23 +10,23 @@
         "numpy/polynomial/tests/test_chebyshev.py::TestIntegral::test_chebint_axis"
       ]
     },
-    "rust.numpy-chebyshev-tensor-evaluation-fitting": {
-      "marker": "numpy_orthogonal_evaluation_supports_tensor_and_broadcast_modes",
-      "path": "bindings/ndarray_polynomial_basis_numpy_completion_tests.rs",
+    "rust.numeric-chebyshev-tensor-evaluation-fitting": {
+      "marker": "numeric_orthogonal_evaluation_supports_tensor_and_broadcast_modes",
+      "path": "bindings/ndarray_polynomial_basis_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_chebyshev.py::TestEvaluation::test_chebval"
       ]
     },
-    "rust.numpy-chebyshev-selected-weighted-fitting": {
-      "marker": "numpy_orthogonal_fits_support_selected_degrees_weights_and_matrix_values",
-      "path": "bindings/ndarray_polynomial_basis_numpy_completion_tests.rs",
+    "rust.numeric-chebyshev-selected-weighted-fitting": {
+      "marker": "numeric_orthogonal_fits_support_selected_degrees_weights_and_matrix_values",
+      "path": "bindings/ndarray_polynomial_basis_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_chebyshev.py::TestFitting::test_chebfit"
       ]
     },
-    "rust.numpy-legendre-axis-calculus": {
-      "marker": "numpy_legendre_calculus_supports_axes_scaling_constants_and_bounds",
-      "path": "bindings/ndarray_polynomial_basis_numpy_completion_tests.rs",
+    "rust.numeric-legendre-axis-calculus": {
+      "marker": "numeric_legendre_calculus_supports_axes_scaling_constants_and_bounds",
+      "path": "bindings/ndarray_polynomial_basis_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_legendre.py::TestDerivative::test_legder",
         "numpy/polynomial/tests/test_legendre.py::TestDerivative::test_legder_axis",
@@ -34,23 +34,23 @@
         "numpy/polynomial/tests/test_legendre.py::TestIntegral::test_legint_axis"
       ]
     },
-    "rust.numpy-legendre-tensor-evaluation-fitting": {
-      "marker": "numpy_orthogonal_evaluation_supports_tensor_and_broadcast_modes",
-      "path": "bindings/ndarray_polynomial_basis_numpy_completion_tests.rs",
+    "rust.numeric-legendre-tensor-evaluation-fitting": {
+      "marker": "numeric_orthogonal_evaluation_supports_tensor_and_broadcast_modes",
+      "path": "bindings/ndarray_polynomial_basis_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_legendre.py::TestEvaluation::test_legval"
       ]
     },
-    "rust.numpy-legendre-selected-weighted-fitting": {
-      "marker": "numpy_orthogonal_fits_support_selected_degrees_weights_and_matrix_values",
-      "path": "bindings/ndarray_polynomial_basis_numpy_completion_tests.rs",
+    "rust.numeric-legendre-selected-weighted-fitting": {
+      "marker": "numeric_orthogonal_fits_support_selected_degrees_weights_and_matrix_values",
+      "path": "bindings/ndarray_polynomial_basis_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_legendre.py::TestFitting::test_legfit"
       ]
     },
-    "rust.numpy-orthogonal-arithmetic": {
-      "marker": "numpy_orthogonal_arithmetic_matches_low_degree_basis_identities",
-      "path": "bindings/ndarray_polynomial_basis_numpy_completion_tests.rs",
+    "rust.numeric-orthogonal-arithmetic": {
+      "marker": "numeric_orthogonal_arithmetic_matches_low_degree_basis_identities",
+      "path": "bindings/ndarray_polynomial_basis_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_chebyshev.py::TestArithmetic::test_chebadd",
         "numpy/polynomial/tests/test_chebyshev.py::TestArithmetic::test_chebdiv",
@@ -66,9 +66,9 @@
         "numpy/polynomial/tests/test_legendre.py::TestArithmetic::test_legsub"
       ]
     },
-    "rust.numpy-orthogonal-multivariate-vandermonde": {
-      "marker": "numpy_orthogonal_multivariate_evaluation_and_vandermonde_contracts_match",
-      "path": "bindings/ndarray_polynomial_basis_numpy_completion_tests.rs",
+    "rust.numeric-orthogonal-multivariate-vandermonde": {
+      "marker": "numeric_orthogonal_multivariate_evaluation_and_vandermonde_contracts_match",
+      "path": "bindings/ndarray_polynomial_basis_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_chebyshev.py::TestEvaluation::test_chebgrid2d",
         "numpy/polynomial/tests/test_chebyshev.py::TestEvaluation::test_chebgrid3d",
@@ -86,9 +86,9 @@
         "numpy/polynomial/tests/test_legendre.py::TestVander::test_legvander3d"
       ]
     },
-    "rust.numpy-orthogonal-conversion": {
-      "marker": "numpy_orthogonal_conversion_matches_canonical_degrees_through_nine",
-      "path": "bindings/ndarray_polynomial_basis_numpy_completion_tests.rs",
+    "rust.numeric-orthogonal-conversion": {
+      "marker": "numeric_orthogonal_conversion_matches_canonical_degrees_through_nine",
+      "path": "bindings/ndarray_polynomial_basis_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_chebyshev.py::TestMisc::test_cheb2poly",
         "numpy/polynomial/tests/test_chebyshev.py::TestMisc::test_poly2cheb",
@@ -96,9 +96,9 @@
         "numpy/polynomial/tests/test_legendre.py::TestMisc::test_poly2leg"
       ]
     },
-    "rust.numpy-orthogonal-misc": {
-      "marker": "numpy_orthogonal_roots_trim_line_weight_and_points_match",
-      "path": "bindings/ndarray_polynomial_basis_numpy_completion_tests.rs",
+    "rust.numeric-orthogonal-misc": {
+      "marker": "numeric_orthogonal_roots_trim_line_weight_and_points_match",
+      "path": "bindings/ndarray_polynomial_basis_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_chebyshev.py::TestMisc::test_chebfromroots",
         "numpy/polynomial/tests/test_chebyshev.py::TestMisc::test_chebline",
@@ -117,9 +117,9 @@
         "numpy/polynomial/tests/test_legendre.py::TestMisc::test_weight"
       ]
     },
-    "rust.numpy-orthogonal-companion-gauss": {
-      "marker": "numpy_orthogonal_companion_and_degree_100_gauss_contracts_match",
-      "path": "bindings/ndarray_polynomial_basis_numpy_extended_tests.rs",
+    "rust.numeric-orthogonal-companion-gauss": {
+      "marker": "numeric_orthogonal_companion_and_degree_100_gauss_contracts_match",
+      "path": "bindings/ndarray_polynomial_basis_numeric_extended_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_chebyshev.py::TestCompanion::test_dimensions",
         "numpy/polynomial/tests/test_chebyshev.py::TestCompanion::test_linear_root",
@@ -129,15 +129,15 @@
         "numpy/polynomial/tests/test_legendre.py::TestGauss::test_100"
       ]
     },
-    "rust.numpy-chebyshev-interpolation": {
-      "marker": "numpy_chebyshev_sampled_interpolation_reproduces_every_admitted_power",
-      "path": "bindings/ndarray_polynomial_basis_numpy_extended_tests.rs",
+    "rust.numeric-chebyshev-interpolation": {
+      "marker": "numeric_chebyshev_sampled_interpolation_reproduces_every_admitted_power",
+      "path": "bindings/ndarray_polynomial_basis_numeric_extended_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_chebyshev.py::TestInterpolate::test_approximation",
         "numpy/polynomial/tests/test_chebyshev.py::TestInterpolate::test_dimensions"
       ]
     },
-    "native.numpy-complex-exp": {
+    "native.numeric-complex-exp": {
       "marker": "test_complex_exp_simple_and_c99_special_values",
       "path": "tests/complex_umath_test.c",
       "upstream_tests": [
@@ -145,7 +145,7 @@
         "numpy/core/tests/test_umath_complex.py::TestCexp::test_special_values"
       ]
     },
-    "native.numpy-complex-log": {
+    "native.numeric-complex-log": {
       "marker": "test_complex_log_simple_and_c99_special_values",
       "path": "tests/complex_umath_test.c",
       "upstream_tests": [
@@ -153,7 +153,7 @@
         "numpy/core/tests/test_umath_complex.py::TestClog::test_special_values"
       ]
     },
-    "native.numpy-complex-sqrt": {
+    "native.numeric-complex-sqrt": {
       "marker": "test_complex_sqrt_branch_and_c99_special_values",
       "path": "tests/complex_umath_test.c",
       "upstream_tests": [
@@ -162,7 +162,7 @@
         "numpy/core/tests/test_umath_complex.py::TestCsqrt::test_special_values"
       ]
     },
-    "native.numpy-complex-power": {
+    "native.numeric-complex-power": {
       "marker": "test_complex_power_scalar_array_and_non_finite_values",
       "path": "tests/complex_umath_test.c",
       "upstream_tests": [
@@ -171,7 +171,7 @@
         "numpy/core/tests/test_umath_complex.py::TestCpow::test_simple"
       ]
     },
-    "native.numpy-complex-absolute": {
+    "native.numeric-complex-absolute": {
       "marker": "test_complex_absolute_special_values_and_strided_dtypes",
       "path": "tests/complex_umath_test.c",
       "upstream_tests": [
@@ -182,14 +182,14 @@
         "numpy/core/tests/test_umath_complex.py::TestComplexAbsoluteMixedDTypes::test_array"
       ]
     },
-    "native.numpy-complex-strided-special-values": {
+    "native.numeric-complex-strided-special-values": {
       "marker": "test_special_complex_strided_square_and_conjugate",
       "path": "tests/complex_umath_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_umath_complex.py::TestSpecialComplexAVX::test_array"
       ]
     },
-    "native.numpy-half-conversion": {
+    "native.numeric-half-conversion": {
       "marker": "test_every_encoding_converts_exactly",
       "path": "tests/half_test.c",
       "upstream_tests": [
@@ -201,57 +201,57 @@
         "numpy/core/tests/test_half.py::TestHalf::test_half_correctness"
       ]
     },
-    "native.numpy-half-classification": {
+    "native.numeric-half-classification": {
       "marker": "test_ufuncs_classification_and_coercion",
       "path": "tests/half_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_half.py::TestHalf::test_nans_infs"
       ]
     },
-    "native.numpy-half-ordering": {
+    "native.numeric-half-ordering": {
       "marker": "test_all_non_nan_encodings_sort_numerically",
       "path": "tests/half_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_half.py::TestHalf::test_half_ordering"
       ]
     },
-    "native.numpy-half-array-functions": {
+    "native.numeric-half-array-functions": {
       "marker": "test_array_functions_preserve_half_semantics",
       "path": "tests/half_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_half.py::TestHalf::test_half_funcs"
       ]
     },
-    "terlan.numpy-half-spacing-nextafter": {
+    "terlan.numeric-half-spacing-nextafter": {
       "marker": "float16_spacing_and_nextafter_follow_binary16_encodings",
       "path": "tests/ndarray/HalfNextafterTest.terl",
       "upstream_tests": [
         "numpy/core/tests/test_half.py::TestHalf::test_spacing_nextafter"
       ]
     },
-    "native.numpy-half-ufuncs": {
+    "native.numeric-half-ufuncs": {
       "marker": "test_ufuncs_classification_and_coercion",
       "path": "tests/half_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_half.py::TestHalf::test_half_ufuncs"
       ]
     },
-    "terlan.numpy-half-coercion": {
+    "terlan.numeric-half-coercion": {
       "marker": "float16_ufuncs_round_results_and_promote_only_when_required",
       "path": "tests/ndarray/HalfUfuncTest.terl",
       "upstream_tests": [
         "numpy/core/tests/test_half.py::TestHalf::test_half_coercion"
       ]
     },
-    "rust.numpy-einsum-validation-and-syntax": {
+    "rust.numeric-einsum-validation-and-syntax": {
       "marker": "fn equation_normalization_rejects_malformed_and_incompatible_terms",
       "path": "bindings/ndarray_tensor_algebra_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_einsum.py::TestEinsum::test_einsum_errors"
       ]
     },
-    "rust.numpy-cross-base-vectors": {
-      "marker": "fn kron_and_cross_follow_numpy_axis_order",
+    "rust.numeric-cross-base-vectors": {
+      "marker": "fn kron_and_cross_follow_reference_axis_order",
       "path": "bindings/ndarray_tensor_algebra_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestCross::test_2x2",
@@ -262,15 +262,15 @@
         "numpy/core/tests/test_ufunc.py::TestUfunc::test_cross1d"
       ]
     },
-    "rust.numpy-tensordot-zero-dimensions": {
-      "marker": "fn tensordot_zero_dimensions_and_scalar_empty_axes_match_numpy",
+    "rust.numeric-tensordot-zero-dimensions": {
+      "marker": "fn tensordot_zero_dimensions_and_scalar_empty_axes_match_reference",
       "path": "bindings/ndarray_tensor_algebra_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestTensordot::test_zero_dimension",
         "numpy/core/tests/test_numeric.py::TestTensordot::test_zero_dimensional"
       ]
     },
-    "rust.numpy-einsum-ellipsis-broadcast-scalar-and-labels": {
+    "rust.numeric-einsum-ellipsis-broadcast-scalar-and-labels": {
       "marker": "fn einsum_normalizes_ellipsis_whitespace_uppercase_and_scalars",
       "path": "bindings/ndarray_tensor_algebra_tests.rs",
       "upstream_tests": [
@@ -279,14 +279,14 @@
         "numpy/core/tests/test_einsum.py::TestEinsumPath::test_spaces"
       ]
     },
-    "rust.numpy-einsum-shared-permutation-and-diagonal-views": {
+    "rust.numeric-einsum-shared-permutation-and-diagonal-views": {
       "marker": "fn singleton_einsum_permutations_and_diagonals_share_writable_storage",
       "path": "bindings/ndarray_tensor_algebra_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_einsum.py::TestEinsum::test_einsum_views"
       ]
     },
-    "rust.numpy-einsum-regression-output-and-bool-paths": {
+    "rust.numeric-einsum-regression-output-and-bool-paths": {
       "marker": "fn einsum_regressions_cover_collapsed_views_boolean_and_strided_outputs",
       "path": "bindings/ndarray_tensor_algebra_tests.rs",
       "upstream_tests": [
@@ -297,14 +297,14 @@
         "numpy/core/tests/test_einsum.py::TestEinsum::test_small_boolean_arrays"
       ]
     },
-    "rust.numpy-einsum-admitted-dtype-paths": {
+    "rust.numeric-einsum-admitted-dtype-paths": {
       "marker": "fn einsum_executes_all_admitted_real_dtype_paths",
       "path": "bindings/ndarray_tensor_algebra_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_einsum.py::TestEinsum::test_different_paths"
       ]
     },
-    "rust.numpy-einsum-large-stride-and-multi-operand-regressions": {
+    "rust.numeric-einsum-large-stride-and-multi-operand-regressions": {
       "marker": "fn einsum_handles_large_strided_and_multi_operand_regressions",
       "path": "bindings/ndarray_tensor_algebra_tests.rs",
       "upstream_tests": [
@@ -312,29 +312,29 @@
         "numpy/core/tests/test_einsum.py::TestEinsum::test_einsum_misc"
       ]
     },
-    "rust.numpy-einsum-broadcasting-dot-cases": {
+    "rust.numeric-einsum-broadcasting-dot-cases": {
       "marker": "fn einsum_broadcasting_dot_cases_match_explicit_contractions",
       "path": "bindings/ndarray_tensor_algebra_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_einsum.py::TestEinsum::test_broadcasting_dot_cases"
       ]
     },
-    "rust.numpy-einsum-output-order": {
+    "rust.numeric-einsum-output-order": {
       "marker": "fn einsum_ordered_selects_c_fortran_and_any_layouts",
       "path": "bindings/ndarray_tensor_algebra_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_einsum.py::TestEinsum::test_output_order"
       ]
     },
-    "terlan.numpy-einsum-overlapping-output": {
+    "terlan.numeric-einsum-overlapping-output": {
       "marker": "pub einsum_into_stages_results_before_overlapping_destination_writes",
       "path": "tests/ndarray/TensorAlgebraTest.terl",
       "upstream_tests": [
         "numpy/core/tests/test_einsum.py::test_overlap"
       ]
     },
-    "terlan.numpy-multiarray-repeat": {
-      "marker": "pub repeat_counts_preserve_numpy_axis_and_flatten_order",
+    "terlan.numeric-multiarray-repeat": {
+      "marker": "pub repeat_counts_preserve_reference_axis_and_flatten_order",
       "path": "tests/ndarray/ShapeTest.terl",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_repeat",
@@ -345,15 +345,15 @@
         "numpy/core/tests/test_regression.py::TestRegression::test_repeat_broadcasting"
       ]
     },
-    "native.numpy-multiarray-repeat-strided": {
-      "marker": "test_repeat_counts_match_numpy_axis_and_flatten_semantics",
+    "native.numeric-multiarray-repeat-strided": {
+      "marker": "test_repeat_counts_match_reference_axis_and_flatten_semantics",
       "path": "tests/shape_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_repeat_discont"
       ]
     },
-    "terlan.numpy-multiarray-compress": {
-      "marker": "pub take_modes_and_compress_truncation_match_numpy",
+    "terlan.numeric-multiarray-compress": {
+      "marker": "pub take_modes_and_compress_truncation_match_reference",
       "path": "tests/ndarray/ShapeTest.terl",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_compress",
@@ -362,15 +362,15 @@
         "numpy/core/tests/test_multiarray.py::TestCompress::test_truncate"
       ]
     },
-    "native.numpy-multiarray-compress-output": {
+    "native.numeric-multiarray-compress-output": {
       "marker": "test_compress_outputs_are_exact_atomic_and_overlap_safe",
       "path": "tests/shape_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_compress_small_type"
       ]
     },
-    "terlan.numpy-multiarray-take-modes": {
-      "marker": "pub take_modes_and_compress_truncation_match_numpy",
+    "terlan.numeric-multiarray-take-modes": {
+      "marker": "pub take_modes_and_compress_truncation_match_reference",
       "path": "tests/ndarray/ShapeTest.terl",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestTake::test_clip",
@@ -378,8 +378,8 @@
         "numpy/core/tests/test_multiarray.py::TestTake::test_wrap"
       ]
     },
-    "native.numpy-multiarray-take-shaped-output": {
-      "marker": "test_numpy_take_preserves_index_shape_and_stages_outputs",
+    "native.numeric-multiarray-take-shaped-output": {
+      "marker": "test_numeric_take_preserves_index_shape_and_stages_outputs",
       "path": "tests/indexing_view_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestTake::test_out_overlap",
@@ -387,14 +387,14 @@
         "numpy/core/tests/test_regression.py::TestRegression::test_take_output"
       ]
     },
-    "native.numpy-multiarray-take-dtypes": {
-      "marker": "test_numpy_take_all_admitted_numeric_dtypes",
+    "native.numeric-multiarray-take-dtypes": {
+      "marker": "test_numeric_take_all_admitted_numeric_dtypes",
       "path": "tests/indexing_view_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestTake::test_ip_types"
       ]
     },
-    "rust.numpy-index-errors-empty-take": {
+    "rust.numeric-index-errors-empty-take": {
       "marker": "fn take_rejects_nonempty_indexes_on_zero_length_axes_for_every_mode",
       "path": "bindings/ndarray_index_error_tests.rs",
       "upstream_tests": [
@@ -402,7 +402,7 @@
         "numpy/core/tests/test_indexerrors.py::TestIndexErrors::test_take_from_object"
       ]
     },
-    "rust.numpy-index-errors-mutation": {
+    "rust.numeric-index-errors-mutation": {
       "marker": "fn indexing_failures_leave_sources_unchanged_and_outputs_null",
       "path": "bindings/ndarray_index_error_tests.rs",
       "upstream_tests": [
@@ -412,21 +412,21 @@
         "numpy/core/tests/test_indexing.py::TestCApiAccess::test_setitem"
       ]
     },
-    "rust.numpy-boolean-index-shape-errors": {
+    "rust.numeric-boolean-index-shape-errors": {
       "marker": "fn boolean_indexing_rejects_every_rank_and_dimension_mismatch",
       "path": "bindings/ndarray_index_error_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_indexing.py::TestBooleanIndexing::test_boolean_indexing_fast_path"
       ]
     },
-    "rust.numpy-explicit-boolean-index-casting": {
+    "rust.numeric-explicit-boolean-index-casting": {
       "marker": "fn boolean_index_assignment_uses_explicit_casting_and_is_atomic",
       "path": "bindings/ndarray_index_error_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_indexing.py::TestFancyIndexingCast::test_boolean_index_cast_assign"
       ]
     },
-    "rust.numpy-broadcasted-index-assignment": {
+    "rust.numeric-broadcasted-index-assignment": {
       "marker": "Broadcasted assignment tests based on upstream indexing behavior",
       "path": "bindings/ndarray_broadcast_assignment_tests.rs",
       "upstream_tests": [
@@ -438,7 +438,7 @@
         "numpy/core/tests/test_multiarray.py::TestAssignment::test_assignment_broadcasting"
       ]
     },
-    "rust.numpy-boolean-prefix-indexing": {
+    "rust.numeric-boolean-prefix-indexing": {
       "marker": "Boolean prefix-index selection and assignment tests",
       "path": "bindings/ndarray_boolean_index_tests.rs",
       "upstream_tests": [
@@ -454,12 +454,12 @@
         "numpy/core/tests/test_multiarray.py::TestFancyIndexing::test_mask2"
       ]
     },
-    "terlan.numpy-boolean-prefix-indexing": {
+    "terlan.numeric-boolean-prefix-indexing": {
       "marker": "pub boolean_prefix_indexes_preserve_suffix_shape_and_assign_values",
       "path": "tests/ndarray/BooleanIndexTest.terl",
       "upstream_tests": []
     },
-    "rust.numpy-integer-index-dtypes": {
+    "rust.numeric-integer-index-dtypes": {
       "marker": "Signed and unsigned integer indexing tests",
       "path": "bindings/ndarray_integer_index_tests.rs",
       "upstream_tests": [
@@ -467,7 +467,7 @@
         "numpy/core/tests/test_indexing.py::TestIndexing::test_small_regressions"
       ]
     },
-    "rust.numpy-singleton-axis-indexing": {
+    "rust.numeric-singleton-axis-indexing": {
       "marker": "fn singleton_axis_indexes_preserve_dimensions_for_selection_and_assignment",
       "path": "bindings/ndarray_integer_index_tests.rs",
       "upstream_tests": [
@@ -475,12 +475,12 @@
         "numpy/core/tests/test_multiarray.py::TestFancyIndexing::test_tuple"
       ]
     },
-    "terlan.numpy-integer-index-dtypes": {
+    "terlan.numeric-integer-index-dtypes": {
       "marker": "pub signed_and_unsigned_index_dtypes_select_and_assign",
       "path": "tests/ndarray/IntegerIndexTest.terl",
       "upstream_tests": []
     },
-    "rust.numpy-basic-index-views": {
+    "rust.numeric-basic-index-views": {
       "marker": "fn basic_slice_composes_reverse_ellipsis_squeeze_and_new_axis",
       "path": "bindings/ndarray_shape_tests.rs",
       "upstream_tests": [
@@ -491,7 +491,7 @@
         "numpy/core/tests/test_multiarray.py::TestNewaxis::test_basic"
       ]
     },
-    "rust.numpy-strided-advanced-indexing": {
+    "rust.numeric-strided-advanced-indexing": {
       "marker": "Strided advanced-index selection and assignment regressions",
       "path": "bindings/ndarray_strided_index_tests.rs",
       "upstream_tests": [
@@ -507,7 +507,7 @@
         "numpy/core/tests/test_indexing.py::TestMultiIndexingAutomated::test_1d"
       ]
     },
-    "native.numpy-valid-integer-indexing-and-slicing": {
+    "native.numeric-valid-integer-indexing-and-slicing": {
       "marker": "test_index_slice_reverse_and_permute_views",
       "path": "tests/indexing_view_test.c",
       "upstream_tests": [
@@ -516,7 +516,7 @@
         "numpy/core/tests/test_indexing.py::TestIndexing::test_single_int_index"
       ]
     },
-    "rust.numpy-zero-rank-indexing-and-outputs": {
+    "rust.numeric-zero-rank-indexing-and-outputs": {
       "marker": "fn zero_rank_arrays_reject_nonempty_indexes_and_preserve_scalar_outputs",
       "path": "bindings/ndarray_index_error_tests.rs",
       "upstream_tests": [
@@ -527,14 +527,14 @@
         "numpy/core/tests/test_multiarray.py::TestZeroRank::test_real_imag"
       ]
     },
-    "rust.numpy-overlapping-basic-slice-assignment": {
+    "rust.numeric-overlapping-basic-slice-assignment": {
       "marker": "fn overlapping_basic_slice_assignments_stage_every_source_value",
       "path": "bindings/ndarray_index_error_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestScalarIndexing::test_overlapping_assignment"
       ]
     },
-    "rust.numpy-index-errors-coordinate-rank": {
+    "rust.numeric-index-errors-coordinate-rank": {
       "marker": "fn indexing_rejects_excess_missing_and_empty_dimension_coordinates",
       "path": "bindings/ndarray_index_error_tests.rs",
       "upstream_tests": [
@@ -543,7 +543,7 @@
         "numpy/core/tests/test_indexerrors.py::TestIndexErrors::test_multiindex_exceptions"
       ]
     },
-    "native.numpy-multiarray-putmask-lifecycle": {
+    "native.numeric-multiarray-putmask-lifecycle": {
       "marker": "test_putmask_stages_overlaps_and_rejects_invalid_destinations",
       "path": "tests/advanced_indexing_test.c",
       "upstream_tests": [
@@ -552,21 +552,21 @@
         "numpy/core/tests/test_multiarray.py::TestPutmask::test_writeable"
       ]
     },
-    "native.numpy-multiarray-putmask-dtypes": {
-      "marker": "test_numpy_putmask_all_admitted_numeric_dtypes",
+    "native.numeric-multiarray-putmask-dtypes": {
+      "marker": "test_numeric_putmask_all_admitted_numeric_dtypes",
       "path": "tests/methods_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestPutmask::test_ip_types"
       ]
     },
-    "native.numpy-multiarray-map-iterator": {
-      "marker": "test_coordinate_add_at_matches_numpy_map_iterator",
+    "native.numeric-multiarray-map-iterator": {
+      "marker": "test_coordinate_add_at_matches_reference_map_iterator",
       "path": "tests/advanced_indexing_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMapIter::test_mapiter"
       ]
     },
-    "native.numpy-multiarray-choose-values-and-broadcasting": {
+    "native.numeric-multiarray-choose-values-and-broadcasting": {
       "marker": "test_choose_fill_and_resize_preserve_broadcast_and_dtype",
       "path": "tests/completion_test.c",
       "upstream_tests": [
@@ -575,21 +575,21 @@
         "numpy/core/tests/test_multiarray.py::TestChoose::test_broadcast2"
       ]
     },
-    "native.numpy-multiarray-choose-dtype-promotion": {
+    "native.numeric-multiarray-choose-dtype-promotion": {
       "marker": "test_choose_promotes_all_admitted_mixed_scalar_dtypes",
       "path": "tests/completion_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestChoose::test_output_dtype"
       ]
     },
-    "native.numpy-multiarray-choose-empty": {
+    "native.numeric-multiarray-choose-empty": {
       "marker": "test_completion_rejections_leave_no_partial_output",
       "path": "tests/completion_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_for_zero_length_in_choose"
       ]
     },
-    "native.numpy-multiarray-where-rank-dtype-and-errors": {
+    "native.numeric-multiarray-where-rank-dtype-and-errors": {
       "marker": "test_where_broadcasts_condition_and_promotes_branches",
       "path": "tests/broadcast_test.c",
       "upstream_tests": [
@@ -598,14 +598,14 @@
         "numpy/core/tests/test_multiarray.py::TestWhere::test_ndim"
       ]
     },
-    "native.numpy-multiarray-where-basic": {
-      "marker": "test_numpy_where_basic_matches_all_dtype_scalar_and_stride_cases",
+    "native.numeric-multiarray-where-basic": {
+      "marker": "test_numeric_where_basic_matches_all_dtype_scalar_and_stride_cases",
       "path": "tests/where_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestWhere::test_basic"
       ]
     },
-    "native.numpy-multiarray-statistic-options": {
+    "native.numeric-multiarray-statistic-options": {
       "marker": "test_statistic_keepdims_dtype_and_out_semantics",
       "path": "tests/reduction_test.c",
       "upstream_tests": [
@@ -614,8 +614,8 @@
         "numpy/core/tests/test_multiarray.py::TestStats::test_out"
       ]
     },
-    "native.numpy-argument-reduction-axes": {
-      "marker": "test_numpy_argmin_argmax_cover_every_axis",
+    "native.numeric-argument-reduction-axes": {
+      "marker": "test_numeric_argmin_argmax_cover_every_axis",
       "path": "tests/argument_reduction_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestArgmax::test_all",
@@ -625,23 +625,23 @@
         "numpy/core/tests/test_regression.py::TestRegression::test_argmax"
       ]
     },
-    "native.numpy-argument-reduction-values": {
-      "marker": "test_numpy_argmin_argmax_numeric_combinations",
+    "native.numeric-argument-reduction-values": {
+      "marker": "test_numeric_argmin_argmax_numeric_combinations",
       "path": "tests/argument_reduction_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestArgmax::test_combinations",
         "numpy/core/tests/test_multiarray.py::TestArgmin::test_combinations"
       ]
     },
-    "native.numpy-argument-reduction-signed-minima": {
-      "marker": "test_numpy_argmin_signed_integer_minima",
+    "native.numeric-argument-reduction-signed-minima": {
+      "marker": "test_numeric_argmin_signed_integer_minima",
       "path": "tests/argument_reduction_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestArgmin::test_minimum_signed_integers"
       ]
     },
-    "native.numpy-argument-reduction-output": {
-      "marker": "test_numpy_argument_reduction_destinations_are_exact_and_atomic",
+    "native.numeric-argument-reduction-output": {
+      "marker": "test_numeric_argument_reduction_destinations_are_exact_and_atomic",
       "path": "tests/argument_reduction_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestArgmax::test_output_shape",
@@ -650,7 +650,7 @@
         "numpy/core/tests/test_multiarray.py::TestArgmin::test_ret_is_out"
       ]
     },
-    "native.numpy-multiarray-statistic-dtype-defaults": {
+    "native.numeric-multiarray-statistic-dtype-defaults": {
       "marker": "test_statistic_dtype_defaults_and_float16_accumulation",
       "path": "tests/reduction_test.c",
       "upstream_tests": [
@@ -658,7 +658,7 @@
         "numpy/core/tests/test_multiarray.py::TestStats::test_mean_float16"
       ]
     },
-    "native.numpy-multiarray-statistic-correction-and-complex": {
+    "native.numeric-multiarray-statistic-correction-and-complex": {
       "marker": "test_statistic_correction_and_complex_semantics",
       "path": "tests/reduction_test.c",
       "upstream_tests": [
@@ -670,7 +670,7 @@
         "numpy/core/tests/test_multiarray.py::TestStats::test_var_values"
       ]
     },
-    "native.numpy-multiarray-statistic-empty-and-errors": {
+    "native.numeric-multiarray-statistic-empty-and-errors": {
       "marker": "test_axis_and_correction_rejections",
       "path": "tests/reduction_test.c",
       "upstream_tests": [
@@ -679,15 +679,15 @@
         "numpy/core/tests/test_multiarray.py::TestStats::test_var_axis_error"
       ]
     },
-    "native.numpy-multiarray-statistic-empty": {
+    "native.numeric-multiarray-statistic-empty": {
       "marker": "test_empty_identities_and_domains",
       "path": "tests/reduction_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestStats::test_empty"
       ]
     },
-    "native.numpy-multiarray-minmax": {
-      "marker": "test_numpy_minmax_scalar_and_axis_contract",
+    "native.numeric-multiarray-minmax": {
+      "marker": "test_numeric_minmax_scalar_and_axis_contract",
       "path": "tests/multiarray_reduction_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMinMax::test_axis",
@@ -696,16 +696,16 @@
         "numpy/core/tests/test_ufunc.py::TestUfunc::test_reduce_arguments"
       ]
     },
-    "native.numpy-multiarray-bool-reductions": {
-      "marker": "test_numpy_bool_sum_and_unaligned_count_nonzero",
+    "native.numeric-multiarray-bool-reductions": {
+      "marker": "test_numeric_bool_sum_and_unaligned_count_nonzero",
       "path": "tests/multiarray_reduction_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestBool::test_count_nonzero_unaligned",
         "numpy/core/tests/test_multiarray.py::TestBool::test_sum"
       ]
     },
-    "terlan.numpy-multiarray-statistic-masks": {
-      "marker": "pub masked_statistics_broadcast_and_preserve_numpy_shapes",
+    "terlan.numeric-multiarray-statistic-masks": {
+      "marker": "pub masked_statistics_broadcast_and_preserve_reference_shapes",
       "path": "tests/ndarray/StatisticsTest.terl",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestStats::test_mean_where",
@@ -713,22 +713,22 @@
         "numpy/core/tests/test_multiarray.py::TestStats::test_var_where"
       ]
     },
-    "terlan.numpy-methods-masked-truth": {
-      "marker": "pub masked_truth_and_choose_outputs_match_numpy",
+    "terlan.numeric-methods-masked-truth": {
+      "marker": "pub masked_truth_and_choose_outputs_match_reference",
       "path": "tests/ndarray/MethodOutputTest.terl",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_all_where",
         "numpy/core/tests/test_multiarray.py::TestMethods::test_any_where"
       ]
     },
-    "native.numpy-methods-choose-output": {
+    "native.numeric-methods-choose-output": {
       "marker": "test_choose_into_stages_overlap_and_rejects_invalid_outputs",
       "path": "tests/completion_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_choose"
       ]
     },
-    "native.numpy-methods-round-output": {
+    "native.numeric-methods-round-output": {
       "marker": "test_round_decimals_and_output_contracts",
       "path": "tests/unary_test.c",
       "upstream_tests": [
@@ -736,38 +736,38 @@
         "numpy/core/tests/test_multiarray.py::TestMethods::test_round"
       ]
     },
-    "native.numpy-methods-product": {
-      "marker": "test_numpy_product_dtypes_and_axes",
+    "native.numeric-methods-product": {
+      "marker": "test_numeric_product_dtypes_and_axes",
       "path": "tests/methods_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_prod"
       ]
     },
-    "native.numpy-attributes-fill": {
-      "marker": "test_numpy_fill_mutates_all_admitted_dtypes_and_views",
+    "native.numeric-attributes-fill": {
+      "marker": "test_numeric_fill_mutates_all_admitted_dtypes_and_views",
       "path": "tests/methods_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestAttributes::test_fill",
         "numpy/core/tests/test_multiarray.py::TestAttributes::test_fill_max_uint64"
       ]
     },
-    "native.numpy-array-attributes": {
+    "native.numeric-array-attributes": {
       "marker": "test_owned_metadata_and_int_readback",
       "path": "tests/abi_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestAttributes::test_attributes"
       ]
     },
-    "native.numpy-methods-squeeze-transpose": {
-      "marker": "test_numpy_squeeze_and_transpose_methods",
+    "native.numeric-methods-squeeze-transpose": {
+      "marker": "test_numeric_squeeze_and_transpose_methods",
       "path": "tests/methods_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_squeeze",
         "numpy/core/tests/test_multiarray.py::TestMethods::test_transpose"
       ]
     },
-    "native.numpy-methods-ordered-shape": {
-      "marker": "test_numpy_ordered_reshape_flatten_and_ravel",
+    "native.numeric-methods-ordered-shape": {
+      "marker": "test_numeric_ordered_reshape_flatten_and_ravel",
       "path": "tests/methods_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_flatten",
@@ -775,65 +775,65 @@
         "numpy/core/tests/test_multiarray.py::TestMethods::test_reshape"
       ]
     },
-    "native.numpy-methods-sort-degraded": {
-      "marker": "test_numpy_degraded_sort_dataset",
+    "native.numeric-methods-sort-degraded": {
+      "marker": "test_numeric_degraded_sort_dataset",
       "path": "tests/methods_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_sort_degraded"
       ]
     },
-    "native.numpy-methods-array-multiplication": {
-      "marker": "test_numpy_arr_mult_and_dot_overlap_dtypes",
+    "native.numeric-methods-array-multiplication": {
+      "marker": "test_numeric_arr_mult_and_dot_overlap_dtypes",
       "path": "tests/methods_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_arr_mult",
         "numpy/core/tests/test_multiarray.py::TestMethods::test_dot_out_mem_overlap"
       ]
     },
-    "native.numpy-methods-broadcast-vector-multiplication": {
-      "marker": "test_numpy_broadcast_vector_multiplication",
+    "native.numeric-methods-broadcast-vector-multiplication": {
+      "marker": "test_numeric_broadcast_vector_multiplication",
       "path": "tests/methods_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_no_dgemv"
       ]
     },
-    "native.numpy-methods-diagonal-lifecycle": {
-      "marker": "test_numpy_diagonal_offsets_axes_and_lifecycle",
+    "native.numeric-methods-diagonal-lifecycle": {
+      "marker": "test_numeric_diagonal_offsets_axes_and_lifecycle",
       "path": "tests/methods_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_diagonal",
         "numpy/core/tests/test_multiarray.py::TestMethods::test_diagonal_memleak"
       ]
     },
-    "native.numpy-methods-put": {
-      "marker": "test_numpy_put_all_admitted_dtypes_and_rejections",
+    "native.numeric-methods-put": {
+      "marker": "test_numeric_put_all_admitted_dtypes_and_rejections",
       "path": "tests/methods_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_put"
       ]
     },
-    "native.numpy-methods-swapaxes": {
-      "marker": "test_numpy_swapaxes_exhaustive_views",
+    "native.numeric-methods-swapaxes": {
+      "marker": "test_numeric_swapaxes_exhaustive_views",
       "path": "tests/methods_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_swapaxes"
       ]
     },
-    "native.numpy-methods-conjugate": {
-      "marker": "test_numpy_conjugate_all_admitted_dtypes",
+    "native.numeric-methods-conjugate": {
+      "marker": "test_numeric_conjugate_all_admitted_dtypes",
       "path": "tests/methods_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_conjugate"
       ]
     },
-    "native.numpy-methods-zero-dot-lifecycle": {
-      "marker": "test_numpy_zero_dot_lifecycle",
+    "native.numeric-methods-zero-dot-lifecycle": {
+      "marker": "test_numeric_zero_dot_lifecycle",
       "path": "tests/methods_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_size_zero_memleak"
       ]
     },
-    "native.numpy-methods-dot-output": {
+    "native.numeric-methods-dot-output": {
       "marker": "test_output_destinations_are_atomic_and_operation_specific",
       "path": "tests/linear_algebra_test.c",
       "upstream_tests": [
@@ -842,8 +842,8 @@
         "numpy/core/tests/test_multiarray.py::TestDot::test_dot_3args_errors"
       ]
     },
-    "native.numpy-inner": {
-      "marker": "test_numpy_inner_three_dimensional_dtype_and_shape_contract",
+    "native.numeric-inner": {
+      "marker": "test_numeric_inner_three_dimensional_dtype_and_shape_contract",
       "path": "tests/inner_vdot_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestInner::test_3d_tensor",
@@ -853,8 +853,8 @@
         "numpy/core/tests/test_ufunc.py::TestUfunc::test_inner1d"
       ]
     },
-    "native.numpy-vdot": {
-      "marker": "test_numpy_vdot_large_uncontiguous_views",
+    "native.numeric-vdot": {
+      "marker": "test_numeric_vdot_large_uncontiguous_views",
       "path": "tests/inner_vdot_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestVdot::test_basic",
@@ -862,23 +862,23 @@
         "numpy/core/tests/test_multiarray.py::TestVdot::test_vdot_uncontiguous"
       ]
     },
-    "native.numpy-lexsort": {
-      "marker": "test_numpy_lexsort_all_admitted_numeric_dtypes",
+    "native.numeric-lexsort": {
+      "marker": "test_numeric_lexsort_all_admitted_numeric_dtypes",
       "path": "tests/ordering_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestLexsort::test_basic"
       ]
     },
-    "native.numpy-lexsort-axis": {
-      "marker": "test_numpy_lexsort_normalizes_axes_and_rejects_invalid_axes",
+    "native.numeric-lexsort-axis": {
+      "marker": "test_numeric_lexsort_normalizes_axes_and_rejects_invalid_axes",
       "path": "tests/ordering_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestLexsort::test_invalid_axis",
         "numpy/core/tests/test_regression.py::TestRegression::test_lexsort_invalid_axis"
       ]
     },
-    "native.numpy-lexsort-regressions": {
-      "marker": "test_numpy_lexsort_empty_strided_and_buffer_bounds",
+    "native.numeric-lexsort-regressions": {
+      "marker": "test_numeric_lexsort_empty_strided_and_buffer_bounds",
       "path": "tests/ordering_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_lexsort_zerolen_custom_strides",
@@ -886,15 +886,15 @@
         "numpy/core/tests/test_regression.py::TestRegression::test_lexsort_buffer_length"
       ]
     },
-    "native.numpy-shuffle-preserves-axis-values": {
+    "native.numeric-shuffle-preserves-axis-values": {
       "marker": "functional_shuffle_preserves_values_and_rejects_bad_domains",
       "path": "bindings/ndarray_random_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_random_shuffle"
       ]
     },
-    "native.numpy-dot-ranks-orientations-and-order": {
-      "marker": "test_numpy_dot_rank_matrix_and_orientations",
+    "native.numeric-dot-ranks-orientations-and-order": {
+      "marker": "test_numeric_dot_rank_matrix_and_orientations",
       "path": "tests/linear_algebra_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestDot::test_dot_2args",
@@ -913,15 +913,15 @@
         "numpy/core/tests/test_multiarray.py::TestDot::test_dotvecvecouter"
       ]
     },
-    "native.numpy-dot-scalar-vector-matrix-shapes": {
-      "marker": "test_numpy_dot_scalar_vector_matrix_shape_matrix",
+    "native.numeric-dot-scalar-vector-matrix-shapes": {
+      "marker": "test_numeric_dot_scalar_vector_matrix_shape_matrix",
       "path": "tests/linear_algebra_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestDot::test_all"
       ]
     },
-    "native.numpy-methods-matmul-output-overlap": {
-      "marker": "test_batched_matmul_output_overlap_matches_numpy",
+    "native.numeric-methods-matmul-output-overlap": {
+      "marker": "test_batched_matmul_output_overlap_matches_reference",
       "path": "tests/linear_algebra_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_matmul_out",
@@ -929,30 +929,30 @@
         "numpy/core/tests/test_multiarray.py::test_matmul_inplace"
       ]
     },
-    "native.numpy-matmul-destinations": {
+    "native.numeric-matmul-destinations": {
       "marker": "test_output_destinations_are_atomic_and_operation_specific",
       "path": "tests/linear_algebra_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMatmul::test_out_arg"
       ]
     },
-    "native.numpy-matmul-bool-empty": {
-      "marker": "test_numpy_matmul_bool_and_empty_contract",
+    "native.numeric-matmul-bool-empty": {
+      "marker": "test_numeric_matmul_bool_and_empty_contract",
       "path": "tests/linear_algebra_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMatmul::test_empty_out",
         "numpy/core/tests/test_multiarray.py::TestMatmul::test_matmul_bool"
       ]
     },
-    "native.numpy-matmul-dot-equivalence": {
-      "marker": "test_numpy_arr_mult_and_dot_overlap_dtypes",
+    "native.numeric-matmul-dot-equivalence": {
+      "marker": "test_numeric_arr_mult_and_dot_overlap_dtypes",
       "path": "tests/methods_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMatmul::test_dot_equivalent"
       ]
     },
-    "native.numpy-matmul-common": {
-      "marker": "test_numpy_matmul_common_contract",
+    "native.numeric-matmul-common": {
+      "marker": "test_numeric_matmul_common_contract",
       "path": "tests/linear_algebra_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::MatmulCommon::test_exceptions",
@@ -965,14 +965,14 @@
         "numpy/core/tests/test_multiarray.py::MatmulCommon::test_vector_vector_values"
       ]
     },
-    "native.numpy-methods-trace": {
-      "marker": "test_trace_offsets_axes_and_output_match_numpy",
+    "native.numeric-methods-trace": {
+      "marker": "test_trace_offsets_axes_and_output_match_reference",
       "path": "tests/linear_algebra_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_trace"
       ]
     },
-    "rust.numpy-mmap-persistence": {
+    "rust.numeric-mmap-persistence": {
       "marker": "fn mmap_preserves_read_only_and_flushes_writable_storage",
       "path": "bindings/ndarray_serialization_tests.rs",
       "upstream_tests": [
@@ -980,7 +980,7 @@
         "numpy/core/tests/test_memmap.py::TestMemmap::test_roundtrip"
       ]
     },
-    "rust.numpy-mmap-view-lifetime": {
+    "rust.numeric-mmap-view-lifetime": {
       "marker": "fn mapped_views_keep_storage_alive_and_flush_after_base_disposal",
       "path": "bindings/ndarray_serialization_tests.rs",
       "upstream_tests": [
@@ -989,7 +989,7 @@
         "numpy/core/tests/test_memmap.py::TestMemmap::test_view"
       ]
     },
-    "rust.numpy-npy-version-one-format": {
+    "rust.numeric-npy-version-one-format": {
       "marker": "fn npy_round_trip_preserves_every_admitted_scalar_dtype",
       "path": "bindings/ndarray_serialization_tests.rs",
       "upstream_tests": [
@@ -997,7 +997,7 @@
         "numpy/lib/tests/test_format.py::test_read_array_header_1_0"
       ]
     },
-    "rust.numpy-npy-version-two-format": {
+    "rust.numeric-npy-version-two-format": {
       "marker": "fn numerical_version_two_headers_decode_with_aligned_payloads",
       "path": "bindings/ndarray_serialization_tests.rs",
       "upstream_tests": [
@@ -1005,7 +1005,7 @@
         "numpy/lib/tests/test_format.py::test_read_magic"
       ]
     },
-    "rust.numpy-npy-roundtrip-order-and-dtypes": {
+    "rust.numeric-npy-roundtrip-order-and-dtypes": {
       "marker": "fn npy_round_trip_preserves_fortran_order_and_logical_values",
       "path": "bindings/ndarray_serialization_tests.rs",
       "upstream_tests": [
@@ -1013,14 +1013,14 @@
         "numpy/lib/tests/test_io.py::RoundtripTest::test_array"
       ]
     },
-    "rust.numpy-npy-path-roundtrip": {
-      "marker": "fn path_save_and_bounded_load_preserve_numpy_files",
+    "rust.numeric-npy-path-roundtrip": {
+      "marker": "fn path_save_and_bounded_load_preserve_reference_files",
       "path": "bindings/ndarray_serialization_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_io.py::TestPathUsage::test_save_load"
       ]
     },
-    "rust.numpy-npy-mmap-order-and-mutation": {
+    "rust.numeric-npy-mmap-order-and-mutation": {
       "marker": "fn fortran_mmap_uses_file_order_for_reads_and_writes",
       "path": "bindings/ndarray_serialization_tests.rs",
       "upstream_tests": [
@@ -1029,8 +1029,8 @@
         "numpy/lib/tests/test_io.py::TestPathUsage::test_save_load_memmap_readwrite"
       ]
     },
-    "terlan.numpy-fft-frequency-shift": {
-      "marker": "pub frequency_and_shift_helpers_match_numpy_even_and_odd_layouts",
+    "terlan.numeric-fft-frequency-shift": {
+      "marker": "pub frequency_and_shift_helpers_match_reference_even_and_odd_layouts",
       "path": "tests/ndarray/FftTest.terl",
       "upstream_tests": [
         "numpy/fft/tests/test_helper.py::TestFFTFreq::test_definition",
@@ -1042,45 +1042,45 @@
         "numpy/fft/tests/test_helper.py::TestRFFTFreq::test_definition"
       ]
     },
-    "rust.numpy-fft-irfftn-real-axis": {
-      "marker": "fn numpy_irfftn_supports_a_real_axis_that_is_not_last",
+    "rust.numeric-fft-irfftn-real-axis": {
+      "marker": "fn numeric_irfftn_supports_a_real_axis_that_is_not_last",
       "path": "bindings/ndarray_fft_tests.rs",
       "upstream_tests": [
         "numpy/fft/tests/test_helper.py::TestIRFFTN::test_not_last_axis_success"
       ]
     },
-    "rust.numpy-fft-direct-normalization": {
-      "marker": "fn numpy_fft_direct_values_and_all_normalizations_match",
+    "rust.numeric-fft-direct-normalization": {
+      "marker": "fn numeric_fft_direct_values_and_all_normalizations_match",
       "path": "bindings/ndarray_fft_tests.rs",
       "upstream_tests": [
         "numpy/fft/tests/test_pocketfft.py::TestFFT1D::test_fft",
         "numpy/fft/tests/test_pocketfft.py::TestFFT1D::test_ifft"
       ]
     },
-    "rust.numpy-fft-sized-transforms": {
-      "marker": "fn numpy_sized_transforms_zero_pad_truncate_and_preserve_norms",
+    "rust.numeric-fft-sized-transforms": {
+      "marker": "fn numeric_sized_transforms_zero_pad_truncate_and_preserve_norms",
       "path": "bindings/ndarray_fft_tests.rs",
       "upstream_tests": [
         "numpy/fft/tests/test_pocketfft.py::TestFFT1D::test_all_1d_norm_preserving",
         "numpy/fft/tests/test_pocketfft.py::TestFFT1D::test_rfft"
       ]
     },
-    "rust.numpy-fft-identity-lengths": {
-      "marker": "fn numpy_fft_identity_covers_every_upstream_length",
+    "rust.numeric-fft-identity-lengths": {
+      "marker": "fn numeric_fft_identity_covers_every_upstream_length",
       "path": "bindings/ndarray_fft_tests.rs",
       "upstream_tests": [
         "numpy/fft/tests/test_pocketfft.py::TestFFT1D::test_identity"
       ]
     },
-    "rust.numpy-fft-dtype-promotion": {
-      "marker": "fn fft_accepts_admitted_precisions_and_promotes_to_numpy_fft_dtypes",
+    "rust.numeric-fft-dtype-promotion": {
+      "marker": "fn fft_accepts_admitted_precisions_and_promotes_to_reference_fft_dtypes",
       "path": "bindings/ndarray_fft_tests.rs",
       "upstream_tests": [
         "numpy/fft/tests/test_pocketfft.py::TestFFT1D::test_dtypes"
       ]
     },
-    "rust.numpy-fft-multidimensional": {
-      "marker": "fn numpy_fft_multidimensional_axes_and_norms_round_trip",
+    "rust.numeric-fft-multidimensional": {
+      "marker": "fn numeric_fft_multidimensional_axes_and_norms_round_trip",
       "path": "bindings/ndarray_fft_tests.rs",
       "upstream_tests": [
         "numpy/fft/tests/test_pocketfft.py::TestFFT1D::test_axes",
@@ -1094,8 +1094,8 @@
         "numpy/fft/tests/test_pocketfft.py::TestFFT1D::test_rfftn"
       ]
     },
-    "rust.numpy-fft-real-hermitian-normalization": {
-      "marker": "fn numpy_real_and_hermitian_norms_round_trip",
+    "rust.numeric-fft-real-hermitian-normalization": {
+      "marker": "fn numeric_real_and_hermitian_norms_round_trip",
       "path": "bindings/ndarray_fft_tests.rs",
       "upstream_tests": [
         "numpy/fft/tests/test_pocketfft.py::TestFFT1D::test_hfft",
@@ -1103,15 +1103,15 @@
         "numpy/fft/tests/test_pocketfft.py::TestFFT1D::test_irfft"
       ]
     },
-    "rust.numpy-fft-layouts": {
-      "marker": "fn numpy_fft_layouts_match_for_all_admitted_precision_families",
+    "rust.numeric-fft-layouts": {
+      "marker": "fn numeric_fft_layouts_match_for_all_admitted_precision_families",
       "path": "bindings/ndarray_fft_tests.rs",
       "upstream_tests": [
         "numpy/fft/tests/test_pocketfft.py::test_fft_with_order"
       ]
     },
-    "rust.numpy-fft-thread-safety": {
-      "marker": "fn numpy_fft_calls_are_thread_safe_without_shared_planner_state",
+    "rust.numeric-fft-thread-safety": {
+      "marker": "fn numeric_fft_calls_are_thread_safe_without_shared_planner_state",
       "path": "bindings/ndarray_fft_tests.rs",
       "upstream_tests": [
         "numpy/fft/tests/test_pocketfft.py::TestFFTThreadSafe::test_fft",
@@ -1120,22 +1120,22 @@
         "numpy/fft/tests/test_pocketfft.py::TestFFTThreadSafe::test_rfft"
       ]
     },
-    "rust.numpy-linalg-condition-orders": {
-      "marker": "fn numpy_condition_orders_and_singular_inputs_match",
+    "rust.numeric-linalg-condition-orders": {
+      "marker": "fn numeric_condition_orders_and_singular_inputs_match",
       "path": "bindings/ndarray_linear_algebra_completion_tests.rs",
       "upstream_tests": [
         "numpy/linalg/tests/test_linalg.py::TestCond::test_basic_nonsvd",
         "numpy/linalg/tests/test_linalg.py::TestCond::test_singular"
       ]
     },
-    "rust.numpy-linalg-stacked-condition": {
+    "rust.numeric-linalg-stacked-condition": {
       "marker": "fn condition_handles_stacked_singular_and_rectangular_matrices",
       "path": "bindings/ndarray_linalg_system_tests.rs",
       "upstream_tests": [
         "numpy/linalg/tests/test_linalg.py::TestCond::test_stacked_singular"
       ]
     },
-    "rust.numpy-linalg-determinant-inverse-system": {
+    "rust.numeric-linalg-determinant-inverse-system": {
       "marker": "fn determinant_and_inverse_cover_stacks_dtypes_empty_and_singular_inputs",
       "path": "bindings/ndarray_linalg_system_tests.rs",
       "upstream_tests": [
@@ -1146,7 +1146,7 @@
         "numpy/linalg/tests/test_linalg.py::TestInv::test_types"
       ]
     },
-    "rust.numpy-linalg-broadcast-solve": {
+    "rust.numeric-linalg-broadcast-solve": {
       "marker": "fn solve_broadcasts_vector_and_matrix_rhs_and_preserves_promoted_dtype",
       "path": "bindings/ndarray_linalg_system_tests.rs",
       "upstream_tests": [
@@ -1155,7 +1155,7 @@
         "numpy/linalg/tests/test_linalg.py::TestSolve::test_types"
       ]
     },
-    "rust.numpy-linalg-general-eigen-system": {
+    "rust.numeric-linalg-general-eigen-system": {
       "marker": "fn eig_and_eigvals_cover_stacks_real_complex_dtypes_and_empty_matrices",
       "path": "bindings/ndarray_linalg_system_tests.rs",
       "upstream_tests": [
@@ -1165,8 +1165,8 @@
         "numpy/linalg/tests/test_linalg.py::TestEigvals::test_types"
       ]
     },
-    "rust.numpy-linalg-matrix-power": {
-      "marker": "fn numpy_matrix_power_preserves_dtypes_and_integer_power_rules",
+    "rust.numeric-linalg-matrix-power": {
+      "marker": "fn numeric_matrix_power_preserves_dtypes_and_integer_power_rules",
       "path": "bindings/ndarray_linear_algebra_completion_tests.rs",
       "upstream_tests": [
         "numpy/linalg/tests/test_linalg.py::TestMatrixPower::test_power_is_minus_one",
@@ -1175,7 +1175,7 @@
         "numpy/linalg/tests/test_linalg.py::TestMatrixPower::test_power_is_zero"
       ]
     },
-    "rust.numpy-linalg-matrix-power-errors": {
+    "rust.numeric-linalg-matrix-power-errors": {
       "marker": "fn linalg_completion_rejects_bad_orders_shapes_axes_and_singular_inputs",
       "path": "bindings/ndarray_linear_algebra_completion_tests.rs",
       "upstream_tests": [
@@ -1183,8 +1183,8 @@
         "numpy/linalg/tests/test_linalg.py::TestMatrixPower::test_exceptions_not_invertible"
       ]
     },
-    "rust.numpy-linalg-multi-dot": {
-      "marker": "fn numpy_multi_dot_chains_and_vector_endpoints_match",
+    "rust.numeric-linalg-multi-dot": {
+      "marker": "fn numeric_multi_dot_chains_and_vector_endpoints_match",
       "path": "bindings/ndarray_linear_algebra_completion_tests.rs",
       "upstream_tests": [
         "numpy/linalg/tests/test_linalg.py::TestMultiDot::test_basic_function_with_dynamic_programing_optimization",
@@ -1196,8 +1196,8 @@
         "numpy/linalg/tests/test_linalg.py::TestMultiDot::test_vector_as_last_argument"
       ]
     },
-    "rust.numpy-linalg-multi-dot-into": {
-      "marker": "fn numpy_multi_dot_chains_and_vector_endpoints_match",
+    "rust.numeric-linalg-multi-dot-into": {
+      "marker": "fn numeric_multi_dot_chains_and_vector_endpoints_match",
       "path": "bindings/ndarray_linear_algebra_completion_tests.rs",
       "upstream_tests": [
         "numpy/linalg/tests/test_linalg.py::TestMultiDot::test_dynamic_programing_optimization_and_out",
@@ -1205,8 +1205,8 @@
         "numpy/linalg/tests/test_linalg.py::TestMultiDot::test_two_arguments_and_out"
       ]
     },
-    "rust.numpy-linalg-general-norm": {
-      "marker": "fn numpy_general_norm_orders_axes_keepdims_dtypes_and_empty_inputs_match",
+    "rust.numeric-linalg-general-norm": {
+      "marker": "fn numeric_general_norm_orders_axes_keepdims_dtypes_and_empty_inputs_match",
       "path": "bindings/ndarray_linear_algebra_completion_tests.rs",
       "upstream_tests": [
         "numpy/linalg/tests/test_linalg.py::TestNorm_NonSystematic::test_complex_high_ord",
@@ -1222,7 +1222,7 @@
         "numpy/linalg/tests/test_linalg.py::_TestNormGeneral::test_vector_return_type"
       ]
     },
-    "rust.numpy-linalg-general-norm-errors": {
+    "rust.numeric-linalg-general-norm-errors": {
       "marker": "fn linalg_completion_rejects_bad_orders_shapes_axes_and_singular_inputs",
       "path": "bindings/ndarray_linear_algebra_completion_tests.rs",
       "upstream_tests": [
@@ -1230,16 +1230,16 @@
         "numpy/linalg/tests/test_regression.py::TestRegression::test_norm_vector_badarg"
       ]
     },
-    "rust.numpy-linalg-cholesky": {
-      "marker": "fn cholesky_preserves_numpy_dtypes_batches_empty_shapes_and_selected_triangle",
+    "rust.numeric-linalg-cholesky": {
+      "marker": "fn cholesky_preserves_reference_dtypes_batches_empty_shapes_and_selected_triangle",
       "path": "bindings/ndarray_linalg_decomposition_tests.rs",
       "upstream_tests": [
         "numpy/linalg/tests/test_linalg.py::TestCholesky::test_basic_property",
         "numpy/linalg/tests/test_linalg.py::TestCholesky::test_0_size"
       ]
     },
-    "rust.numpy-linalg-hermitian-eigen": {
-      "marker": "fn hermitian_eigen_obeys_uplo_batches_empty_shapes_and_numpy_dtype_rules",
+    "rust.numeric-linalg-hermitian-eigen": {
+      "marker": "fn hermitian_eigen_obeys_uplo_batches_empty_shapes_and_numeric_dtype_rules",
       "path": "bindings/ndarray_linalg_decomposition_tests.rs",
       "upstream_tests": [
         "numpy/linalg/tests/test_linalg.py::TestEigh::test_UPLO",
@@ -1250,17 +1250,17 @@
         "numpy/linalg/tests/test_linalg.py::TestEigvalsh::test_types"
       ]
     },
-    "rust.numpy-linalg-svd-dtypes-and-empty": {
-      "marker": "fn svd_preserves_numpy_dtypes_reconstructs_complex_batches_and_handles_empty_identity",
+    "rust.numeric-linalg-svd-dtypes-and-empty": {
+      "marker": "fn svd_preserves_reference_dtypes_reconstructs_complex_batches_and_handles_empty_identity",
       "path": "bindings/ndarray_linalg_decomposition_tests.rs",
       "upstream_tests": [
         "numpy/linalg/tests/test_linalg.py::SVDBaseTests::test_types",
         "numpy/linalg/tests/test_linalg.py::TestSVD::test_empty_identity"
       ]
     },
-    "rust.numpy-filter-windows": {
+    "rust.numeric-filter-windows": {
       "marker": "fn windows_convolution_and_binary_numeric_operations_match_references",
-      "path": "bindings/ndarray_numpy_numeric_tests.rs",
+      "path": "bindings/ndarray_numeric_math_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestFilterwindows::test_bartlett",
         "numpy/lib/tests/test_function_base.py::TestFilterwindows::test_blackman",
@@ -1268,17 +1268,17 @@
         "numpy/lib/tests/test_function_base.py::TestFilterwindows::test_hanning"
       ]
     },
-    "rust.numpy-kaiser": {
-      "marker": "fn kaiser_accepts_numpy_beta_domain_and_preserves_singleton_identity",
-      "path": "bindings/ndarray_numpy_numeric_tests.rs",
+    "rust.numeric-kaiser": {
+      "marker": "fn kaiser_accepts_numeric_beta_domain_and_preserves_singleton_identity",
+      "path": "bindings/ndarray_numeric_math_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestKaiser::test_int_beta",
         "numpy/lib/tests/test_function_base.py::TestKaiser::test_simple"
       ]
     },
-    "rust.numpy-convolution-correlation": {
-      "marker": "fn convolution_and_correlation_match_numpy_modes_dtypes_and_complex_values",
-      "path": "bindings/ndarray_numpy_numeric_tests.rs",
+    "rust.numeric-convolution-correlation": {
+      "marker": "fn convolution_and_correlation_match_reference_modes_dtypes_and_complex_values",
+      "path": "bindings/ndarray_numeric_math_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestConvolve::test_mode",
         "numpy/core/tests/test_numeric.py::TestConvolve::test_no_overwrite",
@@ -1290,9 +1290,9 @@
         "numpy/core/tests/test_numeric.py::TestCorrelate::test_zero_size"
       ]
     },
-    "rust.numpy-trim-zeros": {
+    "rust.numeric-trim-zeros": {
       "marker": "fn trim_zeros_preserves_views_dtypes_modes_and_empty_arrays",
-      "path": "bindings/ndarray_numpy_numeric_tests.rs",
+      "path": "bindings/ndarray_numeric_math_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestTrimZeros::test_all_zero",
         "numpy/lib/tests/test_function_base.py::TestTrimZeros::test_basic",
@@ -1301,9 +1301,9 @@
         "numpy/lib/tests/test_function_base.py::TestTrimZeros::test_trailing_skip"
       ]
     },
-    "rust.numpy-sinc-i0-unique-msort": {
-      "marker": "fn sinc_i0_unique_and_msort_match_numpy_reference_vectors",
-      "path": "bindings/ndarray_numpy_numeric_tests.rs",
+    "rust.numeric-sinc-i0-unique-msort": {
+      "marker": "fn sinc_i0_unique_and_msort_match_reference_vectors",
+      "path": "bindings/ndarray_numeric_math_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestMsort::test_simple",
         "numpy/lib/tests/test_function_base.py::TestSinc::test_array_like",
@@ -1313,9 +1313,9 @@
         "numpy/lib/tests/test_function_base.py::Test_I0::test_simple"
       ]
     },
-    "rust.numpy-bit-packing-basic": {
-      "marker": "fn bit_packing_matches_numpy_axes_orders_empty_shapes_and_negative_counts",
-      "path": "bindings/ndarray_numpy_data_tests.rs",
+    "rust.numeric-bit-packing-basic": {
+      "marker": "fn bit_packing_matches_reference_axes_orders_empty_shapes_and_negative_counts",
+      "path": "bindings/ndarray_numeric_data_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_packbits.py::test_packbits",
         "numpy/lib/tests/test_packbits.py::test_packbits_empty",
@@ -1326,18 +1326,18 @@
         "numpy/lib/tests/test_packbits.py::test_unpackbits_empty_with_axis"
       ]
     },
-    "rust.numpy-bit-packing-large": {
+    "rust.numeric-bit-packing-large": {
       "marker": "fn bit_packing_handles_large_axes_strides_remainders_and_nonzero_values",
-      "path": "bindings/ndarray_numpy_data_tests.rs",
+      "path": "bindings/ndarray_numeric_data_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_packbits.py::test_packbits_large",
         "numpy/lib/tests/test_packbits.py::test_packbits_very_large",
         "numpy/lib/tests/test_packbits.py::test_unpackbits_large"
       ]
     },
-    "rust.numpy-bit-packing-count": {
-      "marker": "fn unpackbit_counts_match_numpy_padding_trimming_axes_and_errors",
-      "path": "bindings/ndarray_numpy_data_tests.rs",
+    "rust.numeric-bit-packing-count": {
+      "marker": "fn unpackbit_counts_match_reference_padding_trimming_axes_and_errors",
+      "path": "bindings/ndarray_numeric_data_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_packbits.py::TestCount::test_roundtrip",
         "numpy/lib/tests/test_packbits.py::TestCount::test_count",
@@ -1346,9 +1346,9 @@
         "numpy/lib/tests/test_packbits.py::TestCount::test_bad_count"
       ]
     },
-    "rust.numpy-nan-integer-and-flat-quantiles": {
-      "marker": "fn nan_integer_types_mutation_scalar_percentile_and_quantile_match_numpy",
-      "path": "bindings/ndarray_numpy_data_tests.rs",
+    "rust.numeric-nan-integer-and-flat-quantiles": {
+      "marker": "fn nan_integer_types_mutation_scalar_percentile_and_quantile_match_reference",
+      "path": "bindings/ndarray_numeric_data_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_IntTypes::test_nanargmin",
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_IntTypes::test_nanargmax",
@@ -1360,9 +1360,9 @@
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_Quantile::test_basic"
       ]
     },
-    "rust.numpy-comparison-semantics": {
-      "marker": "fn numpy_comparisons_cover_nan_infinity_broadcasting_and_immutability",
-      "path": "bindings/ndarray_numpy_numeric_tests.rs",
+    "rust.numeric-comparison-semantics": {
+      "marker": "fn numeric_comparisons_cover_nan_infinity_broadcasting_and_immutability",
+      "path": "bindings/ndarray_numeric_math_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestArrayComparisons::test_array_equal",
         "numpy/core/tests/test_numeric.py::TestArrayComparisons::test_array_equal_equal_nan",
@@ -1377,17 +1377,17 @@
         "numpy/core/tests/test_numeric.py::TestIsclose::test_non_finite_scalar"
       ]
     },
-    "rust.numpy-allclose-parameter-factories": {
-      "marker": "fn numpy_allclose_parameter_factories_match_tolerance_and_nonfinite_rules",
-      "path": "bindings/ndarray_numpy_numeric_tests.rs",
+    "rust.numeric-allclose-parameter-factories": {
+      "marker": "fn numeric_allclose_parameter_factories_match_tolerance_and_nonfinite_rules",
+      "path": "bindings/ndarray_numeric_math_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestAllclose::test_ip_allclose",
         "numpy/core/tests/test_numeric.py::TestAllclose::test_ip_not_allclose"
       ]
     },
-    "rust.numpy-angle-sort-real-close": {
-      "marker": "fn angle_sort_complex_and_real_if_close_match_numpy_dtype_and_value_rules",
-      "path": "bindings/ndarray_numpy_misc_tests.rs",
+    "rust.numeric-angle-sort-real-close": {
+      "marker": "fn angle_sort_complex_and_real_if_close_match_reference_dtype_and_value_rules",
+      "path": "bindings/ndarray_numeric_misc_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestAngle::test_basic",
         "numpy/lib/tests/test_function_base.py::TestSortComplex::test_sort_real",
@@ -1395,9 +1395,9 @@
         "numpy/lib/tests/test_type_check.py::TestRealIfClose::test_basic"
       ]
     },
-    "rust.numpy-type-checks-and-nan-replacement": {
-      "marker": "fn type_checks_infinity_masks_and_nan_replacement_match_numpy",
-      "path": "bindings/ndarray_numpy_misc_tests.rs",
+    "rust.numeric-type-checks-and-nan-replacement": {
+      "marker": "fn type_checks_infinity_masks_and_nan_replacement_match_reference",
+      "path": "bindings/ndarray_numeric_misc_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_type_check.py::TestIscomplex::test_fail",
         "numpy/lib/tests/test_type_check.py::TestIscomplex::test_pass",
@@ -1415,9 +1415,9 @@
         "numpy/lib/tests/test_type_check.py::TestNanToNum::test_do_not_rewrite_previous_keyword"
       ]
     },
-    "rust.numpy-power-polynomial-arithmetic": {
-      "marker": "fn numpy_power_polynomial_arithmetic_matches_degree_first_loops",
-      "path": "bindings/ndarray_polynomial_numpy_tests.rs",
+    "rust.numeric-power-polynomial-arithmetic": {
+      "marker": "fn numeric_power_polynomial_arithmetic_matches_degree_first_loops",
+      "path": "bindings/ndarray_polynomial_numeric_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_polynomial.py::TestArithmetic::test_polyadd",
         "numpy/polynomial/tests/test_polynomial.py::TestArithmetic::test_polysub",
@@ -1427,18 +1427,18 @@
         "numpy/polynomial/tests/test_polynomial.py::TestArithmetic::test_polypow"
       ]
     },
-    "rust.numpy-power-polynomial-evaluation-vander": {
-      "marker": "fn numpy_power_polynomial_evaluation_and_vandermonde_shapes_match",
-      "path": "bindings/ndarray_polynomial_numpy_tests.rs",
+    "rust.numeric-power-polynomial-evaluation-vander": {
+      "marker": "fn numeric_power_polynomial_evaluation_and_vandermonde_shapes_match",
+      "path": "bindings/ndarray_polynomial_numeric_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_polynomial.py::TestEvaluation::test_polyval",
         "numpy/polynomial/tests/test_polynomial.py::TestVander::test_polyvander",
         "numpy/polynomial/tests/test_polynomial.py::TestVander::test_polyvandernegdeg"
       ]
     },
-    "rust.numpy-power-polynomial-multivariate": {
-      "marker": "fn numpy_power_polynomial_multivariate_evaluation_matches_tensor_products",
-      "path": "bindings/ndarray_polynomial_numpy_tests.rs",
+    "rust.numeric-power-polynomial-multivariate": {
+      "marker": "fn numeric_power_polynomial_multivariate_evaluation_matches_tensor_products",
+      "path": "bindings/ndarray_polynomial_numeric_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_polynomial.py::TestEvaluation::test_polyval2d",
         "numpy/polynomial/tests/test_polynomial.py::TestEvaluation::test_polyval3d",
@@ -1448,9 +1448,9 @@
         "numpy/polynomial/tests/test_polynomial.py::TestVander::test_polyvander3d"
       ]
     },
-    "rust.numpy-power-polynomial-roots-and-misc": {
-      "marker": "fn numpy_power_polynomial_roots_companion_trim_and_line_match",
-      "path": "bindings/ndarray_polynomial_numpy_tests.rs",
+    "rust.numeric-power-polynomial-roots-and-misc": {
+      "marker": "fn numeric_power_polynomial_roots_companion_trim_and_line_match",
+      "path": "bindings/ndarray_polynomial_numeric_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_polynomial.py::TestCompanion::test_dimensions",
         "numpy/polynomial/tests/test_polynomial.py::TestCompanion::test_linear_root",
@@ -1461,53 +1461,53 @@
         "numpy/polynomial/tests/test_polynomial.py::TestMisc::test_polyline_zero"
       ]
     },
-    "rust.numpy-power-polynomial-derivative": {
-      "marker": "fn numpy_polyder_supports_scaling_and_arbitrary_axes",
-      "path": "bindings/ndarray_polynomial_numpy_completion_tests.rs",
+    "rust.numeric-power-polynomial-derivative": {
+      "marker": "fn numeric_polyder_supports_scaling_and_arbitrary_axes",
+      "path": "bindings/ndarray_polynomial_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_polynomial.py::TestDerivative::test_polyder",
         "numpy/polynomial/tests/test_polynomial.py::TestDerivative::test_polyder_axis"
       ]
     },
-    "rust.numpy-power-polynomial-integral": {
-      "marker": "fn numpy_polyint_supports_constants_bounds_scaling_and_axes",
-      "path": "bindings/ndarray_polynomial_numpy_completion_tests.rs",
+    "rust.numeric-power-polynomial-integral": {
+      "marker": "fn numeric_polyint_supports_constants_bounds_scaling_and_axes",
+      "path": "bindings/ndarray_polynomial_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_polynomial.py::TestIntegral::test_polyint",
         "numpy/polynomial/tests/test_polynomial.py::TestIntegral::test_polyint_axis"
       ]
     },
-    "rust.numpy-polynomial-calculus-dtypes": {
-      "marker": "fn numpy_polynomial_calculus_promotes_integers_and_preserves_complex_values",
-      "path": "bindings/ndarray_polynomial_numpy_completion_tests.rs",
+    "rust.numeric-polynomial-calculus-dtypes": {
+      "marker": "fn numeric_polynomial_calculus_promotes_integers_and_preserves_complex_values",
+      "path": "bindings/ndarray_polynomial_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_regression.py::TestRegression::test_polyint_type"
       ]
     },
-    "rust.numpy-power-polynomial-root-tensors": {
-      "marker": "fn numpy_polyvalfromroots_supports_tensor_and_broadcast_modes",
-      "path": "bindings/ndarray_polynomial_numpy_completion_tests.rs",
+    "rust.numeric-power-polynomial-root-tensors": {
+      "marker": "fn numeric_polyvalfromroots_supports_tensor_and_broadcast_modes",
+      "path": "bindings/ndarray_polynomial_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_polynomial.py::TestEvaluation::test_polyvalfromroots"
       ]
     },
-    "rust.numpy-power-polynomial-selected-fit": {
-      "marker": "fn numpy_polyfit_supports_selected_degrees_weights_and_matrix_values",
-      "path": "bindings/ndarray_polynomial_numpy_completion_tests.rs",
+    "rust.numeric-power-polynomial-selected-fit": {
+      "marker": "fn numeric_polyfit_supports_selected_degrees_weights_and_matrix_values",
+      "path": "bindings/ndarray_polynomial_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/polynomial/tests/test_polynomial.py::TestMisc::test_polyfit"
       ]
     },
-    "rust.numpy-legacy-polynomial-fit-covariance": {
-      "marker": "fn numpy_polyfit_covariance_matches_scaled_weighted_and_matrix_contracts",
-      "path": "bindings/ndarray_polynomial_numpy_completion_tests.rs",
+    "rust.numeric-legacy-polynomial-fit-covariance": {
+      "marker": "fn numeric_polyfit_covariance_matches_scaled_weighted_and_matrix_contracts",
+      "path": "bindings/ndarray_polynomial_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_polynomial.py::TestPolynomial::test_polyfit"
       ]
     },
-    "rust.numpy-legacy-polynomial-numerical-contracts": {
-      "marker": "fn numpy_legacy_polynomial_numerical_contracts_match_typed_operations",
-      "path": "bindings/ndarray_polynomial_numpy_completion_tests.rs",
+    "rust.numeric-legacy-polynomial-numerical-contracts": {
+      "marker": "fn numeric_legacy_polynomial_numerical_contracts_match_typed_operations",
+      "path": "bindings/ndarray_polynomial_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_polynomial.py::TestPolynomial::test_complex",
         "numpy/lib/tests/test_polynomial.py::TestPolynomial::test_integ_coeffs",
@@ -1515,14 +1515,14 @@
         "numpy/lib/tests/test_polynomial.py::TestPolynomial::test_roots"
       ]
     },
-    "rust.numpy-polynomial-large-offset-fit": {
-      "marker": "fn numpy_polyfit_remains_stable_for_large_offset_coordinates",
-      "path": "bindings/ndarray_polynomial_numpy_completion_tests.rs",
+    "rust.numeric-polynomial-large-offset-fit": {
+      "marker": "fn numeric_polyfit_remains_stable_for_large_offset_coordinates",
+      "path": "bindings/ndarray_polynomial_numeric_completion_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_regression.py::TestRegression::test_polyfit_build"
       ]
     },
-    "native.numpy-zeros-all-admitted-dtypes": {
+    "native.numeric-zeros-all-admitted-dtypes": {
       "marker": "test_zeros_and_zeros_like_cover_all_admitted_dtypes",
       "path": "tests/creation_extra_test.c",
       "upstream_tests": [
@@ -1530,8 +1530,8 @@
         "numpy/core/tests/test_multiarray.py::TestCreation::test_zeros_like_like_zeros"
       ]
     },
-    "native.numpy-linspace-scalar": {
-      "marker": "test_linspace_matches_numpy_scalar_dtype_and_rounding_semantics",
+    "native.numeric-linspace-scalar": {
+      "marker": "test_linspace_matches_reference_scalar_dtype_and_rounding_semantics",
       "path": "tests/creation_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_function_base.py::TestLinspace::test_basic",
@@ -1544,7 +1544,7 @@
         "numpy/core/tests/test_function_base.py::TestLinspace::test_round_negative"
       ]
     },
-    "terlan.numpy-linspace-array-retstep": {
+    "terlan.numeric-linspace-array-retstep": {
       "marker": "linspace_arrays_are_broadcast_complex_axis_and_retstep_compatible",
       "path": "tests/ndarray/AbiTest.terl",
       "upstream_tests": [
@@ -1553,8 +1553,8 @@
         "numpy/core/tests/test_function_base.py::TestLinspace::test_retstep"
       ]
     },
-    "native.numpy-arange-boundaries": {
-      "marker": "test_arange_matches_numpy_numeric_boundaries",
+    "native.numeric-arange-boundaries": {
+      "marker": "test_arange_matches_reference_numeric_boundaries",
       "path": "tests/creation_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_arange_inf_step",
@@ -1562,15 +1562,15 @@
         "numpy/core/tests/test_regression.py::TestRegression::test_huge_arange"
       ]
     },
-    "terlan.numpy-arange-call-forms": {
+    "terlan.numeric-arange-call-forms": {
       "marker": "arange_call_forms_preserve_types_and_direction",
       "path": "tests/ndarray/AbiTest.terl",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestArange::test_start_stop_kwarg"
       ]
     },
-    "native.numpy-logarithmic-spacing": {
-      "marker": "test_logarithmic_spaces_match_numpy_array_and_complex_semantics",
+    "native.numeric-logarithmic-spacing": {
+      "marker": "test_logarithmic_spaces_match_reference_array_and_complex_semantics",
       "path": "tests/creation_extra_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_function_base.py::TestLogspace::test_basic",
@@ -1583,7 +1583,7 @@
         "numpy/core/tests/test_function_base.py::TestGeomspace::test_start_stop_array_scalar"
       ]
     },
-    "terlan.numpy-logarithmic-spacing-arrays": {
+    "terlan.numeric-logarithmic-spacing-arrays": {
       "marker": "logarithmic_spaces_broadcast_axis_and_complex_values",
       "path": "tests/ndarray/CreationTest.terl",
       "upstream_tests": [
@@ -1591,8 +1591,8 @@
         "numpy/core/tests/test_function_base.py::TestGeomspace::test_start_stop_array"
       ]
     },
-    "native.numpy-eye": {
-      "marker": "test_eye_matches_numpy_shape_diagonal_dtype_bounds_and_order",
+    "native.numeric-eye": {
+      "marker": "test_eye_matches_reference_shape_diagonal_dtype_bounds_and_order",
       "path": "tests/creation_test.c",
       "upstream_tests": [
         "numpy/lib/tests/test_twodim_base.py::TestEye::test_basic",
@@ -1604,8 +1604,8 @@
         "numpy/lib/tests/test_twodim_base.py::TestEye::test_order"
       ]
     },
-    "native.numpy-triangular": {
-      "marker": "test_triangular_numpy_dtype_rank_and_infinity_contracts",
+    "native.numeric-triangular": {
+      "marker": "test_triangular_numeric_dtype_rank_and_infinity_contracts",
       "path": "tests/creation_extra_test.c",
       "upstream_tests": [
         "numpy/lib/tests/test_twodim_base.py::TestTri::test_dtype",
@@ -1615,9 +1615,9 @@
         "numpy/lib/tests/test_twodim_base.py::test_tril_triu_dtype"
       ]
     },
-    "rust.numpy-diag": {
+    "rust.numeric-diag": {
       "marker": "fn diag_preserves_dtype_offsets_bounds_fortran_views_and_rank_rejections",
-      "path": "bindings/ndarray_numpy_shape_tests.rs",
+      "path": "bindings/ndarray_numeric_shape_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_twodim_base.py::TestDiag::test_vector",
         "numpy/lib/tests/test_twodim_base.py::TestDiag::test_matrix",
@@ -1626,7 +1626,7 @@
         "numpy/lib/tests/test_twodim_base.py::TestDiag::test_failure"
       ]
     },
-    "native.numpy-matrix-flips": {
+    "native.numeric-matrix-flips": {
       "marker": "test_flips_rotations_and_rejections",
       "path": "tests/shape_extra_test.c",
       "upstream_tests": [
@@ -1634,8 +1634,8 @@
         "numpy/lib/tests/test_twodim_base.py::TestFlipud::test_basic"
       ]
     },
-    "native.numpy-flip-rot90": {
-      "marker": "test_flip_numpy_axes_and_rank_semantics",
+    "native.numeric-flip-rot90": {
+      "marker": "test_flip_numeric_axes_and_rank_semantics",
       "path": "tests/shape_extra_test.c",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestFlip::test_3d_swap_axis0",
@@ -1649,8 +1649,8 @@
         "numpy/lib/tests/test_function_base.py::TestFlip::test_multiple_axes"
       ]
     },
-    "native.numpy-rot90": {
-      "marker": "test_rot90_numpy_turns_axes_and_views",
+    "native.numeric-rot90": {
+      "marker": "test_rot90_numeric_turns_axes_and_views",
       "path": "tests/shape_extra_test.c",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestRot90::test_axes",
@@ -1658,8 +1658,8 @@
         "numpy/lib/tests/test_function_base.py::TestRot90::test_rotation_axes"
       ]
     },
-    "native.numpy-resize": {
-      "marker": "test_numpy_resize_repeats_zero_shapes_and_dtype",
+    "native.numeric-resize": {
+      "marker": "test_numeric_resize_repeats_zero_shapes_and_dtype",
       "path": "tests/completion_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestResize::test_copies",
@@ -1669,8 +1669,8 @@
         "numpy/core/tests/test_numeric.py::TestResize::test_zeroresize"
       ]
     },
-    "native.numpy-resize-in-place-shapes": {
-      "marker": "test_numpy_resize_growth_shrink_and_freeform_shapes",
+    "native.numeric-resize-in-place-shapes": {
+      "marker": "test_numeric_resize_growth_shrink_and_freeform_shapes",
       "path": "tests/resize_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestResize::test_basic",
@@ -1678,38 +1678,38 @@
         "numpy/core/tests/test_multiarray.py::TestResize::test_int_shape"
       ]
     },
-    "native.numpy-resize-in-place-boundaries": {
-      "marker": "test_numpy_resize_rank_zero_and_appended_zero_contract",
+    "native.numeric-resize-in-place-boundaries": {
+      "marker": "test_numeric_resize_rank_zero_and_appended_zero_contract",
       "path": "tests/resize_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestResize::test_0d_shape",
         "numpy/core/tests/test_multiarray.py::TestResize::test_zeros_appended"
       ]
     },
-    "native.numpy-resize-in-place-ownership": {
-      "marker": "test_numpy_resize_alias_empty_and_atomic_rejections",
+    "native.numeric-resize-in-place-ownership": {
+      "marker": "test_numeric_resize_alias_empty_and_atomic_rejections",
       "path": "tests/resize_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestResize::test_empty_view"
       ]
     },
-    "native.numpy-shared-array-view-construction": {
+    "native.numeric-shared-array-view-construction": {
       "marker": "test_reshape_and_transpose_are_shared_views",
       "path": "tests/operations_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestArrayConstruction::test_array_copy_false"
       ]
     },
-    "native.numpy-binop-broadcast-views": {
-      "marker": "test_numpy_binop_broadcast_views_and_chains_preserve_inputs",
+    "native.numeric-binop-broadcast-views": {
+      "marker": "test_numeric_binop_broadcast_views_and_chains_preserve_inputs",
       "path": "tests/operations_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestBinop::test_inplace"
       ]
     },
-    "rust.numpy-meshgrid": {
+    "rust.numeric-meshgrid": {
       "marker": "fn meshgrid_matches_xy_ij_sparse_copy_dtype_and_rank_semantics",
-      "path": "bindings/ndarray_numpy_shape_tests.rs",
+      "path": "bindings/ndarray_numeric_shape_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestMeshgrid::test_indexing",
         "numpy/lib/tests/test_function_base.py::TestMeshgrid::test_nd_indexing",
@@ -1722,15 +1722,15 @@
         "numpy/lib/tests/test_function_base.py::TestMeshgrid::test_writeback"
       ]
     },
-    "terlan.numpy-meshgrid-empty": {
-      "marker": "meshgrid_preserves_numpy_indexing_sparse_copy_and_empty_semantics",
+    "terlan.numeric-meshgrid-empty": {
+      "marker": "meshgrid_preserves_reference_indexing_sparse_copy_and_empty_semantics",
       "path": "tests/ndarray/ShapeTest.terl",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestMeshgrid::test_no_input"
       ]
     },
-    "terlan.numpy-triangle-index-workflows": {
-      "marker": "lower_triangle_indices_gather_and_assign_like_numpy",
+    "terlan.numeric-triangle-index-workflows": {
+      "marker": "lower_triangle_indices_gather_and_assign_like_reference",
       "path": "tests/ndarray/TriangleIndexTest.terl",
       "upstream_tests": [
         "numpy/lib/tests/test_twodim_base.py::test_mask_indices",
@@ -1738,7 +1738,7 @@
         "numpy/lib/tests/test_twodim_base.py::TestTriuIndices::test_triu_indices"
       ]
     },
-    "rust.numpy-triangle-index-rank-rejections": {
+    "rust.numeric-triangle-index-rank-rejections": {
       "marker": "fn triangle_indices_from_requires_rank_two_and_preserves_rectangular_shape",
       "path": "bindings/ndarray_triangle_index_tests.rs",
       "upstream_tests": [
@@ -1746,8 +1746,8 @@
         "numpy/lib/tests/test_twodim_base.py::TestTriuIndicesFrom::test_exceptions"
       ]
     },
-    "rust.numpy-histogram-core": {
-      "marker": "fn inferred_edges_ranges_density_weights_and_right_edge_match_numpy",
+    "rust.numeric-histogram-core": {
+      "marker": "fn inferred_edges_ranges_density_weights_and_right_edge_match_reference",
       "path": "bindings/ndarray_histogram_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_histograms.py::TestHistogram::test_simple",
@@ -1761,7 +1761,7 @@
         "numpy/lib/tests/test_histograms.py::TestHistogram::test_histogram_bin_edges"
       ]
     },
-    "rust.numpy-histogram-validation": {
+    "rust.numeric-histogram-validation": {
       "marker": "fn histogram_rejects_bad_edges_ranges_weights_estimators_and_outputs",
       "path": "bindings/ndarray_histogram_tests.rs",
       "upstream_tests": [
@@ -1772,8 +1772,8 @@
         "numpy/lib/tests/test_histograms.py::TestHistogram::test_unsigned_monotonicity_check"
       ]
     },
-    "rust.numpy-histogram-regressions": {
-      "marker": "fn float32_boolean_nan_dtype_and_immutability_regressions_match_numpy",
+    "rust.numeric-histogram-regressions": {
+      "marker": "fn float32_boolean_nan_dtype_and_immutability_regressions_match_reference",
       "path": "bindings/ndarray_histogram_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_histograms.py::TestHistogram::test_f32_rounding",
@@ -1783,8 +1783,8 @@
         "numpy/lib/tests/test_histograms.py::TestHistogram::test_some_nan_values"
       ]
     },
-    "rust.numpy-histogram-estimators": {
-      "marker": "fn estimator_bin_counts_match_numpy_reference_fixtures",
+    "rust.numeric-histogram-estimators": {
+      "marker": "fn estimator_bin_counts_match_reference_fixtures",
       "path": "bindings/ndarray_histogram_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_histograms.py::TestHistogramOptimBinNums::test_empty",
@@ -1797,15 +1797,15 @@
         "numpy/lib/tests/test_histograms.py::TestHistogramOptimBinNums::test_signed_integer_data"
       ]
     },
-    "rust.numpy-histogram-estimator-convergence": {
-      "marker": "fn signed_extremes_edge_precision_and_estimator_convergence_match_numpy",
+    "rust.numeric-histogram-estimator-convergence": {
+      "marker": "fn signed_extremes_edge_precision_and_estimator_convergence_match_reference",
       "path": "bindings/ndarray_histogram_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_histograms.py::TestHistogramOptimBinNums::test_scott_vs_stone"
       ]
     },
-    "rust.numpy-histogramdd-uniform": {
-      "marker": "fn histogramdd_uniform_ranges_shapes_weights_empty_and_constants_match_numpy",
+    "rust.numeric-histogramdd-uniform": {
+      "marker": "fn histogramdd_uniform_ranges_shapes_weights_empty_and_constants_match_reference",
       "path": "bindings/ndarray_histogramdd_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_histograms.py::TestHistogramdd::test_simple",
@@ -1816,8 +1816,8 @@
         "numpy/lib/tests/test_histograms.py::TestHistogramdd::test_empty"
       ]
     },
-    "rust.numpy-histogramdd-explicit": {
-      "marker": "fn histogramdd_explicit_edges_density_infinities_equal_edges_and_integers_match_numpy",
+    "rust.numeric-histogramdd-explicit": {
+      "marker": "fn histogramdd_explicit_edges_density_infinities_equal_edges_and_integers_match_reference",
       "path": "bindings/ndarray_histogramdd_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_histograms.py::TestHistogramdd::test_inf_edges",
@@ -1829,7 +1829,7 @@
         "numpy/lib/tests/test_histograms.py::TestHistogramdd::test_density_non_uniform_1d"
       ]
     },
-    "rust.numpy-histogramdd-validation": {
+    "rust.numeric-histogramdd-validation": {
       "marker": "fn histogramdd_rejects_invalid_shapes_bins_ranges_edges_weights_and_outputs",
       "path": "bindings/ndarray_histogramdd_tests.rs",
       "upstream_tests": [
@@ -1837,8 +1837,8 @@
         "numpy/lib/tests/test_histograms.py::TestHistogramdd::test_finite_range"
       ]
     },
-    "rust.numpy-histogram2d": {
-      "marker": "fn histogram2d_matches_numpy_counts_ranges_edges_density_empty_and_mixed_bins",
+    "rust.numeric-histogram2d": {
+      "marker": "fn histogram2d_matches_reference_counts_ranges_edges_density_empty_and_mixed_bins",
       "path": "bindings/ndarray_histogram2d_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_twodim_base.py::TestHistogram2d::test_simple",
@@ -1849,8 +1849,8 @@
         "numpy/lib/tests/test_twodim_base.py::TestHistogram2d::test_binparameter_combination"
       ]
     },
-    "terlan.numpy-truth-reduction-defaults": {
-      "marker": "scalar_truth_reductions_match_numpy_defaults",
+    "terlan.numeric-truth-reduction-defaults": {
+      "marker": "scalar_truth_reductions_match_reference_defaults",
       "path": "tests/ndarray/TruthReductionTest.terl",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_any_float",
@@ -1858,22 +1858,22 @@
         "numpy/lib/tests/test_function_base.py::TestAny::test_basic"
       ]
     },
-    "terlan.numpy-truth-reduction-axes": {
-      "marker": "axis_keep_dims_and_empty_identities_match_numpy",
+    "terlan.numeric-truth-reduction-axes": {
+      "marker": "axis_keep_dims_and_empty_identities_match_reference",
       "path": "tests/ndarray/TruthReductionTest.terl",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestAll::test_nd",
         "numpy/lib/tests/test_function_base.py::TestAny::test_nd"
       ]
     },
-    "native.numpy-strided-truth-reductions": {
-      "marker": "test_truth_reductions_match_numpy_dtypes_axes_and_strides",
+    "native.numeric-strided-truth-reductions": {
+      "marker": "test_truth_reductions_match_reference_dtypes_axes_and_strides",
       "path": "tests/reduction_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestBoolArray::test_all_any"
       ]
     },
-    "terlan.numpy-clip-bounds-and-inplace": {
+    "terlan.numeric-clip-bounds-and-inplace": {
       "marker": "clip_into_preserves_transposed_and_overlapping_destinations",
       "path": "tests/ndarray/ClipTest.terl",
       "upstream_tests": [
@@ -1883,7 +1883,7 @@
         "numpy/core/tests/test_numeric.py::TestClip::test_clip_inplace_simple"
       ]
     },
-    "native.numpy-clip-dtypes-strides-and-output": {
+    "native.numeric-clip-dtypes-strides-and-output": {
       "marker": "test_clip_bounds_promotion_strides_and_mutation",
       "path": "tests/broadcast_test.c",
       "upstream_tests": [
@@ -1901,7 +1901,7 @@
         "numpy/core/tests/test_numeric.py::TestClip::test_clip_with_out_memory_overlap"
       ]
     },
-    "native.numpy-clip-scalars-complex-and-order": {
+    "native.numeric-clip-scalars-complex-and-order": {
       "marker": "test_clip_scalars_complex_inverted_and_exact_inplace",
       "path": "tests/broadcast_test.c",
       "upstream_tests": [
@@ -1911,7 +1911,7 @@
         "numpy/core/tests/test_numeric.py::TestClip::test_clip_value_min_max_flip"
       ]
     },
-    "native.numpy-clip-admitted-dtypes-and-complex-bounds": {
+    "native.numeric-clip-admitted-dtypes-and-complex-bounds": {
       "marker": "test_clip_all_admitted_dtypes_and_one_sided_complex",
       "path": "tests/broadcast_test.c",
       "upstream_tests": [
@@ -1919,7 +1919,7 @@
         "numpy/core/tests/test_numeric.py::TestClip::test_ones_pathological"
       ]
     },
-    "native.numpy-clip-output-casting-matrix": {
+    "native.numeric-clip-output-casting-matrix": {
       "marker": "test_clip_output_casting_matrix",
       "path": "tests/broadcast_test.c",
       "upstream_tests": [
@@ -1938,7 +1938,7 @@
         "numpy/core/tests/test_numeric.py::TestClip::test_type_cast_12"
       ]
     },
-    "native.numpy-clip-scalar-nan": {
+    "native.numeric-clip-scalar-nan": {
       "marker": "expected_nan",
       "path": "tests/broadcast_test.c",
       "upstream_tests": [
@@ -1947,7 +1947,7 @@
         "numpy/core/tests/test_numeric.py::TestClip::test_clip_scalar_nan_propagation"
       ]
     },
-    "native.numpy-sort-numerical-dtypes-and-complex-order": {
+    "native.numeric-sort-numerical-dtypes-and-complex-order": {
       "marker": "test_sort_all_admitted_scalar_dtypes",
       "path": "tests/ordering_test.c",
       "upstream_tests": [
@@ -1957,15 +1957,15 @@
         "numpy/core/tests/test_multiarray.py::TestMethods::test_sort_complex"
       ]
     },
-    "native.numpy-argsort-numerical-dtypes-complex-and-stability": {
-      "marker": "test_argsort_complex_is_stable_and_uses_numpy_nan_order",
+    "native.numeric-argsort-numerical-dtypes-complex-and-stability": {
+      "marker": "test_argsort_complex_is_stable_and_uses_numeric_nan_order",
       "path": "tests/ordering_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_argsort"
       ]
     },
-    "native.numpy-partition-method-contract": {
-      "marker": "test_numpy_partition_method_contract",
+    "native.numeric-partition-method-contract": {
+      "marker": "test_numeric_partition_method_contract",
       "path": "tests/ordering_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_item_selection.py::TestTake::test_empty_argpartition",
@@ -1981,8 +1981,8 @@
         "numpy/core/tests/test_multiarray.py::TestMethods::test_partition_out_of_range"
       ]
     },
-    "native.numpy-searchsorted-method-contract": {
-      "marker": "test_numpy_searchsorted_method_contract",
+    "native.numeric-searchsorted-method-contract": {
+      "marker": "test_numeric_searchsorted_method_contract",
       "path": "tests/ordering_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_searchsorted",
@@ -1990,8 +1990,8 @@
         "numpy/core/tests/test_multiarray.py::TestMethods::test_searchsorted_with_sorter"
       ]
     },
-    "native.numpy-padding-statistics": {
-      "marker": "test_multidimensional_statistics_match_numpy_corner_order",
+    "native.numeric-padding-statistics": {
+      "marker": "test_multidimensional_statistics_match_reference_corner_order",
       "path": "tests/padding_test.c",
       "upstream_tests": [
         "numpy/lib/tests/test_arraypad.py::TestConditionalShortcuts::test_zero_padding_shortcuts",
@@ -2017,7 +2017,7 @@
         "numpy/lib/tests/test_arraypad.py::TestStatistic::test_zero_stat_length_invalid"
       ]
     },
-    "native.numpy-padding-constants-and-ramps": {
+    "native.numeric-padding-constants-and-ramps": {
       "marker": "test_typed_constants_preserve_large_integers_and_complex_ramps",
       "path": "tests/padding_test.c",
       "upstream_tests": [
@@ -2036,8 +2036,8 @@
         "numpy/lib/tests/test_arraypad.py::TestLinearRamp::test_negative_difference"
       ]
     },
-    "native.numpy-padding-mapped-modes": {
-      "marker": "test_constant_and_mapping_modes_match_numpy_order",
+    "native.numeric-padding-mapped-modes": {
+      "marker": "test_constant_and_mapping_modes_match_reference_order",
       "path": "tests/padding_test.c",
       "upstream_tests": [
         "numpy/lib/tests/test_arraypad.py::TestReflect::test_check_simple",
@@ -2062,8 +2062,8 @@
         "numpy/lib/tests/test_arraypad.py::TestEdge::test_check_width_shape_1_2"
       ]
     },
-    "native.numpy-padding-odd-reflection": {
-      "marker": "test_linear_and_odd_reflection_modes_match_numpy",
+    "native.numeric-padding-odd-reflection": {
+      "marker": "test_linear_and_odd_reflection_modes_match_reference",
       "path": "tests/padding_test.c",
       "upstream_tests": [
         "numpy/lib/tests/test_arraypad.py::TestReflect::test_check_odd_method",
@@ -2071,7 +2071,7 @@
         "numpy/lib/tests/test_arraypad.py::TestSymmetric::test_check_large_pad_odd"
       ]
     },
-    "native.numpy-padding-empty-axes": {
+    "native.numeric-padding-empty-axes": {
       "marker": "test_rank_broadcast_empty_axes_and_transposed_inputs",
       "path": "tests/padding_test.c",
       "upstream_tests": [
@@ -2081,8 +2081,8 @@
         "numpy/lib/tests/test_arraypad.py::TestEmpty::test_pad_empty_dimension"
       ]
     },
-    "terlan.numpy-padding-validation-defaults-and-layout": {
-      "marker": "standard_padding_modes_match_numpy",
+    "terlan.numeric-padding-validation-defaults-and-layout": {
+      "marker": "standard_padding_modes_match_reference",
       "path": "tests/ndarray/PaddingTest.terl",
       "upstream_tests": [
         "numpy/lib/tests/test_arraypad.py::TestPadWidth::test_misshaped_pad_width",
@@ -2094,7 +2094,7 @@
         "numpy/lib/tests/test_arraypad.py::test_dtype_persistence"
       ]
     },
-    "terlan.numpy-set-algebra": {
+    "terlan.numeric-set-algebra": {
       "marker": "set_algebra_flattens_deduplicates_sorts_and_handles_empty_inputs",
       "path": "tests/ndarray/SetOpsTest.terl",
       "upstream_tests": [
@@ -2105,8 +2105,8 @@
         "numpy/lib/tests/test_arraysetops.py::TestSetOps::test_manyways"
       ]
     },
-    "terlan.numpy-set-indexes-membership-and-differences": {
-      "marker": "numpy_set_variants_preserve_indexes_order_flattening_and_typed_edges",
+    "terlan.numeric-set-indexes-membership-and-differences": {
+      "marker": "numeric_set_variants_preserve_indexes_order_flattening_and_typed_edges",
       "path": "tests/ndarray/SetOpsTest.terl",
       "upstream_tests": [
         "numpy/lib/tests/test_arraysetops.py::TestSetOps::test_ediff1d",
@@ -2119,14 +2119,14 @@
         "numpy/lib/tests/test_arraysetops.py::TestSetOps::test_setdiff1d_unique"
       ]
     },
-    "native.numpy-set-dtype-rejections": {
+    "native.numeric-set-dtype-rejections": {
       "marker": "test_set_rejections_and_partial_allocation_cleanup",
       "path": "tests/set_test.c",
       "upstream_tests": [
         "numpy/lib/tests/test_arraysetops.py::TestSetOps::test_ediff1d_forbidden_type_casts"
       ]
     },
-    "terlan.numpy-unique-axis": {
+    "terlan.numeric-unique-axis": {
       "marker": "unique_axis_handles_lexicographic_slices_negative_axes_and_zero_widths",
       "path": "tests/ndarray/SetOpsTest.terl",
       "upstream_tests": [
@@ -2136,38 +2136,38 @@
         "numpy/lib/tests/test_arraysetops.py::TestUnique::test_unique_sort_order_with_axis"
       ]
     },
-    "native.numpy-unique-axis-errors": {
+    "native.numeric-unique-axis-errors": {
       "marker": "test_set_rejections_and_partial_allocation_cleanup",
       "path": "tests/set_test.c",
       "upstream_tests": [
         "numpy/lib/tests/test_arraysetops.py::TestUnique::test_unique_axis_errors"
       ]
     },
-    "terlan.numpy-sort-axes-empty-flat-and-inplace": {
-      "marker": "sorting_defaults_axes_flattening_and_inplace_match_numpy",
+    "terlan.numeric-sort-axes-empty-flat-and-inplace": {
+      "marker": "sorting_defaults_axes_flattening_and_inplace_match_reference",
       "path": "tests/ndarray/SortingTest.terl",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_sort_axis",
         "numpy/core/tests/test_multiarray.py::TestMethods::test_sort_size_0"
       ]
     },
-    "rust.numpy-fast-copy-transpose": {
-      "marker": "fn copy_after_transpose_matches_numpy_for_scalar_vector_and_matrix_inputs",
-      "path": "bindings/ndarray_numpy_misc_tests.rs",
+    "rust.numeric-fast-copy-transpose": {
+      "marker": "fn copy_after_transpose_matches_reference_for_scalar_vector_and_matrix_inputs",
+      "path": "bindings/ndarray_numeric_misc_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_api.py::test_fastCopyAndTranspose"
       ]
     },
-    "rust.numpy-astype": {
+    "rust.numeric-astype": {
       "marker": "fn astype_preserves_requested_order_copy_policy_and_casting_rules",
-      "path": "bindings/ndarray_numpy_misc_tests.rs",
+      "path": "bindings/ndarray_numeric_misc_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_api.py::test_array_astype"
       ]
     },
-    "rust.numpy-copy-order-and-contiguity": {
-      "marker": "fn copy_orders_and_relaxed_contiguity_flags_match_numpy",
-      "path": "bindings/ndarray_numpy_misc_tests.rs",
+    "rust.numeric-copy-order-and-contiguity": {
+      "marker": "fn copy_orders_and_relaxed_contiguity_flags_match_reference",
+      "path": "bindings/ndarray_numeric_misc_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestMethods::test_copy",
         "numpy/core/tests/test_multiarray.py::TestArrayConstruction::test_array_cont",
@@ -2176,24 +2176,24 @@
         "numpy/core/tests/test_api.py::test_contiguous_flags"
       ]
     },
-    "rust.numpy-copyto": {
+    "rust.numeric-copyto": {
       "marker": "fn copyto_supports_scalars_masks_casting_strides_and_overlap",
-      "path": "bindings/ndarray_numpy_shape_tests.rs",
+      "path": "bindings/ndarray_numeric_shape_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_api.py::test_copyto_fromscalar",
         "numpy/core/tests/test_api.py::test_copyto"
       ]
     },
-    "rust.numpy-copyto-permutations": {
+    "rust.numeric-copyto-permutations": {
       "marker": "fn copyto_exhausts_nine_bit_masks_forward_reverse_and_strided",
-      "path": "bindings/ndarray_numpy_shape_tests.rs",
+      "path": "bindings/ndarray_numeric_shape_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_api.py::test_copyto_permut"
       ]
     },
-    "rust.numpy-atleast-dimensions": {
-      "marker": "fn atleast_dimensions_match_numpy_scalar_vector_matrix_and_cube",
-      "path": "bindings/ndarray_numpy_shape_tests.rs",
+    "rust.numeric-atleast-dimensions": {
+      "marker": "fn atleast_dimensions_match_reference_scalar_vector_matrix_and_cube",
+      "path": "bindings/ndarray_numeric_shape_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_shape_base.py::TestAtleast1d::test_0D_array",
         "numpy/core/tests/test_shape_base.py::TestAtleast1d::test_1D_array",
@@ -2209,18 +2209,18 @@
         "numpy/core/tests/test_shape_base.py::TestAtleast3d::test_3D_array"
       ]
     },
-    "rust.numpy-alen": {
-      "marker": "fn alen_matches_numpy_for_scalars_vectors_matrices_and_empty_axes",
-      "path": "bindings/ndarray_numpy_shape_tests.rs",
+    "rust.numeric-alen": {
+      "marker": "fn alen_matches_reference_for_scalars_vectors_matrices_and_empty_axes",
+      "path": "bindings/ndarray_numeric_shape_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_deprecations.py::TestAlen::test_alen",
         "numpy/core/tests/test_multiarray.py::TestAlen::test_basic",
         "numpy/core/tests/test_multiarray.py::TestAlen::test_singleton"
       ]
     },
-    "rust.numpy-stacking-and-designated-splits": {
-      "marker": "fn stacking_and_designated_splits_match_numpy_rank_rules",
-      "path": "bindings/ndarray_numpy_shape_tests.rs",
+    "rust.numeric-stacking-and-designated-splits": {
+      "marker": "fn stacking_and_designated_splits_match_reference_rank_rules",
+      "path": "bindings/ndarray_numeric_shape_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_shape_base.py::TestHstack::test_0D_array",
         "numpy/core/tests/test_shape_base.py::TestHstack::test_1D_array",
@@ -2247,8 +2247,8 @@
         "numpy/lib/tests/test_shape_base.py::TestDsplit::test_3D_array"
       ]
     },
-    "rust.numpy-concatenate-and-stack": {
-      "marker": "fn concatenate_and_stack_match_numpy_copy_axis_shape_and_empty_rules",
+    "rust.numeric-concatenate-and-stack": {
+      "marker": "fn concatenate_and_stack_match_reference_copy_axis_shape_and_empty_rules",
       "path": "bindings/ndarray_shape_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_shape_base.py::TestConcatenate::test_returns_copy",
@@ -2256,15 +2256,15 @@
         "numpy/core/tests/test_shape_base.py::TestConcatenate::test_exceptions"
       ]
     },
-    "rust.numpy-concatenate-flat": {
-      "marker": "fn concatenate_flat_matches_numpy_axis_none_and_large_input_rules",
+    "rust.numeric-concatenate-flat": {
+      "marker": "fn concatenate_flat_matches_reference_axis_none_and_large_input_rules",
       "path": "bindings/ndarray_shape_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_shape_base.py::TestConcatenate::test_concatenate_axis_None",
         "numpy/core/tests/test_shape_base.py::TestConcatenate::test_large_concatenate_axis_None"
       ]
     },
-    "rust.numpy-concatenate-output": {
+    "rust.numeric-concatenate-output": {
       "marker": "fn concatenate_dtype_and_destination_paths_are_exact_atomic_and_alias_safe",
       "path": "bindings/ndarray_shape_tests.rs",
       "upstream_tests": [
@@ -2272,8 +2272,8 @@
         "numpy/core/tests/test_shape_base.py::TestConcatenate::test_out_and_dtype"
       ]
     },
-    "rust.numpy-integer-split-families": {
-      "marker": "fn integer_split_families_match_numpy_uneven_and_boundary_rules",
+    "rust.numeric-integer-split-families": {
+      "marker": "fn integer_split_families_match_reference_uneven_and_boundary_rules",
       "path": "bindings/ndarray_shape_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_shape_base.py::TestArraySplit::test_integer_0_split",
@@ -2288,8 +2288,8 @@
         "numpy/lib/tests/test_shape_base.py::TestSplit::test_unequal_split"
       ]
     },
-    "rust.numpy-expand-dims-axis-lists": {
-      "marker": "fn expand_dims_accepts_numpy_final_position_axis_lists",
+    "rust.numeric-expand-dims-axis-lists": {
+      "marker": "fn expand_dims_accepts_numeric_final_position_axis_lists",
       "path": "bindings/ndarray_shape_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_shape_base.py::TestExpandDims::test_functionality",
@@ -2298,14 +2298,14 @@
         "numpy/lib/tests/test_shape_base.py::TestExpandDims::test_repeated_axis"
       ]
     },
-    "rust.numpy-squeeze": {
+    "rust.numeric-squeeze": {
       "marker": "fn squeeze_removes_selected_or_all_singleton_dimensions",
       "path": "bindings/ndarray_shape_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_shape_base.py::TestSqueeze::test_basic"
       ]
     },
-    "rust.numpy-along-axis-broadcasting": {
+    "rust.numeric-along-axis-broadcasting": {
       "marker": "fn along_axis_operations_broadcast_alias_and_fail_atomically",
       "path": "bindings/ndarray_shape_tests.rs",
       "upstream_tests": [
@@ -2315,8 +2315,8 @@
         "numpy/lib/tests/test_shape_base.py::TestPutAlongAxis::test_broadcast"
       ]
     },
-    "rust.numpy-tile": {
-      "marker": "fn tile_matches_numpy_rank_promotion_empty_and_copy_rules",
+    "rust.numeric-tile": {
+      "marker": "fn tile_matches_reference_rank_promotion_empty_and_copy_rules",
       "path": "bindings/ndarray_shape_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_shape_base.py::TestTile::test_basic",
@@ -2324,68 +2324,68 @@
         "numpy/lib/tests/test_shape_base.py::TestTile::test_tile_one_repetition_on_array_gh4679"
       ]
     },
-    "rust.numpy-small-file-atleast-ranks": {
+    "rust.numeric-small-file-atleast-ranks": {
       "marker": "fn atleast_rank_views_cover_scalar_complex_and_nested_arrays",
-      "path": "bindings/ndarray_numpy_small_file_tests.rs",
+      "path": "bindings/ndarray_numeric_small_file_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_shape_base.py::TestAtleast1d::test_r1array",
         "numpy/core/tests/test_shape_base.py::TestAtleast2d::test_r2array"
       ]
     },
-    "rust.numpy-small-file-large-split": {
+    "rust.numeric-small-file-large-split": {
       "marker": "fn virtual_large_array_split_uses_int64_dimensions",
-      "path": "bindings/ndarray_numpy_small_file_tests.rs",
+      "path": "bindings/ndarray_numeric_small_file_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_shape_base.py::TestArraySplit::test_integer_split_2D_rows_greater_max_int32"
       ]
     },
-    "rust.numpy-small-file-along-axis": {
+    "rust.numeric-small-file-along-axis": {
       "marker": "fn along_axis_selection_and_replacement_cover_axes_and_flattening",
-      "path": "bindings/ndarray_numpy_small_file_tests.rs",
+      "path": "bindings/ndarray_numeric_small_file_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_shape_base.py::TestPutAlongAxis::test_replace_max",
         "numpy/lib/tests/test_shape_base.py::TestTakeAlongAxis::test_argequivalent"
       ]
     },
-    "rust.numpy-small-file-generic-tile": {
+    "rust.numeric-small-file-generic-tile": {
       "marker": "fn tile_matches_generic_kron_equivalence_shapes",
-      "path": "bindings/ndarray_numpy_small_file_tests.rs",
+      "path": "bindings/ndarray_numeric_small_file_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_shape_base.py::TestTile::test_kroncompare"
       ]
     },
-    "rust.numpy-small-file-sharing": {
+    "rust.numeric-small-file-sharing": {
       "marker": "fn sharing_queries_distinguish_storage_bounds_from_exact_overlap",
-      "path": "bindings/ndarray_numpy_shape_tests.rs",
+      "path": "bindings/ndarray_numeric_shape_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_shape_base.py::TestMayShareMemory::test_basic"
       ]
     },
-    "rust.numpy-small-file-vander": {
-      "marker": "fn vandermonde_columns_and_promoted_dtypes_match_numpy",
-      "path": "bindings/ndarray_numpy_small_file_tests.rs",
+    "rust.numeric-small-file-vander": {
+      "marker": "fn vandermonde_columns_and_promoted_dtypes_match_reference",
+      "path": "bindings/ndarray_numeric_small_file_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_twodim_base.py::TestVander::test_basic",
         "numpy/lib/tests/test_twodim_base.py::TestVander::test_dtypes"
       ]
     },
-    "rust.numpy-small-file-ufunclike": {
-      "marker": "fn ufunclike_fix_and_signed_infinity_masks_match_numpy",
-      "path": "bindings/ndarray_numpy_small_file_tests.rs",
+    "rust.numeric-small-file-ufunclike": {
+      "marker": "fn ufunclike_fix_and_signed_infinity_masks_match_reference",
+      "path": "bindings/ndarray_numeric_small_file_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_ufunclike.py::TestUfunclike::test_fix",
         "numpy/lib/tests/test_ufunclike.py::TestUfunclike::test_isneginf",
         "numpy/lib/tests/test_ufunclike.py::TestUfunclike::test_isposinf"
       ]
     },
-    "terlan.numpy-full-from-list": {
+    "terlan.numeric-full-from-list": {
       "marker": "array_valued_full_broadcasts_the_fill_pattern",
       "path": "tests/ndarray/CreationTest.terl",
       "upstream_tests": [
         "numpy/core/tests/test_api.py::test_full_from_list"
       ]
     },
-    "rust.numpy-linalg-matrix-rank": {
+    "rust.numeric-linalg-matrix-rank": {
       "marker": "fn matrix_rank_covers_scalars_vectors_stacks_hermitian_tolerance_and_reduced_rank",
       "path": "bindings/ndarray_linalg_analysis_tests.rs",
       "upstream_tests": [
@@ -2394,15 +2394,15 @@
         "numpy/linalg/tests/test_linalg.py::test_reduced_rank"
       ]
     },
-    "rust.numpy-linalg-least-squares": {
-      "marker": "fn lstsq_covers_numpy_empty_shapes_residuals_dtypes_and_incompatible_dimensions",
+    "rust.numeric-linalg-least-squares": {
+      "marker": "fn lstsq_covers_reference_empty_shapes_residuals_dtypes_and_incompatible_dimensions",
       "path": "bindings/ndarray_linalg_analysis_tests.rs",
       "upstream_tests": [
         "numpy/linalg/tests/test_linalg.py::TestLstsq::test_empty_a_b",
         "numpy/linalg/tests/test_linalg.py::TestLstsq::test_incompatible_dims"
       ]
     },
-    "rust.numpy-linalg-qr-modes": {
+    "rust.numeric-linalg-qr-modes": {
       "marker": "fn qr_modes_cover_reduced_complete_r_raw_dtypes_and_empty_matrices",
       "path": "bindings/ndarray_linalg_decomposition_tests.rs",
       "upstream_tests": [
@@ -2411,8 +2411,8 @@
         "numpy/linalg/tests/test_linalg.py::TestQR::test_qr_empty"
       ]
     },
-    "rust.numpy-linalg-tensor-inverse": {
-      "marker": "fn tensor_inverse_matches_numpy_shapes_limits_and_tensor_solve_result",
+    "rust.numeric-linalg-tensor-inverse": {
+      "marker": "fn tensor_inverse_matches_reference_shapes_limits_and_tensor_solve_result",
       "path": "bindings/ndarray_linear_algebra_completion_tests.rs",
       "upstream_tests": [
         "numpy/linalg/tests/test_linalg.py::TestTensorinv::test_non_square_handling",
@@ -2421,29 +2421,29 @@
         "numpy/linalg/tests/test_linalg.py::TestTensorinv::test_tensorinv_shape"
       ]
     },
-    "rust.numpy-linalg-stack-atomic-errors": {
+    "rust.numeric-linalg-stack-atomic-errors": {
       "marker": "fn stacked_inverse_reports_an_early_singular_batch_atomically",
       "path": "bindings/ndarray_linalg_system_tests.rs",
       "upstream_tests": [
         "numpy/linalg/tests/test_linalg.py::test_generalized_raise_multiloop"
       ]
     },
-    "rust.numpy-linalg-unsupported-dtype": {
+    "rust.numeric-linalg-unsupported-dtype": {
       "marker": "fn unsupported_float16_linalg_is_rejected_without_output",
       "path": "bindings/ndarray_linalg_decomposition_tests.rs",
       "upstream_tests": [
         "numpy/linalg/tests/test_linalg.py::test_unsupported_commontype"
       ]
     },
-    "rust.numpy-linalg-eigen-build-regressions": {
-      "marker": "fn eigen_build_regressions_match_numpy_reference_values",
+    "rust.numeric-linalg-eigen-build-regressions": {
+      "marker": "fn eigen_build_regressions_match_reference_values",
       "path": "bindings/ndarray_linalg_system_tests.rs",
       "upstream_tests": [
         "numpy/linalg/tests/test_regression.py::TestRegression::test_eig_build",
         "numpy/linalg/tests/test_regression.py::TestRegression::test_eigh_build"
       ]
     },
-    "rust.numpy-linalg-svd-regressions": {
+    "rust.numeric-linalg-svd-regressions": {
       "marker": "fn singular_values_cover_no_uv_large_and_full_nullspace_regressions",
       "path": "bindings/ndarray_linalg_decomposition_tests.rs",
       "upstream_tests": [
@@ -2452,21 +2452,21 @@
         "numpy/linalg/tests/test_regression.py::TestRegression::test_svd_no_uv"
       ]
     },
-    "rust.numpy-linalg-large-rhs-lstsq": {
+    "rust.numeric-linalg-large-rhs-lstsq": {
       "marker": "fn complex_lstsq_handles_more_right_hand_sides_than_unknowns",
       "path": "bindings/ndarray_linalg_analysis_tests.rs",
       "upstream_tests": [
         "numpy/linalg/tests/test_regression.py::TestRegression::test_lstsq_complex_larger_rhs"
       ]
     },
-    "rust.numpy-random-power-smoke": {
+    "rust.numeric-random-power-smoke": {
       "marker": "fn power_distribution_is_reproducible_bounded_shaped_and_typed",
       "path": "bindings/ndarray_random_power_tests.rs",
       "upstream_tests": [
         "numpy/random/tests/test_smoke.py::RNG::test_power"
       ]
     },
-    "rust.numpy-random-broadcast-smoke": {
+    "rust.numeric-random-broadcast-smoke": {
       "marker": "fn one_and_two_parameter_families_broadcast_shapes_domains_and_dtypes",
       "path": "bindings/ndarray_random_broadcast_tests.rs",
       "upstream_tests": [
@@ -2478,7 +2478,7 @@
         "numpy/random/tests/test_smoke.py::RNG::test_uniform_array"
       ]
     },
-    "rust.numpy-random-broadcast-continuous-smoke": {
+    "rust.numeric-random-broadcast-continuous-smoke": {
       "marker": "fn remaining_continuous_families_broadcast_through_the_shared_sampler",
       "path": "bindings/ndarray_random_broadcast_tests.rs",
       "upstream_tests": [
@@ -2499,7 +2499,7 @@
         "numpy/random/tests/test_smoke.py::RNG::test_weibull"
       ]
     },
-    "rust.numpy-random-broadcast-integer-smoke": {
+    "rust.numeric-random-broadcast-integer-smoke": {
       "marker": "fn integer_families_broadcast_shape_dtype_and_count_domains",
       "path": "bindings/ndarray_random_broadcast_tests.rs",
       "upstream_tests": [
@@ -2512,14 +2512,14 @@
         "numpy/random/tests/test_smoke.py::RNG::test_zipf"
       ]
     },
-    "terlan.numpy-random-unit-shapes": {
+    "terlan.numeric-random-unit-shapes": {
       "marker": "bounded_integer_arrays_preserve_endpoint_shape_and_dtype_semantics",
       "path": "tests/ndarray/RandomBroadcastTest.terl",
       "upstream_tests": [
         "numpy/random/tests/test_smoke.py::RNG::test_random"
       ]
     },
-    "rust.numpy-random-integers-basic-and-empty": {
+    "rust.numeric-random-integers-basic-and-empty": {
       "marker": "exact_integer_bounds_broadcast_endpoints_shapes_and_dtypes",
       "path": "bindings/ndarray_random_broadcast_tests.rs",
       "upstream_tests": [
@@ -2528,7 +2528,7 @@
         "numpy/random/tests/test_smoke.py::RNG::test_integers"
       ]
     },
-    "rust.numpy-random-integers-single-element-dtypes": {
+    "rust.numeric-random-integers-single-element-dtypes": {
       "marker": "fn single_element_integer_bounds_preserve_every_admitted_output_dtype",
       "path": "bindings/ndarray_random_broadcast_tests.rs",
       "upstream_tests": [
@@ -2536,35 +2536,35 @@
         "numpy/random/tests/test_smoke.py::RNG::test_integers_numpy"
       ]
     },
-    "rust.numpy-random-integers-int64-uint64-corner": {
+    "rust.numeric-random-integers-int64-uint64-corner": {
       "marker": "fn mixed_signed_and_unsigned_bounds_cross_the_int64_boundary_exactly",
       "path": "bindings/ndarray_random_unsigned_tests.rs",
       "upstream_tests": [
         "numpy/random/tests/test_generator_mt19937.py::TestIntegers::test_int64_uint64_corner_case"
       ]
     },
-    "rust.numpy-random-integers-in-bounds-fuzz": {
+    "rust.numeric-random-integers-in-bounds-fuzz": {
       "marker": "fn integer_fuzz_samples_remain_in_bounds_for_every_dtype_and_endpoint",
       "path": "bindings/ndarray_random_unsigned_tests.rs",
       "upstream_tests": [
         "numpy/random/tests/test_generator_mt19937.py::TestIntegers::test_in_bounds_fuzz"
       ]
     },
-    "rust.numpy-random-uniform-ranges": {
+    "rust.numeric-random-uniform-ranges": {
       "marker": "fn rejected_broadcast_calls_clear_outputs_and_preserve_stream_state",
       "path": "bindings/ndarray_random_broadcast_tests.rs",
       "upstream_tests": [
         "numpy/random/tests/test_generator_mt19937.py::TestRandomDist::test_uniform_range_bounds"
       ]
     },
-    "rust.numpy-random-uniform-zero-range": {
+    "rust.numeric-random-uniform-zero-range": {
       "marker": "fn one_and_two_parameter_families_broadcast_shapes_domains_and_dtypes",
       "path": "bindings/ndarray_random_broadcast_tests.rs",
       "upstream_tests": [
         "numpy/random/tests/test_generator_mt19937.py::TestRandomDist::test_uniform_zero_range"
       ]
     },
-    "native.numpy-percentile-core": {
+    "native.numeric-percentile-core": {
       "marker": "test_quantile_sequences_axes_shapes_and_interpolation",
       "path": "tests/statistics_test.c",
       "upstream_tests": [
@@ -2586,7 +2586,7 @@
         "numpy/lib/tests/test_function_base.py::TestQuantile::test_no_p_overwrite"
       ]
     },
-    "native.numpy-quantile-monotonic": {
+    "native.numeric-quantile-monotonic": {
       "marker": "test_quantile_sequences_are_monotonic",
       "path": "tests/statistics_test.c",
       "upstream_tests": [
@@ -2594,7 +2594,7 @@
         "numpy/lib/tests/test_function_base.py::TestQuantile::test_quantile_monotonic_hypo"
       ]
     },
-    "native.numpy-percentile-nan-and-empty": {
+    "native.numeric-percentile-nan-and-empty": {
       "marker": "test_quantile_nan_and_empty_dimension_semantics",
       "path": "tests/statistics_test.c",
       "upstream_tests": [
@@ -2610,7 +2610,7 @@
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_Quantile::test_regression"
       ]
     },
-    "native.numpy-percentile-out": {
+    "native.numeric-percentile-out": {
       "marker": "test_quantile_destination_writes_are_atomic",
       "path": "tests/statistics_test.c",
       "upstream_tests": [
@@ -2619,8 +2619,8 @@
         "numpy/lib/tests/test_function_base.py::TestPercentile::test_out"
       ]
     },
-    "terlan.numpy-percentile-axis-dispatch": {
-      "marker": "pub percentile_sequences_axes_keepdims_and_nan_dispatch_match_numpy",
+    "terlan.numeric-percentile-axis-dispatch": {
+      "marker": "pub percentile_sequences_axes_keepdims_and_nan_dispatch_match_reference",
       "path": "tests/ndarray/StatisticsTest.terl",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestPercentile::test_axis",
@@ -2629,7 +2629,7 @@
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_Percentile::test_result_values"
       ]
     },
-    "native.numpy-percentile-rejections": {
+    "native.numeric-percentile-rejections": {
       "marker": "test_statistics_rejections_and_allocation_cleanup",
       "path": "tests/statistics_test.c",
       "upstream_tests": [
@@ -2637,7 +2637,7 @@
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_Percentile::test_extended_axis_invalid"
       ]
     },
-    "native.numpy-median-core": {
+    "native.numeric-median-core": {
       "marker": "test_median_axes_empty_dtype_and_nan_semantics",
       "path": "tests/statistics_test.c",
       "upstream_tests": [
@@ -2648,7 +2648,7 @@
         "numpy/lib/tests/test_function_base.py::TestMedian::test_extended_axis"
       ]
     },
-    "native.numpy-median-out": {
+    "native.numeric-median-out": {
       "marker": "test_nanmedian_large_infinity_and_destination_semantics",
       "path": "tests/statistics_test.c",
       "upstream_tests": [
@@ -2657,7 +2657,7 @@
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_Median::test_out"
       ]
     },
-    "native.numpy-nanmedian-values": {
+    "native.numeric-nanmedian-values": {
       "marker": "test_nanmedian_large_infinity_and_destination_semantics",
       "path": "tests/statistics_test.c",
       "upstream_tests": [
@@ -2666,7 +2666,7 @@
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_Median::test_float_special"
       ]
     },
-    "native.numpy-nanmedian-dtype-empty-scalar": {
+    "native.numeric-nanmedian-dtype-empty-scalar": {
       "marker": "test_median_axes_empty_dtype_and_nan_semantics",
       "path": "tests/statistics_test.c",
       "upstream_tests": [
@@ -2675,7 +2675,7 @@
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_Median::test_scalar"
       ]
     },
-    "native.numpy-median-rejections": {
+    "native.numeric-median-rejections": {
       "marker": "test_nanmedian_large_infinity_and_destination_semantics",
       "path": "tests/statistics_test.c",
       "upstream_tests": [
@@ -2683,22 +2683,22 @@
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_Median::test_extended_axis_invalid"
       ]
     },
-    "terlan.numpy-median-axis-dispatch": {
-      "marker": "pub median_axes_empty_and_destination_semantics_match_numpy",
+    "terlan.numeric-median-axis-dispatch": {
+      "marker": "pub median_axes_empty_and_destination_semantics_match_reference",
       "path": "tests/ndarray/StatisticsTest.terl",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestMedian::test_keepdims",
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_Median::test_keepdims"
       ]
     },
-    "terlan.numpy-average-basic": {
-      "marker": "pub average_weights_returned_sums_and_dtypes_match_numpy",
+    "terlan.numeric-average-basic": {
+      "marker": "pub average_weights_returned_sums_and_dtypes_match_reference",
       "path": "tests/ndarray/StatisticsTest.terl",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestAverage::test_basic"
       ]
     },
-    "native.numpy-average-weights-and-dtypes": {
+    "native.numeric-average-weights-and-dtypes": {
       "marker": "test_average_weights_returned_dtype_and_axes",
       "path": "tests/statistics_test.c",
       "upstream_tests": [
@@ -2706,15 +2706,15 @@
         "numpy/lib/tests/test_function_base.py::TestAverage::test_upcasting"
       ]
     },
-    "rust.numpy-average-returned": {
+    "rust.numeric-average-returned": {
       "marker": "returned_average_publishes_values_and_weight_sums_in_order",
-      "path": "bindings/ndarray_numpy_average_tests.rs",
+      "path": "bindings/ndarray_numeric_average_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestAverage::test_returned"
       ]
     },
-    "native.numpy-covariance": {
-      "marker": "test_covariance_numpy_pair_weight_dtype_and_empty_semantics",
+    "native.numeric-covariance": {
+      "marker": "test_covariance_numeric_pair_weight_dtype_and_empty_semantics",
       "path": "tests/statistics_test.c",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestCov::test_basic",
@@ -2731,8 +2731,8 @@
         "numpy/lib/tests/test_regression.py::TestRegression::test_cov_parameters"
       ]
     },
-    "native.numpy-correlation": {
-      "marker": "test_correlation_numpy_pair_complex_degenerate_and_extreme",
+    "native.numeric-correlation": {
+      "marker": "test_correlation_numeric_pair_complex_degenerate_and_extreme",
       "path": "tests/statistics_test.c",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestCorrCoef::test_simple",
@@ -2743,8 +2743,8 @@
         "numpy/lib/tests/test_function_base.py::TestCorrCoef::test_corrcoef_dtype"
       ]
     },
-    "native.numpy-difference": {
-      "marker": "test_difference_numpy_orders_axes_boolean_and_boundaries",
+    "native.numeric-difference": {
+      "marker": "test_difference_numeric_orders_axes_boolean_and_boundaries",
       "path": "tests/histogram_numerical_test.c",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestDiff::test_basic",
@@ -2755,7 +2755,7 @@
         "numpy/lib/tests/test_function_base.py::TestDiff::test_append"
       ]
     },
-    "native.numpy-gradient": {
+    "native.numeric-gradient": {
       "marker": "test_gradient_coordinate_spacing_and_edge_orders",
       "path": "tests/gradient_test.c",
       "upstream_tests": [
@@ -2773,7 +2773,7 @@
         "numpy/lib/tests/test_function_base.py::TestGradient::test_x_signed_int_big_jump"
       ]
     },
-    "native.numpy-unwrap": {
+    "native.numeric-unwrap": {
       "marker": "test_unwrap_period_discontinuity_axes_and_dtypes",
       "path": "tests/calculus_test.c",
       "upstream_tests": [
@@ -2781,7 +2781,7 @@
         "numpy/lib/tests/test_function_base.py::TestUnwrap::test_period"
       ]
     },
-    "native.numpy-trapezoid": {
+    "native.numeric-trapezoid": {
       "marker": "test_trapezoids_broadcast_coordinates_and_preserve_dtypes",
       "path": "tests/calculus_test.c",
       "upstream_tests": [
@@ -2789,7 +2789,7 @@
         "numpy/lib/tests/test_function_base.py::TestTrapz::test_ndim"
       ]
     },
-    "native.numpy-interpolation": {
+    "native.numeric-interpolation": {
       "marker": "test_complex_and_periodic_interpolation",
       "path": "tests/calculus_test.c",
       "upstream_tests": [
@@ -2808,7 +2808,7 @@
         "numpy/lib/tests/test_function_base.py::TestInterp::test_zero_dimensional_interpolation_point"
       ]
     },
-    "native.numpy-bincount": {
+    "native.numeric-bincount": {
       "marker": "test_unweighted_bincount_values_empty_and_minimum_length",
       "path": "tests/bincount_digitize_test.c",
       "upstream_tests": [
@@ -2825,9 +2825,9 @@
         "numpy/lib/tests/test_function_base.py::TestBincount::test_with_minlength_smaller_than_maxvalue"
       ]
     },
-    "rust.numpy-block-basic": {
+    "rust.numeric-block-basic": {
       "marker": "block_matches_copy_row_column_vector_and_mixed_rank_semantics",
-      "path": "bindings/ndarray_numpy_block_tests.rs",
+      "path": "bindings/ndarray_numeric_block_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_shape_base.py::TestBlock::test_returns_copy",
         "numpy/core/tests/test_shape_base.py::TestBlock::test_block_simple_row_wise",
@@ -2838,18 +2838,18 @@
         "numpy/core/tests/test_shape_base.py::TestBlock::test_block_mixed_1d_and_2d"
       ]
     },
-    "rust.numpy-block-nested": {
-      "marker": "block_matches_complicated_nested_and_three_dimensional_numpy_layouts",
-      "path": "bindings/ndarray_numpy_block_tests.rs",
+    "rust.numeric-block-nested": {
+      "marker": "block_matches_complicated_nested_and_three_dimensional_numeric_layouts",
+      "path": "bindings/ndarray_numeric_block_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_shape_base.py::TestBlock::test_block_complicated",
         "numpy/core/tests/test_shape_base.py::TestBlock::test_nested",
         "numpy/core/tests/test_shape_base.py::TestBlock::test_3d"
       ]
     },
-    "rust.numpy-block-validation": {
+    "rust.numeric-block-validation": {
       "marker": "block_promotes_rank_and_dtype_and_rejects_shape_depth_and_encoding_errors",
-      "path": "bindings/ndarray_numpy_block_tests.rs",
+      "path": "bindings/ndarray_numeric_block_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_shape_base.py::TestBlock::test_block_with_mismatched_shape",
         "numpy/core/tests/test_shape_base.py::TestBlock::test_no_lists",
@@ -2857,14 +2857,14 @@
         "numpy/core/tests/test_shape_base.py::TestBlock::test_different_ndims_depths"
       ]
     },
-    "rust.numpy-block-memory-order": {
+    "rust.numeric-block-memory-order": {
       "marker": "block_preserves_fortran_order_only_when_every_leaf_is_fortran_only",
-      "path": "bindings/ndarray_numpy_block_tests.rs",
+      "path": "bindings/ndarray_numeric_block_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_shape_base.py::TestBlock::test_block_memory_order"
       ]
     },
-    "native.numpy-digitize": {
+    "native.numeric-digitize": {
       "marker": "test_digitize_increasing_decreasing_repeated_and_right_edges",
       "path": "tests/bincount_digitize_test.c",
       "upstream_tests": [
@@ -2880,7 +2880,7 @@
         "numpy/lib/tests/test_function_base.py::TestDigitize::test_right_open_reverse"
       ]
     },
-    "rust.numpy-nan-reduction-values": {
+    "rust.numeric-nan-reduction-values": {
       "marker": "nan_reductions_match_axes_keepdims_all_nan_empty_and_mutation_contracts",
       "path": "bindings/ndarray_nan_reduction_tests.rs",
       "upstream_tests": [
@@ -2907,8 +2907,8 @@
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_SumProd::test_empty"
       ]
     },
-    "rust.numpy-nan-reduction-dtypes": {
-      "marker": "nan_reduction_input_dtypes_follow_numpy_precision_rules",
+    "rust.numeric-nan-reduction-dtypes": {
+      "marker": "nan_reduction_input_dtypes_follow_reference_precision_rules",
       "path": "bindings/ndarray_nan_reduction_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_nanfunctions.py::SharedNanFunctionsTestsMixin::test_dtype_from_dtype",
@@ -2916,7 +2916,7 @@
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MinMax::test_dtype_from_input"
       ]
     },
-    "terlan.numpy-nan-reduction-output": {
+    "terlan.numeric-nan-reduction-output": {
       "marker": "pub nan_reductions_cover_axes_dtypes_outputs_and_all_nan_values",
       "path": "tests/ndarray/NanReductionTest.terl",
       "upstream_tests": [
@@ -2924,14 +2924,14 @@
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MinMax::test_out"
       ]
     },
-    "rust.numpy-nan-reduction-output-errors": {
+    "rust.numeric-nan-reduction-output-errors": {
       "marker": "nan_reduction_destinations_and_axis_arguments_are_exact_and_atomic",
       "path": "bindings/ndarray_nan_reduction_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_out_dtype_error"
       ]
     },
-    "rust.numpy-nan-cumulative": {
+    "rust.numeric-nan-cumulative": {
       "marker": "nan_cumulative_operations_cover_axes_flattening_dtypes_outputs_and_empty_shapes",
       "path": "bindings/ndarray_nan_reduction_tests.rs",
       "upstream_tests": [
@@ -2942,8 +2942,8 @@
         "numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_CumSumProd::test_result_values"
       ]
     },
-    "rust.numpy-type-check-projections": {
-      "marker": "real_and_imag_preserve_numpy_component_dtypes_and_values",
+    "rust.numeric-type-check-projections": {
+      "marker": "real_and_imag_preserve_reference_component_dtypes_and_values",
       "path": "bindings/ndarray_type_check_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_type_check.py::TestImag::test_cmplx",
@@ -2952,7 +2952,7 @@
         "numpy/lib/tests/test_type_check.py::TestReal::test_real"
       ]
     },
-    "rust.numpy-type-check-classification": {
+    "rust.numeric-type-check-classification": {
       "marker": "finite_nan_and_infinite_classification_covers_scalars_integers_and_complex_components",
       "path": "bindings/ndarray_type_check_tests.rs",
       "upstream_tests": [
@@ -2978,7 +2978,7 @@
         "numpy/lib/tests/test_type_check.py::TestIsnan::test_posinf"
       ]
     },
-    "rust.numpy-type-check-conversion": {
+    "rust.numeric-type-check-conversion": {
       "marker": "asfarray_and_nan_to_num_cover_defaults_complex_components_and_atomic_destinations",
       "path": "bindings/ndarray_type_check_tests.rs",
       "upstream_tests": [
@@ -2988,7 +2988,7 @@
         "numpy/lib/tests/test_type_check.py::TestNanToNum::test_generic"
       ]
     },
-    "rust.numpy-stride-view-construction": {
+    "rust.numeric-stride-view-construction": {
       "marker": "as_strided_builds_checked_read_only_shared_views",
       "path": "bindings/ndarray_stride_tricks_tests.rs",
       "upstream_tests": [
@@ -2996,7 +2996,7 @@
         "numpy/lib/tests/test_stride_tricks.py::test_as_strided"
       ]
     },
-    "rust.numpy-sliding-window-views": {
+    "rust.numeric-sliding-window-views": {
       "marker": "sliding_windows_cover_one_two_selected_and_repeated_axes",
       "path": "bindings/ndarray_stride_tricks_tests.rs",
       "upstream_tests": [
@@ -3007,7 +3007,7 @@
         "numpy/lib/tests/test_stride_tricks.py::TestSlidingWindowView::test_2d_without_axis"
       ]
     },
-    "rust.numpy-stride-broadcasting": {
+    "rust.numeric-stride-broadcasting": {
       "marker": "broadcast_stride_cases_cover_scalars_zero_dimensions_and_many_inputs",
       "path": "bindings/ndarray_stride_tricks_tests.rs",
       "upstream_tests": [
@@ -3020,7 +3020,7 @@
         "numpy/lib/tests/test_stride_tricks.py::test_same"
       ]
     },
-    "rust.numpy-lib-regression-empty-numerics": {
+    "rust.numeric-lib-regression-empty-numerics": {
       "marker": "empty_unique_boolean_nansum_and_repeated_digitize_remain_stable",
       "path": "bindings/ndarray_regression_tests.rs",
       "upstream_tests": [
@@ -3029,8 +3029,8 @@
         "numpy/lib/tests/test_regression.py::TestRegression::test_unique_zero_sized"
       ]
     },
-    "rust.numpy-lib-regression-polynomials": {
-      "marker": "empty_multiplication_and_polynomial_division_preserve_numpy_contracts",
+    "rust.numeric-lib-regression-polynomials": {
+      "marker": "empty_multiplication_and_polynomial_division_preserve_reference_contracts",
       "path": "bindings/ndarray_regression_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_regression.py::TestRegression::test_mem_polymul",
@@ -3038,7 +3038,7 @@
         "numpy/lib/tests/test_regression.py::TestRegression::test_polydiv_type"
       ]
     },
-    "rust.numpy-lib-regression-size-bounds": {
+    "rust.numeric-lib-regression-size-bounds": {
       "marker": "impossible_histogram_and_fancy_index_shapes_fail_before_allocation",
       "path": "bindings/ndarray_regression_tests.rs",
       "upstream_tests": [
@@ -3046,7 +3046,7 @@
         "numpy/lib/tests/test_regression.py::TestRegression::test_large_fancy_indexing"
       ]
     },
-    "rust.numpy-core-regression-index-shape-stride-and-copy": {
+    "rust.numeric-core-regression-index-shape-stride-and-copy": {
       "marker": "negative_and_singleton_fancy_indexes_are_immutable_and_shape_stable",
       "path": "bindings/ndarray_regression_tests.rs",
       "upstream_tests": [
@@ -3060,8 +3060,8 @@
         "numpy/core/tests/test_regression.py::TestRegression::test_array_scalar_contiguous"
       ]
     },
-    "rust.numpy-core-regression-order-reshape-squeeze-and-empty-dot": {
-      "marker": "ordered_views_reshape_squeeze_and_empty_dot_match_numpy",
+    "rust.numeric-core-regression-order-reshape-squeeze-and-empty-dot": {
+      "marker": "ordered_views_reshape_squeeze_and_empty_dot_match_reference",
       "path": "bindings/ndarray_regression_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_asarray_with_order",
@@ -3085,14 +3085,14 @@
         "numpy/core/tests/test_regression.py::TestRegression::test_zeros_order"
       ]
     },
-    "rust.numpy-core-regression-noncommutative-reduce-accumulate": {
-      "marker": "noncommutative_reduce_and_accumulate_preserve_numpy_order",
+    "rust.numeric-core-regression-noncommutative-reduce-accumulate": {
+      "marker": "noncommutative_reduce_and_accumulate_preserve_reference_order",
       "path": "bindings/ndarray_regression_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_noncommutative_reduce_accumulate"
       ]
     },
-    "rust.numpy-umath-float32-transcendentals": {
+    "rust.numeric-umath-float32-transcendentals": {
       "marker": "float32_transcendentals_preserve_dtype_and_strided_values",
       "path": "bindings/ndarray_umath_parity_tests.rs",
       "upstream_tests": [
@@ -3106,8 +3106,8 @@
         "numpy/core/tests/test_umath.py::TestLog::test_log_values"
       ]
     },
-    "rust.numpy-umath-scalar-transcendentals": {
-      "marker": "scalar_transcendental_families_match_numpy_special_values",
+    "rust.numeric-umath-scalar-transcendentals": {
+      "marker": "scalar_transcendental_families_match_reference_special_values",
       "path": "bindings/ndarray_umath_parity_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestCbrt::test_cbrt",
@@ -3124,7 +3124,7 @@
         "numpy/core/tests/test_umath.py::TestRadians::test_radians"
       ]
     },
-    "rust.numpy-umath-ieee-binary-functions": {
+    "rust.numeric-umath-ieee-binary-functions": {
       "marker": "arctan2_hypot_and_logaddexp_cover_ieee_quadrants",
       "path": "bindings/ndarray_umath_parity_tests.rs",
       "upstream_tests": [
@@ -3145,8 +3145,8 @@
         "numpy/core/tests/test_umath.py::TestLogAddExp::test_nan"
       ]
     },
-    "rust.numpy-umath-power-division-remainder": {
-      "marker": "power_division_and_remainder_match_numpy_numeric_rules",
+    "rust.numeric-umath-power-division-remainder": {
+      "marker": "power_division_and_remainder_match_reference_math_rules",
       "path": "bindings/ndarray_umath_parity_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestDivision::test_division_int",
@@ -3160,8 +3160,8 @@
         "numpy/core/tests/test_umath.py::TestRemainder::test_remainder_basic"
       ]
     },
-    "rust.numpy-umath-classification-extrema-adjacent": {
-      "marker": "classification_extrema_and_adjacent_values_match_numpy",
+    "rust.numeric-umath-classification-extrema-adjacent": {
+      "marker": "classification_extrema_and_adjacent_values_match_reference",
       "path": "bindings/ndarray_umath_parity_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestFPClass::test_fpclass",
@@ -3176,8 +3176,8 @@
         "numpy/core/tests/test_umath.py::test_pos_nan"
       ]
     },
-    "rust.numpy-umath-completion-kernels": {
-      "marker": "heaviside_ldexp_and_frexp_match_numpy_boundaries",
+    "rust.numeric-umath-completion-kernels": {
+      "marker": "heaviside_ldexp_and_frexp_match_reference_boundaries",
       "path": "bindings/ndarray_umath_parity_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestFRExp::test_frexp",
@@ -3186,7 +3186,7 @@
         "numpy/core/tests/test_umath.py::TestLdexp::test_ldexp"
       ]
     },
-    "rust.numpy-umath-complex-power-division": {
+    "rust.numeric-umath-complex-power-division": {
       "marker": "complex_power_and_division_preserve_components",
       "path": "bindings/ndarray_umath_parity_tests.rs",
       "upstream_tests": [
@@ -3194,7 +3194,7 @@
         "numpy/core/tests/test_umath.py::TestPower::test_power_complex"
       ]
     },
-    "native.numpy-ufunc-sum-axes-empty-and-errors": {
+    "native.numeric-ufunc-sum-axes-empty-and-errors": {
       "marker": "test_sum_axes_empty_identity_and_non_finite_values",
       "path": "tests/operations_test.c",
       "upstream_tests": [
@@ -3205,29 +3205,29 @@
         "numpy/core/tests/test_ufunc.py::TestUfunc::test_zerosize_reduction"
       ]
     },
-    "native.numpy-ufunc-sum-stability": {
-      "marker": "numerical_cast_reduction_output_and_set_regressions_match_numpy",
+    "native.numeric-ufunc-sum-stability": {
+      "marker": "numerical_cast_reduction_output_and_set_regressions_match_reference",
       "path": "bindings/ndarray_regression_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_ufunc.py::TestUfunc::test_sum_stability"
       ]
     },
-    "native.numpy-umath-bitwise-values": {
+    "native.numeric-umath-bitwise-values": {
       "marker": "test_bitwise_shift_gcd_and_lcm",
       "path": "tests/numeric_ufunc_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestBitwiseUFuncs::test_values"
       ]
     },
-    "native.numpy-shared-view-basic": {
+    "native.numeric-shared-view-basic": {
       "marker": "test_reshape_and_transpose_are_shared_views",
       "path": "tests/operations_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestView::test_basic"
       ]
     },
-    "rust.numpy-core-regression-numerical-casting-reduction-and-sets": {
-      "marker": "numerical_cast_reduction_output_and_set_regressions_match_numpy",
+    "rust.numeric-core-regression-numerical-casting-reduction-and-sets": {
+      "marker": "numerical_cast_reduction_output_and_set_regressions_match_reference",
       "path": "bindings/ndarray_regression_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_complex_boolean_cast",
@@ -3241,7 +3241,7 @@
         "numpy/core/tests/test_regression.py::TestRegression::test_zerosize_accumulate"
       ]
     },
-    "rust.numpy-core-regression-index-rejections": {
+    "rust.numeric-core-regression-index-rejections": {
       "marker": "boolean_index_assignment_uses_explicit_casting_and_is_atomic",
       "path": "bindings/ndarray_index_error_tests.rs",
       "upstream_tests": [
@@ -3249,7 +3249,7 @@
         "numpy/core/tests/test_regression.py::TestRegression::test_nonarray_assignment"
       ]
     },
-    "rust.numpy-core-regression-index-boundaries": {
+    "rust.numeric-core-regression-index-boundaries": {
       "marker": "zero_rank_arrays_reject_nonempty_indexes_and_preserve_scalar_outputs",
       "path": "bindings/ndarray_index_error_tests.rs",
       "upstream_tests": [
@@ -3258,28 +3258,28 @@
         "numpy/core/tests/test_regression.py::TestRegression::test_zero_sized_array_indexing"
       ]
     },
-    "rust.numpy-core-regression-broadcast-assignment": {
+    "rust.numeric-core-regression-broadcast-assignment": {
       "marker": "assignment_accepts_only_extra_leading_singleton_dimensions",
       "path": "bindings/ndarray_broadcast_assignment_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_broadcast_flat_assignment"
       ]
     },
-    "native.numpy-core-regression-resize-rejections": {
-      "marker": "test_numpy_resize_alias_empty_and_atomic_rejections",
+    "native.numeric-core-regression-resize-rejections": {
+      "marker": "test_numeric_resize_alias_empty_and_atomic_rejections",
       "path": "tests/resize_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_array_resize_method_system_error"
       ]
     },
-    "native.numpy-core-regression-ediff-casting": {
-      "marker": "test_in1d_and_ediff1d_match_numpy_flattening_and_edges",
+    "native.numeric-core-regression-ediff-casting": {
+      "marker": "test_in1d_and_ediff1d_match_reference_flattening_and_edges",
       "path": "tests/set_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_eff1d_casting"
       ]
     },
-    "rust.numpy-core-regression-squeeze-results": {
+    "rust.numeric-core-regression-squeeze-results": {
       "marker": "squeeze_removes_selected_or_all_singleton_dimensions",
       "path": "bindings/ndarray_shape_tests.rs",
       "upstream_tests": [
@@ -3287,49 +3287,49 @@
         "numpy/core/tests/test_regression.py::TestRegression::test_squeeze_type"
       ]
     },
-    "native.numpy-core-regression-statistic-output": {
+    "native.numeric-core-regression-statistic-output": {
       "marker": "test_statistic_keepdims_dtype_and_out_semantics",
       "path": "tests/reduction_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_ticket_1434"
       ]
     },
-    "rust.numpy-core-regression-integer-assignment": {
+    "rust.numeric-core-regression-integer-assignment": {
       "marker": "every_integer_dtype_indexes_and_assigns_with_same_kind_semantics",
       "path": "bindings/ndarray_integer_index_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_multiple_assign"
       ]
     },
-    "native.numpy-core-regression-outer": {
+    "native.numeric-core-regression-outer": {
       "marker": "test_inner_outer_vdot_and_trace",
       "path": "tests/linear_algebra_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_mem_axis_minimization"
       ]
     },
-    "rust.numpy-core-regression-dot-lifecycle": {
+    "rust.numeric-core-regression-dot-lifecycle": {
       "marker": "dot_accepts_negative_stride_views_without_materialization",
       "path": "bindings/ndarray_regression_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_mem_dot"
       ]
     },
-    "rust.numpy-core-regression-complex-negative-power": {
-      "marker": "scalar_math_negation_subtraction_and_negative_power_match_numpy_errors",
+    "rust.numeric-core-regression-complex-negative-power": {
+      "marker": "scalar_math_negation_subtraction_and_negative_power_match_reference_errors",
       "path": "bindings/ndarray_scalar_math_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_round"
       ]
     },
-    "native.numpy-core-regression-reduction-layout": {
+    "native.numeric-core-regression-reduction-layout": {
       "marker": "test_numeric_reductions_and_axis_shapes",
       "path": "tests/reduction_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_regression.py::TestRegression::test_reduce_contiguous"
       ]
     },
-    "rust.numpy-index-tricks-ravel-unravel": {
+    "rust.numeric-index-tricks-ravel-unravel": {
       "marker": "ravel_supports_c_fortran_scalar_and_per_axis_modes",
       "path": "bindings/ndarray_index_tricks_tests.rs",
       "upstream_tests": [
@@ -3343,8 +3343,8 @@
         "numpy/lib/tests/test_index_tricks.py::TestRavelUnravelIndex::test_writeability"
       ]
     },
-    "rust.numpy-index-tricks-open-mesh": {
-      "marker": "boolean_ix_and_repeated_inputs_preserve_numpy_open_mesh_shapes",
+    "rust.numeric-index-tricks-open-mesh": {
+      "marker": "boolean_ix_and_repeated_inputs_preserve_reference_open_mesh_shapes",
       "path": "bindings/ndarray_index_tricks_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_index_tricks.py::TestIx_::test_bool",
@@ -3353,7 +3353,7 @@
         "numpy/lib/tests/test_index_tricks.py::TestIx_::test_shape_and_dtype"
       ]
     },
-    "rust.numpy-index-tricks-diagonals": {
+    "rust.numeric-index-tricks-diagonals": {
       "marker": "diagonal_helpers_cover_wrapping_high_rank_and_shape_validation",
       "path": "bindings/ndarray_index_tricks_tests.rs",
       "upstream_tests": [
@@ -3370,38 +3370,38 @@
         "numpy/lib/tests/test_index_tricks.py::test_diag_indices"
       ]
     },
-    "rust.numpy-index-tricks-grids": {
+    "rust.numeric-index-tricks-grids": {
       "marker": "meshgrid_matches_xy_ij_sparse_copy_dtype_and_rank_semantics",
-      "path": "bindings/ndarray_numpy_shape_tests.rs",
+      "path": "bindings/ndarray_numeric_shape_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_index_tricks.py::TestGrid::test_nd",
         "numpy/lib/tests/test_index_tricks.py::TestGrid::test_sparse"
       ]
     },
-    "native.numpy-index-tricks-linspace-grid": {
-      "marker": "test_linspace_matches_numpy_scalar_dtype_and_rounding_semantics",
+    "native.numeric-index-tricks-linspace-grid": {
+      "marker": "test_linspace_matches_reference_scalar_dtype_and_rounding_semantics",
       "path": "tests/creation_test.c",
       "upstream_tests": [
         "numpy/lib/tests/test_index_tricks.py::TestGrid::test_linspace_equivalence"
       ]
     },
-    "rust.numpy-index-tricks-concatenation": {
-      "marker": "stacking_and_designated_splits_match_numpy_rank_rules",
-      "path": "bindings/ndarray_numpy_shape_tests.rs",
+    "rust.numeric-index-tricks-concatenation": {
+      "marker": "stacking_and_designated_splits_match_reference_rank_rules",
+      "path": "bindings/ndarray_numeric_shape_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_index_tricks.py::TestConcatenator::test_0d",
         "numpy/lib/tests/test_index_tricks.py::TestConcatenator::test_1d",
         "numpy/lib/tests/test_index_tricks.py::test_c_"
       ]
     },
-    "rust.numpy-index-tricks-concatenation-promotion": {
+    "rust.numeric-index-tricks-concatenation-promotion": {
       "marker": "arbitrary_concatenate_and_stack_promote_and_preserve_order",
       "path": "bindings/ndarray_shape_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_index_tricks.py::TestConcatenator::test_more_mixed_type"
       ]
     },
-    "native.numpy-memory-overlap-queries": {
+    "native.numeric-memory-overlap-queries": {
       "marker": "bounded_queries_distinguish_bounds_exactness_and_exhaustion",
       "path": "bindings/ndarray_memory_overlap_tests.rs",
       "upstream_tests": [
@@ -3409,7 +3409,7 @@
         "numpy/core/tests/test_mem_overlap.py::test_shares_memory_api"
       ]
     },
-    "native.numpy-internal-overlap": {
+    "native.numeric-internal-overlap": {
       "marker": "internal_overlap_handles_scalar_empty_zero_and_nonzero_strides",
       "path": "bindings/ndarray_memory_overlap_tests.rs",
       "upstream_tests": [
@@ -3418,7 +3418,7 @@
         "numpy/core/tests/test_mem_overlap.py::test_internal_overlap_fuzz"
       ]
     },
-    "native.numpy-ufunc-output-overlap": {
+    "native.numeric-ufunc-output-overlap": {
       "marker": "unary_binary_and_masked_destinations_stage_every_alias",
       "path": "bindings/ndarray_memory_overlap_tests.rs",
       "upstream_tests": [
@@ -3430,14 +3430,14 @@
         "numpy/core/tests/test_umath.py::test_memoverlap_accumulate"
       ]
     },
-    "native.numpy-ufunc-indexed-overlap": {
+    "native.numeric-ufunc-indexed-overlap": {
       "marker": "indexed_ufunc_updates_stabilize_indexes_values_and_repetitions",
       "path": "bindings/ndarray_memory_overlap_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_mem_overlap.py::TestUFunc::test_ufunc_at_manual"
       ]
     },
-    "native.numpy-ufunc-reduceat-overlap": {
+    "native.numeric-ufunc-reduceat-overlap": {
       "marker": "reduceat_preserves_segments_axes_and_overlapping_outputs",
       "path": "bindings/ndarray_memory_overlap_tests.rs",
       "upstream_tests": [
@@ -3448,8 +3448,8 @@
         "numpy/core/tests/test_umath.py::test_reduceat_empty"
       ]
     },
-    "rust.numpy-function-base-reductions": {
-      "marker": "function_base_reductions_match_numpy_axes_values_and_accumulator_rules",
+    "rust.numeric-function-base-reductions": {
+      "marker": "function_base_reductions_match_reference_axes_values_and_accumulator_rules",
       "path": "bindings/ndarray_function_base_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestAmax::test_basic",
@@ -3461,7 +3461,7 @@
         "numpy/core/tests/test_ufunc.py::TestUfunc::test_cumsum"
       ]
     },
-    "rust.numpy-function-base-copy": {
+    "rust.numeric-function-base-copy": {
       "marker": "function_base_copy_and_chkfinite_preserve_layout_and_reject_nonfinite_values",
       "path": "bindings/ndarray_function_base_tests.rs",
       "upstream_tests": [
@@ -3469,7 +3469,7 @@
         "numpy/lib/tests/test_function_base.py::TestCopy::test_order"
       ]
     },
-    "rust.numpy-function-base-chkfinite": {
+    "rust.numeric-function-base-chkfinite": {
       "marker": "function_base_copy_and_chkfinite_preserve_layout_and_reject_nonfinite_values",
       "path": "bindings/ndarray_function_base_tests.rs",
       "upstream_tests": [
@@ -3477,7 +3477,7 @@
         "numpy/lib/tests/test_function_base.py::TestCheckFinite::test_simple"
       ]
     },
-    "rust.numpy-function-base-select": {
+    "rust.numeric-function-base-select": {
       "marker": "function_base_select_broadcasts_promotes_and_accepts_many_conditions",
       "path": "bindings/ndarray_function_base_tests.rs",
       "upstream_tests": [
@@ -3488,7 +3488,7 @@
         "numpy/lib/tests/test_function_base.py::TestSelect::test_return_dtype"
       ]
     },
-    "rust.numpy-function-base-extract-place": {
+    "rust.numeric-function-base-extract-place": {
       "marker": "function_base_extract_and_place_round_trip_selected_values",
       "path": "bindings/ndarray_function_base_tests.rs",
       "upstream_tests": [
@@ -3497,14 +3497,14 @@
         "numpy/lib/tests/test_function_base.py::TestExtins::test_place"
       ]
     },
-    "rust.numpy-function-base-trim-full-width": {
+    "rust.numeric-function-base-trim-full-width": {
       "marker": "function_base_trim_zeros_handles_full_width_unsigned_values_exactly",
       "path": "bindings/ndarray_function_base_tests.rs",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestTrimZeros::test_overflow"
       ]
     },
-    "rust.numpy-function-base-delete": {
+    "rust.numeric-function-base-delete": {
       "marker": "function_base_delete_supports_axes_masks_duplicates_and_order_preservation",
       "path": "bindings/ndarray_function_base_tests.rs",
       "upstream_tests": [
@@ -3513,7 +3513,7 @@
         "numpy/lib/tests/test_function_base.py::TestDelete::test_fancy"
       ]
     },
-    "rust.numpy-function-base-insert": {
+    "rust.numeric-function-base-insert": {
       "marker": "function_base_insert_supports_scalar_list_axis_and_stable_index_semantics",
       "path": "bindings/ndarray_function_base_tests.rs",
       "upstream_tests": [
@@ -3523,8 +3523,8 @@
         "numpy/lib/tests/test_function_base.py::TestInsert::test_multidim"
       ]
     },
-    "rust.numpy-scalarmath-types-and-relations": {
-      "marker": "scalar_math_creation_promotion_and_relations_match_numpy_dtypes",
+    "rust.numeric-scalarmath-types-and-relations": {
+      "marker": "scalar_math_creation_promotion_and_relations_match_reference_dtypes",
       "path": "bindings/ndarray_scalar_math_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestConversion::test_array_scalar_relational_operation",
@@ -3533,16 +3533,16 @@
         "numpy/core/tests/test_scalarmath.py::TestTypes::test_type_create"
       ]
     },
-    "native.numpy-multiarray-scalar-conversion": {
-      "marker": "test_numpy_scalar_conversion_contract",
+    "native.numeric-multiarray-scalar-conversion": {
+      "marker": "test_numeric_scalar_conversion_contract",
       "path": "tests/multiarray_reduction_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_multiarray.py::TestConversion::test_to_bool_scalar",
         "numpy/core/tests/test_multiarray.py::TestConversion::test_to_int_scalar"
       ]
     },
-    "rust.numpy-scalarmath-negative-subtract-power": {
-      "marker": "scalar_math_negation_subtraction_and_negative_power_match_numpy_errors",
+    "rust.numeric-scalarmath-negative-subtract-power": {
+      "marker": "scalar_math_negation_subtraction_and_negative_power_match_reference_errors",
       "path": "bindings/ndarray_scalar_math_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestBool::test_exceptions",
@@ -3553,23 +3553,23 @@
         "numpy/core/tests/test_scalarmath.py::TestSubtract::test_result"
       ]
     },
-    "rust.numpy-bool-truth-tables": {
-      "marker": "bool_logical_bitwise_and_minmax_truth_tables_match_numpy",
+    "rust.numeric-bool-truth-tables": {
+      "marker": "bool_logical_bitwise_and_minmax_truth_tables_match_reference",
       "path": "bindings/ndarray_bool_numeric_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestBool::test_truth_table_bitwise",
         "numpy/core/tests/test_umath.py::TestBool::test_truth_table_logical"
       ]
     },
-    "native.numpy-bool-xor-reduction": {
-      "marker": "test_numpy_logical_xor_reduction_contract",
+    "native.numeric-bool-xor-reduction": {
+      "marker": "test_numeric_logical_xor_reduction_contract",
       "path": "tests/multiarray_reduction_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestBool::test_reduce"
       ]
     },
-    "native.numpy-minmax-offsets-nan-extremes": {
-      "marker": "test_numpy_minmax_offsets_nan_and_extremes",
+    "native.numeric-minmax-offsets-nan-extremes": {
+      "marker": "test_numeric_minmax_offsets_nan_and_extremes",
       "path": "tests/multiarray_reduction_conformance_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestMinMax::test_minimize_no_warns",
@@ -3581,8 +3581,8 @@
         "numpy/core/tests/test_umath.py::TestMinimum::test_strided_array"
       ]
     },
-    "rust.numpy-scalarmath-divmod": {
-      "marker": "scalar_math_floor_divide_and_remainder_match_numpy_sign_and_zero_rules",
+    "rust.numeric-scalarmath-divmod": {
+      "marker": "scalar_math_floor_divide_and_remainder_match_reference_sign_and_zero_rules",
       "path": "bindings/ndarray_scalar_math_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_scalarmath.py::TestModulus::test_float_modulus_corner_cases",
@@ -3595,30 +3595,30 @@
         "numpy/core/tests/test_umath.py::TestRemainder::test_float_remainder_corner_cases"
       ]
     },
-    "rust.numpy-scalarmath-complex-zero-division": {
-      "marker": "scalar_math_complex_zero_division_matches_numpy_classification",
+    "rust.numeric-scalarmath-complex-zero-division": {
+      "marker": "scalar_math_complex_zero_division_matches_reference_classification",
       "path": "bindings/ndarray_scalar_math_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_scalarmath.py::TestComplexDivision::test_zero_division",
         "numpy/core/tests/test_umath.py::TestDivision::test_zero_division_complex"
       ]
     },
-    "rust.numpy-scalarmath-wide-shifts": {
-      "marker": "scalar_math_full_width_shifts_match_numpy_scalar_and_array_rules",
+    "rust.numeric-scalarmath-wide-shifts": {
+      "marker": "scalar_math_full_width_shifts_match_reference_scalar_and_array_rules",
       "path": "bindings/ndarray_scalar_math_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_scalarmath.py::TestBitShifts::test_shift_all_bits"
       ]
     },
-    "rust.numpy-scalarmath-large-integer-extraction": {
+    "rust.numeric-scalarmath-large-integer-extraction": {
       "marker": "scalar_math_large_integer_extraction_preserves_exact_values",
       "path": "bindings/ndarray_scalar_math_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_scalarmath.py::TestConversion::test_int_from_long"
       ]
     },
-    "rust.numpy-numeric-roll": {
-      "marker": "numeric_roll_matches_flattened_multi_axis_repeated_and_empty_numpy_rules",
+    "rust.numeric-numeric-roll": {
+      "marker": "numeric_roll_matches_flattened_multi_axis_repeated_and_empty_numeric_rules",
       "path": "bindings/ndarray_numeric_core_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestRoll::test_roll1d",
@@ -3626,8 +3626,8 @@
         "numpy/core/tests/test_numeric.py::TestRoll::test_roll_empty"
       ]
     },
-    "rust.numpy-numeric-indices": {
-      "marker": "numeric_indices_match_dense_sparse_scalar_empty_and_dtype_numpy_rules",
+    "rust.numeric-numeric-indices": {
+      "marker": "numeric_indices_match_dense_sparse_scalar_empty_and_dtype_numeric_rules",
       "path": "bindings/ndarray_numeric_core_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestIndices::test_simple",
@@ -3637,8 +3637,8 @@
         "numpy/core/tests/test_numeric.py::TestIndices::test_return_type"
       ]
     },
-    "rust.numpy-numeric-axis-movement": {
-      "marker": "numeric_rollaxis_exhaustively_matches_numpy_shapes_values_and_negative_axes",
+    "rust.numeric-numeric-axis-movement": {
+      "marker": "numeric_rollaxis_exhaustively_matches_reference_shapes_values_and_negative_axes",
       "path": "bindings/ndarray_numeric_core_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestRollaxis::test_results",
@@ -3648,15 +3648,15 @@
         "numpy/core/tests/test_numeric.py::TestMoveaxis::test_move_multiples"
       ]
     },
-    "rust.numpy-numeric-axis-movement-adversarial": {
+    "rust.numeric-numeric-axis-movement-adversarial": {
       "marker": "numeric_axis_movement_rejects_invalid_axes_counts_and_pointers_atomically",
       "path": "bindings/ndarray_numeric_core_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestRollaxis::test_exceptions"
       ]
     },
-    "rust.numpy-numeric-bool-array": {
-      "marker": "bool_logical_absolute_and_destination_operations_match_numpy",
+    "rust.numeric-numeric-bool-array": {
+      "marker": "bool_logical_absolute_and_destination_operations_match_reference",
       "path": "bindings/ndarray_bool_numeric_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestBoolArray::test_logical_not_abs",
@@ -3664,15 +3664,15 @@
         "numpy/core/tests/test_umath.py::TestInt::test_logical_not"
       ]
     },
-    "rust.numpy-numeric-bool-comparison": {
-      "marker": "float32_and_float64_boolean_comparisons_match_numpy_offset_fixtures",
+    "rust.numeric-numeric-bool-comparison": {
+      "marker": "float32_and_float64_boolean_comparisons_match_reference_offset_fixtures",
       "path": "bindings/ndarray_bool_numeric_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestBoolCmp::test_float",
         "numpy/core/tests/test_numeric.py::TestBoolCmp::test_double"
       ]
     },
-    "native.numpy-numeric-std-var": {
+    "native.numeric-numeric-std-var": {
       "marker": "test_statistic_correction_and_complex_semantics",
       "path": "tests/reduction_test.c",
       "upstream_tests": [
@@ -3685,16 +3685,16 @@
         "numpy/core/tests/test_numeric.py::TestStdVarComplex::test_scalars"
       ]
     },
-    "rust.numpy-numeric-nonzero-scalar": {
-      "marker": "nonzero_trivial_and_scalar_results_match_numpy_1_21",
+    "rust.numeric-numeric-nonzero-scalar": {
+      "marker": "nonzero_trivial_and_scalar_results_match_reference_1_21",
       "path": "bindings/ndarray_nonzero_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestNonzero::test_nonzero_trivial",
         "numpy/core/tests/test_numeric.py::TestNonzero::test_nonzero_zerod"
       ]
     },
-    "rust.numpy-numeric-nonzero-coordinates": {
-      "marker": "nonzero_coordinates_match_one_two_dimensional_and_sparse_numpy_results",
+    "rust.numeric-numeric-nonzero-coordinates": {
+      "marker": "nonzero_coordinates_match_one_two_dimensional_and_sparse_numeric_results",
       "path": "bindings/ndarray_nonzero_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestNonzero::test_sparse",
@@ -3702,22 +3702,22 @@
         "numpy/core/tests/test_multiarray.py::TestWhere::test_largedim"
       ]
     },
-    "rust.numpy-numeric-count-nonzero-axes": {
-      "marker": "count_nonzero_axis_order_empty_dimensions_and_keepdims_match_numpy",
+    "rust.numeric-numeric-count-nonzero-axes": {
+      "marker": "count_nonzero_axis_order_empty_dimensions_and_keepdims_match_reference",
       "path": "bindings/ndarray_nonzero_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestNonzero::test_countnonzero_axis_empty",
         "numpy/core/tests/test_numeric.py::TestNonzero::test_countnonzero_keepdims"
       ]
     },
-    "rust.numpy-numeric-count-nonzero-adversarial": {
+    "rust.numeric-numeric-count-nonzero-adversarial": {
       "marker": "nonzero_family_rejects_malformed_calls_without_partial_outputs",
       "path": "bindings/ndarray_nonzero_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::TestNonzero::test_count_nonzero_axis"
       ]
     },
-    "rust.numpy-numeric-argwhere": {
+    "rust.numeric-numeric-argwhere": {
       "marker": "argwhere_matches_rank_zero_one_two_and_exact_coordinate_order",
       "path": "bindings/ndarray_nonzero_tests.rs",
       "upstream_tests": [
@@ -3726,7 +3726,7 @@
         "numpy/core/tests/test_multiarray.py::TestWhere::test_empty_result"
       ]
     },
-    "rust.numpy-random-portable-regressions": {
+    "rust.numeric-random-portable-regressions": {
       "marker": "small_parameters_zero_shapes_and_distribution_ranges_remain_stable",
       "path": "bindings/ndarray_random_regression_tests.rs",
       "upstream_tests": [
@@ -3737,7 +3737,7 @@
         "numpy/random/tests/test_generator_mt19937_regressions.py::TestRegression::test_vonmises_range"
       ]
     },
-    "rust.numpy-random-output-filling": {
+    "rust.numeric-random-output-filling": {
       "marker": "destination_fills_match_direct_sampling_and_preserve_streams_on_failure",
       "path": "bindings/ndarray_random_regression_tests.rs",
       "upstream_tests": [
@@ -3756,21 +3756,21 @@
         "numpy/random/tests/test_smoke.py::RNG::test_uniform_float"
       ]
     },
-    "rust.numpy-random-small-integer-uniformity": {
+    "rust.numeric-random-small-integer-uniformity": {
       "marker": "small_integer_dtypes_remain_statistically_uniform",
       "path": "bindings/ndarray_random_regression_tests.rs",
       "upstream_tests": [
         "numpy/random/tests/test_generator_mt19937.py::TestIntegers::test_integers_small_dtype_chisquared"
       ]
     },
-    "rust.numpy-random-choice-probability-tolerance": {
+    "rust.numeric-random-choice-probability-tolerance": {
       "marker": "logseries_converges_and_choice_accepts_normalized_low_precision_weights",
       "path": "bindings/ndarray_random_regression_tests.rs",
       "upstream_tests": [
         "numpy/random/tests/test_generator_mt19937_regressions.py::TestRegression::test_choice_sum_of_probs_tolerance"
       ]
     },
-    "rust.numpy-random-thread-isolation": {
+    "rust.numeric-random-thread-isolation": {
       "marker": "independent_random_streams_are_thread_safe_and_reproducible",
       "path": "bindings/ndarray_random_regression_tests.rs",
       "upstream_tests": [
@@ -3780,7 +3780,7 @@
         "numpy/random/tests/test_generator_mt19937_regressions.py::TestRegression::test_call_within_randomstate"
       ]
     },
-    "rust.numpy-random-structured-smoke": {
+    "rust.numeric-random-structured-smoke": {
       "marker": "structured_distributions_preserve_shapes_and_conservation_contracts",
       "path": "bindings/ndarray_random_structured_tests.rs",
       "upstream_tests": [
@@ -3790,7 +3790,7 @@
         "numpy/random/tests/test_smoke.py::RNG::test_multivariate_normal"
       ]
     },
-    "rust.numpy-random-permutation-smoke": {
+    "rust.numeric-random-permutation-smoke": {
       "marker": "functional_shuffle_preserves_values_and_rejects_bad_domains",
       "path": "bindings/ndarray_random_tests.rs",
       "upstream_tests": [
@@ -3798,7 +3798,7 @@
         "numpy/random/tests/test_smoke.py::RNG::test_shuffle"
       ]
     },
-    "rust.numpy-random-standard-distribution-smoke": {
+    "rust.numeric-random-standard-distribution-smoke": {
       "marker": "all_maintained_distribution_families_execute",
       "path": "bindings/ndarray_random_distribution_tests.rs",
       "upstream_tests": [
@@ -3808,7 +3808,7 @@
         "numpy/random/tests/test_smoke.py::RNG::test_standard_normal_zig"
       ]
     },
-    "rust.numpy-random-integer-broadcast-regressions": {
+    "rust.numeric-random-integer-broadcast-regressions": {
       "marker": "exact_integer_bound_failures_are_atomic_and_dtype_checked",
       "path": "bindings/ndarray_random_broadcast_tests.rs",
       "upstream_tests": [
@@ -3817,7 +3817,7 @@
         "numpy/random/tests/test_smoke.py::RNG::test_integers_broadcast_errors"
       ]
     },
-    "rust.numpy-random-scalar-array-equivalence": {
+    "rust.numeric-random-scalar-array-equivalence": {
       "marker": "scalar_and_explicit_integer_bound_arrays_advance_identical_streams",
       "path": "bindings/ndarray_random_broadcast_tests.rs",
       "upstream_tests": [
@@ -3825,7 +3825,7 @@
         "numpy/random/tests/test_smoke.py::RNG::test_integers_broadcast"
       ]
     },
-    "rust.numpy-random-single-element-parameter-arrays": {
+    "rust.numeric-random-single-element-parameter-arrays": {
       "marker": "remaining_continuous_families_broadcast_through_the_shared_sampler",
       "path": "bindings/ndarray_random_broadcast_tests.rs",
       "upstream_tests": [
@@ -3835,14 +3835,14 @@
         "numpy/random/tests/test_generator_mt19937.py::test_broadcast_size_scalar"
       ]
     },
-    "rust.numpy-ufunc-outer-output": {
+    "rust.numeric-ufunc-outer-output": {
       "marker": "outer_into_writes_exact_destinations_and_rejects_wrong_shapes_atomically",
       "path": "bindings/ndarray_reduction_option_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_numeric.py::test_outer_out_param"
       ]
     },
-    "rust.numpy-ufunc-reduction-initial-and-where": {
+    "rust.numeric-ufunc-reduction-initial-and-where": {
       "marker": "sum_where_and_initial_cover_broadcast_axes_and_empty_inputs",
       "path": "bindings/ndarray_reduction_option_tests.rs",
       "upstream_tests": [
@@ -3853,21 +3853,21 @@
         "numpy/core/tests/test_ufunc.py::TestUfunc::test_sum_where"
       ]
     },
-    "rust.numpy-ufunc-identityless-where": {
+    "rust.numeric-ufunc-identityless-where": {
       "marker": "identityless_masked_extrema_still_reject_empty_lanes",
       "path": "bindings/ndarray_reduction_option_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_ufunc.py::TestUfunc::test_reduction_where_initial_needed"
       ]
     },
-    "rust.numpy-umath-bitwise-reduction": {
+    "rust.numeric-umath-bitwise-reduction": {
       "marker": "bitwise_reductions_preserve_dtype_width_and_empty_identities",
       "path": "bindings/ndarray_reduction_option_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestBitwiseUFuncs::test_reduction"
       ]
     },
-    "rust.numpy-umath-fmin-fmax-reduction": {
+    "rust.numeric-umath-fmin-fmax-reduction": {
       "marker": "fmin_and_fmax_reductions_ignore_only_nan_operands",
       "path": "bindings/ndarray_reduction_option_tests.rs",
       "upstream_tests": [
@@ -3875,8 +3875,8 @@
         "numpy/core/tests/test_umath.py::TestFmin::test_reduce"
       ]
     },
-    "rust.numpy-umath-special-floats": {
-      "marker": "special_float_unary_operations_match_numpy_classification_and_signs",
+    "rust.numeric-umath-special-floats": {
+      "marker": "special_float_unary_operations_match_reference_classification_and_signs",
       "path": "bindings/ndarray_umath_parity_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestAbsoluteNegative::test_abs_neg_blocked",
@@ -3889,15 +3889,15 @@
         "numpy/core/tests/test_umath.py::TestSpecialFloats::test_square_values"
       ]
     },
-    "rust.numpy-umath-float-power-promotion": {
+    "rust.numeric-umath-float-power-promotion": {
       "marker": "float_power_promotes_real_and_complex_inputs_to_wide_results",
       "path": "bindings/ndarray_umath_parity_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestFloat_power::test_type_conversion"
       ]
     },
-    "rust.numpy-umath-complex-expm1-comparison-extrema": {
-      "marker": "complex_expm1_comparisons_and_nan_extrema_match_numpy",
+    "rust.numeric-umath-complex-expm1-comparison-extrema": {
+      "marker": "complex_expm1_comparisons_and_nan_extrema_match_reference",
       "path": "bindings/ndarray_umath_parity_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestExpm1::test_complex",
@@ -3908,7 +3908,7 @@
         "numpy/core/tests/test_umath.py::test_complex_nan_comparisons"
       ]
     },
-    "rust.numpy-umath-integer-boundaries": {
+    "rust.numeric-umath-integer-boundaries": {
       "marker": "ldexp_gcd_and_lcm_handle_machine_integer_boundaries",
       "path": "bindings/ndarray_umath_parity_tests.rs",
       "upstream_tests": [
@@ -3918,7 +3918,7 @@
         "numpy/core/tests/test_umath.py::TestRationalFunctions::test_lcm_overflow"
       ]
     },
-    "rust.numpy-umath-logaddexp2": {
+    "rust.numeric-umath-logaddexp2": {
       "marker": "arctan2_hypot_and_logaddexp_cover_ieee_quadrants",
       "path": "bindings/ndarray_umath_parity_tests.rs",
       "upstream_tests": [
@@ -3927,21 +3927,21 @@
         "numpy/core/tests/test_umath.py::TestLogAddExp2::test_logaddexp2_values"
       ]
     },
-    "rust.numpy-umath-nextafter-spacing": {
+    "rust.numeric-umath-nextafter-spacing": {
       "marker": "nextafter_distance_equals_spacing_for_positive_finite_values",
       "path": "bindings/ndarray_float_spacing_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::test_nextafter_vs_spacing"
       ]
     },
-    "native.numpy-umath-choose-mixed-dtypes": {
+    "native.numeric-umath-choose-mixed-dtypes": {
       "marker": "test_choose_promotes_all_admitted_mixed_scalar_dtypes",
       "path": "tests/completion_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestChoose::test_mixed"
       ]
     },
-    "rust.numpy-ufunc-output-broadcast-and-where": {
+    "rust.numeric-ufunc-output-broadcast-and-where": {
       "marker": "ufunc_destinations_expand_broadcasts_and_masks_preserve_unselected_values",
       "path": "bindings/ndarray_memory_overlap_tests.rs",
       "upstream_tests": [
@@ -3954,7 +3954,7 @@
         "numpy/core/tests/test_ufunc.py::TestUfunc::test_where_with_broadcasting"
       ]
     },
-    "rust.numpy-ufunc-reduction-output": {
+    "rust.numeric-ufunc-reduction-output": {
       "marker": "reduction_destinations_require_exact_shapes_and_preserve_strided_storage",
       "path": "bindings/ndarray_reduction_option_tests.rs",
       "upstream_tests": [
@@ -3963,7 +3963,7 @@
         "numpy/core/tests/test_ufunc.py::TestUfunc::test_reduce_wrong_dimension_output"
       ]
     },
-    "rust.numpy-ufunc-identityless-layouts": {
+    "rust.numeric-ufunc-identityless-layouts": {
       "marker": "identityless_reductions_cover_axis_orders_strides_and_zero_sized_lanes",
       "path": "bindings/ndarray_reduction_option_tests.rs",
       "upstream_tests": [
@@ -3976,49 +3976,49 @@
         "numpy/core/tests/test_ufunc.py::TestUfunc::test_reduce_zero_axis"
       ]
     },
-    "rust.numpy-ufunc-true-divide-dtypes": {
+    "rust.numeric-ufunc-true-divide-dtypes": {
       "marker": "true_divide_promotes_integer_inputs_and_preserves_floating_widths",
       "path": "bindings/ndarray_umath_boundary_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_ufunc.py::TestUfunc::test_true_divide"
       ]
     },
-    "rust.numpy-umath-integer-division-boundaries": {
-      "marker": "numerical_cast_reduction_output_and_set_regressions_match_numpy",
+    "rust.numeric-umath-integer-division-boundaries": {
+      "marker": "numerical_cast_reduction_output_and_set_regressions_match_reference",
       "path": "bindings/ndarray_regression_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestDivision::test_division_int_boundary"
       ]
     },
-    "rust.numpy-umath-division-reduce": {
-      "marker": "noncommutative_reduce_and_accumulate_preserve_numpy_order",
+    "rust.numeric-umath-division-reduce": {
+      "marker": "noncommutative_reduce_and_accumulate_preserve_reference_order",
       "path": "bindings/ndarray_regression_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestDivision::test_division_int_reduce"
       ]
     },
-    "rust.numpy-ufunc-complex-sum": {
+    "rust.numeric-ufunc-complex-sum": {
       "marker": "complex_sums_preserve_components_across_widths_and_reverse_strides",
       "path": "bindings/ndarray_reduction_option_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_ufunc.py::TestUfunc::test_sum_complex"
       ]
     },
-    "rust.numpy-umath-bitwise-widths": {
+    "rust.numeric-umath-bitwise-widths": {
       "marker": "bitwise_operations_preserve_every_admitted_integer_width",
       "path": "bindings/ndarray_umath_boundary_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestBitwiseUFuncs::test_types"
       ]
     },
-    "rust.numpy-umath-complex-floor-rejection": {
+    "rust.numeric-umath-complex-floor-rejection": {
       "marker": "complex_floor_division_and_remainder_are_rejected_without_outputs",
       "path": "bindings/ndarray_umath_boundary_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestDivision::test_floor_division_complex"
       ]
     },
-    "rust.numpy-umath-power-boundaries": {
+    "rust.numeric-umath-power-boundaries": {
       "marker": "floating_and_complex_power_cover_fractional_fast_and_zero_cases",
       "path": "bindings/ndarray_umath_boundary_tests.rs",
       "upstream_tests": [
@@ -4027,22 +4027,22 @@
         "numpy/core/tests/test_umath.py::TestPower::test_power_zero"
       ]
     },
-    "rust.numpy-umath-complex-inverse-precision": {
+    "rust.numeric-umath-complex-inverse-precision": {
       "marker": "tiny_complex_inverse_functions_retain_real_and_imaginary_precision",
       "path": "bindings/ndarray_umath_boundary_tests.rs",
       "upstream_tests": [
         "numpy/core/tests/test_umath.py::TestComplexFunctions::test_loss_of_precision"
       ]
     },
-    "native.numpy-ufunc-empty-matrix-multiply": {
+    "native.numeric-ufunc-empty-matrix-multiply": {
       "marker": "test_identity_zero_and_non_finite_matmul",
       "path": "tests/blas_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_ufunc.py::TestUfunc::test_matrix_multiply_umath_empty"
       ]
     },
-    "native.numpy-ufunc-inplace-fancy-indexing": {
-      "marker": "test_coordinate_add_at_matches_numpy_map_iterator",
+    "native.numeric-ufunc-inplace-fancy-indexing": {
+      "marker": "test_coordinate_add_at_matches_reference_map_iterator",
       "path": "tests/advanced_indexing_test.c",
       "upstream_tests": [
         "numpy/core/tests/test_ufunc.py::TestUfunc::test_inplace_fancy_indexing"
@@ -6737,7 +6737,7 @@
       ]
     },
     "numpy.function-base-python-piecewise-callbacks": {
-      "reason": "np.piecewise is admitted as a Python callback adapter rather than an ndarray primitive; typed constant selection is covered by ndarray.Numpy.select and compiled Terlan functions do not use Python runtime callable lists",
+      "reason": "np.piecewise is admitted as a Python callback adapter rather than an ndarray primitive; typed constant selection is covered by ndarray.Numeric.select and compiled Terlan functions do not use Python runtime callable lists",
       "upstream_tests": [
         "numpy/lib/tests/test_function_base.py::TestPiecewise::test_0d",
         "numpy/lib/tests/test_function_base.py::TestPiecewise::test_0d_0d_condition",

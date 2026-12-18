@@ -104,7 +104,7 @@ pub random_parameters_broadcast_across_one_two_and_three_parameter_families(): B
     valid and live_count() == 0.
 
 @test
-pub equal_uniform_bounds_and_scalar_array_parameters_match_numpy(): Bool ->
+pub equal_uniform_bounds_and_scalar_array_parameters_match_reference(): Bool ->
     let stream = new(1_202);
     let bound = from_floats([5.0], []);
     let constant = uniform(stream, bound, bound);

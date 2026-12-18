@@ -1,10 +1,10 @@
 module ndarray.ComplexUfuncTest.
 
 import ndarray.Array.{absolute, complex_imags, complex_reals, conjugate, dispose, dtype_code, exp, from_complex, live_count, log, power, slice_axis, sqrt, square, to_floats_cast}.
-import ndarray.Numpy.{allclose}.
+import ndarray.Numeric.{allclose}.
 
 @test
-pub complex_exp_log_and_sqrt_match_numpy_principal_values(): Bool ->
+pub complex_exp_log_and_sqrt_match_reference_principal_values(): Bool ->
     let exp_input = from_complex([1.0, 0.0, 1.0], [0.0, 1.0, 1.0], [3], 13);
     let exp_expected =
         from_complex(

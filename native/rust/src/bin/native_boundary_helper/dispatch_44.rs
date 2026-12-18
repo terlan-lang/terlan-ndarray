@@ -1,13 +1,13 @@
 use super::*;
 
 pub(super) fn accepts_chunk_44(operation: &str) -> bool {
-    matches!(operation, "ndarray.numpy.histogram_bin_edges" | "ndarray.numpy.histogram_bin_edges_estimator" | "ndarray.numpy.histogram2d" | "ndarray.numpy.histogram2d_range" | "ndarray.numpy.histogram2d_edges" | "ndarray.numpy.histogram2d_x_edges" | "ndarray.numpy.histogram2d_y_edges" | "ndarray.numpy.histogramdd" | "ndarray.numpy.histogramdd_bins_array" | "ndarray.numpy.histogramdd_range_arrays" | "ndarray.numpy.histogramdd_edges_packed" | "ndarray.numpy.histogramdd_weighted" | "ndarray.numpy.histogramdd_weighted_bins_array" | "ndarray.numpy.histogramdd_weighted_range_arrays" | "ndarray.numpy.histogramdd_weighted_edges_packed" | "ndarray.numpy.hsplit")
+    matches!(operation, "ndarray.numeric.histogram_bin_edges" | "ndarray.numeric.histogram_bin_edges_estimator" | "ndarray.numeric.histogram2d" | "ndarray.numeric.histogram2d_range" | "ndarray.numeric.histogram2d_edges" | "ndarray.numeric.histogram2d_x_edges" | "ndarray.numeric.histogram2d_y_edges" | "ndarray.numeric.histogramdd" | "ndarray.numeric.histogramdd_bins_array" | "ndarray.numeric.histogramdd_range_arrays" | "ndarray.numeric.histogramdd_edges_packed" | "ndarray.numeric.histogramdd_weighted" | "ndarray.numeric.histogramdd_weighted_bins_array" | "ndarray.numeric.histogramdd_weighted_range_arrays" | "ndarray.numeric.histogramdd_weighted_edges_packed" | "ndarray.numeric.hsplit")
 }
 
 impl Worker {
     pub(super) fn execute_chunk_44(&mut self, request: Request) -> String {
         match request.operation.as_str() {
-            "ndarray.numpy.histogram_bin_edges" => {
+            "ndarray.numeric.histogram_bin_edges" => {
                 let [Arg::Handle(array), Arg::Int(bins)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "histogram_bin_edges expects its declared arguments");
                 };
@@ -15,7 +15,7 @@ impl Worker {
                     Ok(value) => value,
                     Err(error) => return error,
                 };
-                let value = match value_array.numpy_histogram_bin_edges(*bins) {
+                let value = match value_array.numeric_histogram_bin_edges(*bins) {
                     Ok(value) => value,
                     Err(error) => return native_error(&error),
                 };
@@ -25,7 +25,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.histogram_bin_edges_estimator" => {
+            "ndarray.numeric.histogram_bin_edges_estimator" => {
                 let [Arg::Handle(array), Arg::Int(estimator)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "histogram_bin_edges_estimator expects its declared arguments");
                 };
@@ -33,7 +33,7 @@ impl Worker {
                     Ok(value) => value,
                     Err(error) => return error,
                 };
-                let value = match value_array.numpy_histogram_bin_edges_estimator(*estimator) {
+                let value = match value_array.numeric_histogram_bin_edges_estimator(*estimator) {
                     Ok(value) => value,
                     Err(error) => return native_error(&error),
                 };
@@ -43,7 +43,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.histogram2d" => {
+            "ndarray.numeric.histogram2d" => {
                 let [Arg::Handle(x), Arg::Handle(y), Arg::Int(bins), Arg::Bool(density)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "histogram2d expects its declared arguments");
                 };
@@ -69,7 +69,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.histogram2d_range" => {
+            "ndarray.numeric.histogram2d_range" => {
                 let [Arg::Handle(x), Arg::Handle(y), Arg::Int(x_bins), Arg::Int(y_bins), Arg::Handle(minima), Arg::Handle(maxima), Arg::Bool(density)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "histogram2d_range expects its declared arguments");
                 };
@@ -103,7 +103,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.histogram2d_edges" => {
+            "ndarray.numeric.histogram2d_edges" => {
                 let [Arg::Handle(x), Arg::Handle(y), Arg::Handle(x_edges), Arg::Handle(y_edges), Arg::Bool(density)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "histogram2d_edges expects its declared arguments");
                 };
@@ -137,7 +137,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.histogram2d_x_edges" => {
+            "ndarray.numeric.histogram2d_x_edges" => {
                 let [Arg::Handle(x), Arg::Handle(y), Arg::Handle(x_edges), Arg::Int(y_bins), Arg::Float(y_lower), Arg::Float(y_upper), Arg::Bool(density)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "histogram2d_x_edges expects its declared arguments");
                 };
@@ -167,7 +167,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.histogram2d_y_edges" => {
+            "ndarray.numeric.histogram2d_y_edges" => {
                 let [Arg::Handle(x), Arg::Handle(y), Arg::Int(x_bins), Arg::Float(x_lower), Arg::Float(x_upper), Arg::Handle(y_edges), Arg::Bool(density)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "histogram2d_y_edges expects its declared arguments");
                 };
@@ -197,7 +197,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.histogramdd" => {
+            "ndarray.numeric.histogramdd" => {
                 let [Arg::Handle(samples), Arg::Int(bins), Arg::Bool(density)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "histogramdd expects its declared arguments");
                 };
@@ -205,7 +205,7 @@ impl Worker {
                     Ok(value) => value,
                     Err(error) => return error,
                 };
-                let values = match value_samples.numpy_histogramdd(*bins, *density) {
+                let values = match value_samples.numeric_histogramdd(*bins, *density) {
                     Ok(values) => values,
                     Err(error) => return native_error(&error),
                 };
@@ -219,7 +219,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.histogramdd_bins_array" => {
+            "ndarray.numeric.histogramdd_bins_array" => {
                 let [Arg::Handle(samples), Arg::Handle(bins), Arg::Bool(density)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "histogramdd_bins_array expects its declared arguments");
                 };
@@ -231,7 +231,7 @@ impl Worker {
                     Ok(value) => value,
                     Err(error) => return error,
                 };
-                let values = match value_samples.numpy_histogramdd_bins_array(value_bins, *density) {
+                let values = match value_samples.numeric_histogramdd_bins_array(value_bins, *density) {
                     Ok(values) => values,
                     Err(error) => return native_error(&error),
                 };
@@ -245,7 +245,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.histogramdd_range_arrays" => {
+            "ndarray.numeric.histogramdd_range_arrays" => {
                 let [Arg::Handle(samples), Arg::Handle(bins), Arg::Handle(minima), Arg::Handle(maxima), Arg::Bool(density)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "histogramdd_range_arrays expects its declared arguments");
                 };
@@ -265,7 +265,7 @@ impl Worker {
                     Ok(value) => value,
                     Err(error) => return error,
                 };
-                let values = match value_samples.numpy_histogramdd_range_arrays(value_bins, value_minima, value_maxima, *density) {
+                let values = match value_samples.numeric_histogramdd_range_arrays(value_bins, value_minima, value_maxima, *density) {
                     Ok(values) => values,
                     Err(error) => return native_error(&error),
                 };
@@ -279,7 +279,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.histogramdd_edges_packed" => {
+            "ndarray.numeric.histogramdd_edges_packed" => {
                 let [Arg::Handle(samples), Arg::Handle(edges), Arg::Handle(offsets), Arg::Handle(dtypes), Arg::Bool(density)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "histogramdd_edges_packed expects its declared arguments");
                 };
@@ -299,7 +299,7 @@ impl Worker {
                     Ok(value) => value,
                     Err(error) => return error,
                 };
-                let values = match value_samples.numpy_histogramdd_edges_packed(value_edges, value_offsets, value_dtypes, *density) {
+                let values = match value_samples.numeric_histogramdd_edges_packed(value_edges, value_offsets, value_dtypes, *density) {
                     Ok(values) => values,
                     Err(error) => return native_error(&error),
                 };
@@ -313,7 +313,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.histogramdd_weighted" => {
+            "ndarray.numeric.histogramdd_weighted" => {
                 let [Arg::Handle(samples), Arg::Handle(weights), Arg::Int(bins), Arg::Bool(density)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "histogramdd_weighted expects its declared arguments");
                 };
@@ -325,7 +325,7 @@ impl Worker {
                     Ok(value) => value,
                     Err(error) => return error,
                 };
-                let values = match value_samples.numpy_histogramdd_weighted(value_weights, *bins, *density) {
+                let values = match value_samples.numeric_histogramdd_weighted(value_weights, *bins, *density) {
                     Ok(values) => values,
                     Err(error) => return native_error(&error),
                 };
@@ -339,7 +339,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.histogramdd_weighted_bins_array" => {
+            "ndarray.numeric.histogramdd_weighted_bins_array" => {
                 let [Arg::Handle(samples), Arg::Handle(weights), Arg::Handle(bins), Arg::Bool(density)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "histogramdd_weighted_bins_array expects its declared arguments");
                 };
@@ -355,7 +355,7 @@ impl Worker {
                     Ok(value) => value,
                     Err(error) => return error,
                 };
-                let values = match value_samples.numpy_histogramdd_weighted_bins_array(value_weights, value_bins, *density) {
+                let values = match value_samples.numeric_histogramdd_weighted_bins_array(value_weights, value_bins, *density) {
                     Ok(values) => values,
                     Err(error) => return native_error(&error),
                 };
@@ -369,7 +369,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.histogramdd_weighted_range_arrays" => {
+            "ndarray.numeric.histogramdd_weighted_range_arrays" => {
                 let [Arg::Handle(samples), Arg::Handle(weights), Arg::Handle(bins), Arg::Handle(minima), Arg::Handle(maxima), Arg::Bool(density)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "histogramdd_weighted_range_arrays expects its declared arguments");
                 };
@@ -393,7 +393,7 @@ impl Worker {
                     Ok(value) => value,
                     Err(error) => return error,
                 };
-                let values = match value_samples.numpy_histogramdd_weighted_range_arrays(value_weights, value_bins, value_minima, value_maxima, *density) {
+                let values = match value_samples.numeric_histogramdd_weighted_range_arrays(value_weights, value_bins, value_minima, value_maxima, *density) {
                     Ok(values) => values,
                     Err(error) => return native_error(&error),
                 };
@@ -407,7 +407,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.histogramdd_weighted_edges_packed" => {
+            "ndarray.numeric.histogramdd_weighted_edges_packed" => {
                 let [Arg::Handle(samples), Arg::Handle(weights), Arg::Handle(edges), Arg::Handle(offsets), Arg::Handle(dtypes), Arg::Bool(density)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "histogramdd_weighted_edges_packed expects its declared arguments");
                 };
@@ -431,7 +431,7 @@ impl Worker {
                     Ok(value) => value,
                     Err(error) => return error,
                 };
-                let values = match value_samples.numpy_histogramdd_weighted_edges_packed(value_weights, value_edges, value_offsets, value_dtypes, *density) {
+                let values = match value_samples.numeric_histogramdd_weighted_edges_packed(value_weights, value_edges, value_offsets, value_dtypes, *density) {
                     Ok(values) => values,
                     Err(error) => return native_error(&error),
                 };
@@ -445,7 +445,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.hsplit" => {
+            "ndarray.numeric.hsplit" => {
                 let [Arg::Handle(array), Arg::Int(sections)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "hsplit expects its declared arguments");
                 };

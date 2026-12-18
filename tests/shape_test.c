@@ -75,7 +75,7 @@ static void test_roll_repeat_and_tile_materialize_in_c_order(void) {
   assert(terlan_ndarray_v1_delete(source) == TERLAN_NDARRAY_OK);
 }
 
-static void test_repeat_counts_match_numpy_axis_and_flatten_semantics(void) {
+static void test_repeat_counts_match_reference_axis_and_flatten_semantics(void) {
   const int64_t values[] = {1, 2, 3, 4, 5, 6};
   const int64_t shape[] = {2, 3};
   const int64_t axis_zero_expected[] = {1, 2, 3, 1, 2, 3, 4, 5, 6};
@@ -329,7 +329,7 @@ static void test_shape_rejections_leave_no_results(void) {
 int main(void) {
   test_expand_squeeze_and_flip_are_views();
   test_roll_repeat_and_tile_materialize_in_c_order();
-  test_repeat_counts_match_numpy_axis_and_flatten_semantics();
+  test_repeat_counts_match_reference_axis_and_flatten_semantics();
   test_compress_outputs_are_exact_atomic_and_overlap_safe();
   test_concatenate_and_stack_support_non_contiguous_inputs();
   test_split_families_return_shared_views();

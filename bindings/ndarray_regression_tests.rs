@@ -57,7 +57,7 @@ fn empty_unique_boolean_nansum_and_repeated_digitize_remain_stable() {
         let empty = owned_real(&[], &[0], 3).unwrap();
         let mut unique = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_numeric_extension::terlan_ndarray_v1_unique(empty, &mut unique),
+            super::numeric_math_extension::terlan_ndarray_v1_unique(empty, &mut unique),
             OK
         );
         assert_eq!(shape(unique).unwrap(), [0]);
@@ -88,7 +88,7 @@ fn empty_unique_boolean_nansum_and_repeated_digitize_remain_stable() {
 }
 
 #[test]
-fn empty_multiplication_and_polynomial_division_preserve_numpy_contracts() {
+fn empty_multiplication_and_polynomial_division_preserve_reference_contracts() {
     unsafe {
         let empty = owned_real(&[], &[0], 3).unwrap();
         let one = owned_real(&[1.0], &[1], 3).unwrap();
@@ -161,7 +161,7 @@ fn impossible_histogram_and_fancy_index_shapes_fail_before_allocation() {
         let mut histogram = std::ptr::null_mut();
         let mut histogram_length = 0_usize;
         assert_eq!(
-            super::histogramdd_extension::terlan_ndarray_v1_numpy_histogramdd_bins_array(
+            super::histogramdd_extension::terlan_ndarray_v1_numeric_histogramdd_bins_array(
                 samples,
                 bins,
                 false,
@@ -178,7 +178,7 @@ fn impossible_histogram_and_fancy_index_shapes_fail_before_allocation() {
         let mut open_mesh = std::ptr::null_mut();
         let mut open_mesh_length = 0_usize;
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_ix(
+            super::numeric_index_extension::terlan_ndarray_v1_ix(
                 index,
                 peers.as_ptr(),
                 peers.len() as i64,
@@ -192,7 +192,7 @@ fn impossible_histogram_and_fancy_index_shapes_fail_before_allocation() {
         let mut broadcast = std::ptr::null_mut();
         let mut broadcast_length = 0_usize;
         assert_eq!(
-            super::numpy_shape_extension::terlan_ndarray_v1_broadcast_arrays(
+            super::numeric_shape_extension::terlan_ndarray_v1_broadcast_arrays(
                 mesh[0] as usize as Array,
                 mesh[1..].as_ptr(),
                 4,
@@ -304,7 +304,7 @@ fn dot_accepts_negative_stride_views_without_materialization() {
 
 /// Keeps copy, empty-slice mutation, and scalar contiguity regressions stable.
 #[test]
-fn copies_empty_slice_products_and_scalar_flags_match_numpy() {
+fn copies_empty_slice_products_and_scalar_flags_match_reference() {
     unsafe {
         let source = owned_real(&[1.0], &[1], 3).unwrap();
         let mut copied = std::ptr::null_mut();
@@ -358,7 +358,7 @@ fn copies_empty_slice_products_and_scalar_flags_match_numpy() {
 
 /// Preserves traversal order across views, reshape, squeeze, and empty dot products.
 #[test]
-fn ordered_views_reshape_squeeze_and_empty_dot_match_numpy() {
+fn ordered_views_reshape_squeeze_and_empty_dot_match_reference() {
     unsafe {
         let vector = owned_int(&[1, 2], &[2]).unwrap();
         let mut fortran_view = std::ptr::null_mut();
@@ -492,7 +492,7 @@ fn ordered_views_reshape_squeeze_and_empty_dot_match_numpy() {
             mismatched_vector as usize as u64,
         ];
         assert_eq!(
-            super::numpy_shape_extension::terlan_ndarray_v1_hstack(
+            super::numeric_shape_extension::terlan_ndarray_v1_hstack(
                 mismatched.as_ptr(),
                 2,
                 &mut rejected,
@@ -612,7 +612,7 @@ fn ordered_views_reshape_squeeze_and_empty_dot_match_numpy() {
 
 /// Proves that noncommutative ufunc folds preserve axis order and reject invalid domains.
 #[test]
-fn noncommutative_reduce_and_accumulate_preserve_numpy_order() {
+fn noncommutative_reduce_and_accumulate_preserve_reference_order() {
     unsafe {
         let integers = owned_int(&[10, 1, 2, 20, 4, 5], &[2, 3]).unwrap();
         let mut subtract_reduced = std::ptr::null_mut();
@@ -696,7 +696,7 @@ fn noncommutative_reduce_and_accumulate_preserve_numpy_order() {
 
 /// Keeps numerical edge cases deterministic across casting, reductions, and sets.
 #[test]
-fn numerical_cast_reduction_output_and_set_regressions_match_numpy() {
+fn numerical_cast_reduction_output_and_set_regressions_match_reference() {
     unsafe {
         let complex = owned_complex(
             &[

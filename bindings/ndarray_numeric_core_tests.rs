@@ -76,7 +76,7 @@ unsafe fn assert_rollaxis(
 }
 
 #[test]
-fn numeric_rollaxis_exhaustively_matches_numpy_shapes_values_and_negative_axes() {
+fn numeric_rollaxis_exhaustively_matches_reference_shapes_values_and_negative_axes() {
     const TARGETS: [((i64, i64), [i64; 4]); 20] = [
         ((0, 0), [1, 2, 3, 4]),
         ((0, 1), [1, 2, 3, 4]),
@@ -146,7 +146,7 @@ fn numeric_rollaxis_exhaustively_matches_numpy_shapes_values_and_negative_axes()
 }
 
 #[test]
-fn numeric_moveaxis_matches_single_multiple_empty_and_order_preserving_numpy_rules() {
+fn numeric_moveaxis_matches_single_multiple_empty_and_order_preserving_numeric_rules() {
     const CASES: [(&[i64], &[i64], &[i64]); 12] = [
         (&[0], &[-1], &[6, 7, 5]),
         (&[1], &[-1], &[5, 7, 6]),
@@ -280,7 +280,7 @@ fn numeric_axis_movement_rejects_invalid_axes_counts_and_pointers_atomically() {
 }
 
 #[test]
-fn numeric_indices_match_dense_sparse_scalar_empty_and_dtype_numpy_rules() {
+fn numeric_indices_match_dense_sparse_scalar_empty_and_dtype_numeric_rules() {
     unsafe {
         let grid_shape = [2_i64, 3_i64];
         let expected = [0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 2.0, 0.0, 1.0, 2.0];
@@ -468,7 +468,7 @@ fn numeric_indices_reject_invalid_contracts_without_partial_outputs() {
 }
 
 #[test]
-fn numeric_roll_matches_flattened_multi_axis_repeated_and_empty_numpy_rules() {
+fn numeric_roll_matches_flattened_multi_axis_repeated_and_empty_numeric_rules() {
     unsafe {
         let matrix = owned_int(&(0..10).collect::<Vec<_>>(), &[2, 5]).unwrap();
         let flat = roll(|output| crate::ffi::terlan_ndarray_v1_roll_flat(matrix, 1, output));

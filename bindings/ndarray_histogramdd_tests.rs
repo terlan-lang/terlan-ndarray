@@ -27,7 +27,7 @@ fn close(actual: &[f64], expected: &[f64]) {
 }
 
 #[test]
-fn histogramdd_uniform_ranges_shapes_weights_empty_and_constants_match_numpy() {
+fn histogramdd_uniform_ranges_shapes_weights_empty_and_constants_match_reference() {
     unsafe {
         let samples = owned_real(
             &[
@@ -44,7 +44,7 @@ fn histogramdd_uniform_ranges_shapes_weights_empty_and_constants_match_numpy() {
         let mut output = std::ptr::null_mut();
         let mut length = 0;
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd_range_arrays(
+            terlan_ndarray_v1_numeric_histogramdd_range_arrays(
                 samples,
                 bins,
                 minima,
@@ -75,7 +75,7 @@ fn histogramdd_uniform_ranges_shapes_weights_empty_and_constants_match_numpy() {
         for dimensions in [[7, 4, 5, 6], [4, 5, 7, 6], [6, 5, 4, 7]] {
             let bins = owned_int(&dimensions, &[4]).unwrap();
             assert_eq!(
-                terlan_ndarray_v1_numpy_histogramdd_bins_array(
+                terlan_ndarray_v1_numeric_histogramdd_bins_array(
                     shape_samples,
                     bins,
                     false,
@@ -95,7 +95,7 @@ fn histogramdd_uniform_ranges_shapes_weights_empty_and_constants_match_numpy() {
         let ones = owned_real(&[1.0; 4], &[4], 3).unwrap();
         let twos = owned_int(&[2; 4], &[4]).unwrap();
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd(
+            terlan_ndarray_v1_numeric_histogramdd(
                 weighted_samples,
                 2,
                 false,
@@ -106,7 +106,7 @@ fn histogramdd_uniform_ranges_shapes_weights_empty_and_constants_match_numpy() {
         );
         let baseline = result(output, length, 3);
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd_weighted(
+            terlan_ndarray_v1_numeric_histogramdd_weighted(
                 weighted_samples,
                 ones,
                 2,
@@ -123,7 +123,7 @@ fn histogramdd_uniform_ranges_shapes_weights_empty_and_constants_match_numpy() {
         );
         delete_arrays(&weighted);
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd_weighted(
+            terlan_ndarray_v1_numeric_histogramdd_weighted(
                 weighted_samples,
                 twos,
                 2,
@@ -144,7 +144,7 @@ fn histogramdd_uniform_ranges_shapes_weights_empty_and_constants_match_numpy() {
 
         let empty = owned_real(&[], &[0, 3], 3).unwrap();
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd(empty, 2, false, &mut output, &mut length,),
+            terlan_ndarray_v1_numeric_histogramdd(empty, 2, false, &mut output, &mut length,),
             0
         );
         let empty_result = result(output, length, 4);
@@ -157,7 +157,7 @@ fn histogramdd_uniform_ranges_shapes_weights_empty_and_constants_match_numpy() {
 
         let constant = owned_int(&[0; 20], &[10, 2]).unwrap();
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd(constant, 2, false, &mut output, &mut length,),
+            terlan_ndarray_v1_numeric_histogramdd(constant, 2, false, &mut output, &mut length,),
             0
         );
         let constant_result = result(output, length, 3);
@@ -180,7 +180,7 @@ fn histogramdd_uniform_ranges_shapes_weights_empty_and_constants_match_numpy() {
 }
 
 #[test]
-fn histogramdd_explicit_edges_density_infinities_equal_edges_and_integers_match_numpy() {
+fn histogramdd_explicit_edges_density_infinities_equal_edges_and_integers_match_reference() {
     unsafe {
         let mut output = std::ptr::null_mut();
         let mut length = 0;
@@ -202,7 +202,7 @@ fn histogramdd_explicit_edges_density_infinities_equal_edges_and_integers_match_
         let offsets = owned_int(&[0, 3, 7, 11], &[4]).unwrap();
         let dtypes = owned_int(&[3, 3, 3], &[3]).unwrap();
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd_edges_packed(
+            terlan_ndarray_v1_numeric_histogramdd_edges_packed(
                 samples,
                 packed,
                 offsets,
@@ -249,7 +249,7 @@ fn histogramdd_explicit_edges_density_infinities_equal_edges_and_integers_match_
         let inf_offsets = owned_int(&[0, 4, 7], &[3]).unwrap();
         let inf_dtypes = owned_int(&[3, 3], &[2]).unwrap();
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd_edges_packed(
+            terlan_ndarray_v1_numeric_histogramdd_edges_packed(
                 inf_samples,
                 inf_edges,
                 inf_offsets,
@@ -273,7 +273,7 @@ fn histogramdd_explicit_edges_density_infinities_equal_edges_and_integers_match_
         let right_offsets = owned_int(&[0, 3], &[2]).unwrap();
         let right_dtypes = owned_int(&[3], &[1]).unwrap();
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd_edges_packed(
+            terlan_ndarray_v1_numeric_histogramdd_edges_packed(
                 right_samples,
                 right_edges,
                 right_offsets,
@@ -293,7 +293,7 @@ fn histogramdd_explicit_edges_density_infinities_equal_edges_and_integers_match_
         let equal_offsets = owned_int(&[0, 3, 5], &[3]).unwrap();
         let equal_dtypes = owned_int(&[2, 2], &[2]).unwrap();
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd_edges_packed(
+            terlan_ndarray_v1_numeric_histogramdd_edges_packed(
                 equal_samples,
                 equal_edges,
                 equal_offsets,
@@ -315,7 +315,7 @@ fn histogramdd_explicit_edges_density_infinities_equal_edges_and_integers_match_
         let large_offsets = owned_int(&[0, 2, 4], &[3]).unwrap();
         let large_dtypes = owned_int(&[2, 2], &[2]).unwrap();
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd_edges_packed(
+            terlan_ndarray_v1_numeric_histogramdd_edges_packed(
                 large_samples,
                 large_edges,
                 large_offsets,
@@ -344,7 +344,7 @@ fn histogramdd_explicit_edges_density_infinities_equal_edges_and_integers_match_
         let area_offsets = owned_int(&[0, 3, 6], &[3]).unwrap();
         let area_dtypes = owned_int(&[2, 2], &[2]).unwrap();
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd_edges_packed(
+            terlan_ndarray_v1_numeric_histogramdd_edges_packed(
                 area_samples,
                 area_edges,
                 area_offsets,
@@ -403,7 +403,7 @@ fn histogramdd_rejects_invalid_shapes_bins_ranges_edges_weights_and_outputs() {
         let mut output = std::ptr::null_mut();
         let mut length = 0;
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd_bins_array(
+            terlan_ndarray_v1_numeric_histogramdd_bins_array(
                 samples,
                 short_bins,
                 false,
@@ -413,7 +413,7 @@ fn histogramdd_rejects_invalid_shapes_bins_ranges_edges_weights_and_outputs() {
             SHAPE_MISMATCH
         );
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd_bins_array(
+            terlan_ndarray_v1_numeric_histogramdd_bins_array(
                 samples,
                 bad_bins,
                 false,
@@ -423,7 +423,7 @@ fn histogramdd_rejects_invalid_shapes_bins_ranges_edges_weights_and_outputs() {
             INVALID_ARGUMENT
         );
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd_range_arrays(
+            terlan_ndarray_v1_numeric_histogramdd_range_arrays(
                 samples,
                 bad_bins,
                 minima,
@@ -435,7 +435,7 @@ fn histogramdd_rejects_invalid_shapes_bins_ranges_edges_weights_and_outputs() {
             INVALID_ARGUMENT
         );
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd_edges_packed(
+            terlan_ndarray_v1_numeric_histogramdd_edges_packed(
                 samples,
                 packed,
                 offsets,
@@ -447,7 +447,7 @@ fn histogramdd_rejects_invalid_shapes_bins_ranges_edges_weights_and_outputs() {
             INVALID_ARGUMENT
         );
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd_weighted(
+            terlan_ndarray_v1_numeric_histogramdd_weighted(
                 samples,
                 weights,
                 2,
@@ -458,7 +458,7 @@ fn histogramdd_rejects_invalid_shapes_bins_ranges_edges_weights_and_outputs() {
             SHAPE_MISMATCH
         );
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogramdd(
+            terlan_ndarray_v1_numeric_histogramdd(
                 samples,
                 2,
                 false,

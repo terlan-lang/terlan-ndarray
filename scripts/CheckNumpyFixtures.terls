@@ -90,6 +90,13 @@ nd15(): Bool ->
                             "bindings/terlan_ndarray_set.c",
                             "bindings/terlan_ndarray_shape.c",
                             "bindings/terlan_ndarray_indexing.c",
+                            "bindings/terlan_ndarray_completion.c",
+                            "bindings/terlan_ndarray_output.c",
+                            "bindings/terlan_ndarray_operations.c",
+                            "bindings/terlan_ndarray_shape_extra.c",
+                            "bindings/terlan_ndarray_order.c",
+                            "bindings/terlan_ndarray_elementwise.c",
+                            "bindings/terlan_ndarray_scalar_math.c",
                             "tests/nd15_numpy_fixture_test.c",
                             "-lm",
                             "-o",
@@ -108,13 +115,13 @@ nd15(): Bool ->
 
 nd18_markers(): Bool ->
     when {
-        Ok(polynomial) <- File.read_text("bindings/ndarray_polynomial_numpy_tests.rs");
+        Ok(polynomial) <- File.read_text("bindings/ndarray_polynomial_numeric_tests.rs");
         Ok(polynomial_fit) <- File.read_text("bindings/ndarray_polynomial_tests.rs");
         Ok(algebra) <- File.read_text("bindings/ndarray_tensor_algebra_tests.rs")
     } else {
         _ -> false
     };
-    polynomial.contains("numpy_power_polynomial_arithmetic_matches_degree_first_loops")
+    polynomial.contains("numeric_power_polynomial_arithmetic_matches_degree_first_loops")
         and polynomial_fit.contains("polyfit")
         and polynomial.contains("polyroots")
         and algebra.contains("tensordot")

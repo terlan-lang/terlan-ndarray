@@ -93,7 +93,7 @@ static void test_set_algebra_and_membership_are_sorted_and_exact(void) {
   assert(terlan_ndarray_v1_delete(lhs) == TERLAN_NDARRAY_OK);
 }
 
-static void test_numpy_set_variants_preserve_indexes_order_and_shape(void) {
+static void test_numeric_set_variants_preserve_indexes_order_and_shape(void) {
   const int64_t left_values[] = {1, 2, 2, 3, 4, 3, 2};
   const int64_t right_values[] = {1, 8, 4, 2, 2, 3, 2, 3};
   const int64_t left_shape[] = {7};
@@ -149,7 +149,7 @@ static void test_numpy_set_variants_preserve_indexes_order_and_shape(void) {
   assert(terlan_ndarray_v1_delete(left) == TERLAN_NDARRAY_OK);
 }
 
-static void test_in1d_and_ediff1d_match_numpy_flattening_and_edges(void) {
+static void test_in1d_and_ediff1d_match_reference_flattening_and_edges(void) {
   const int64_t element_values[] = {0, 1, 2, 3, 4, 5};
   const int64_t candidate_values[] = {3, 4, 5, 6, 7, 8};
   const int64_t element_shape[] = {2, 3};
@@ -363,8 +363,8 @@ static void test_set_rejections_and_partial_allocation_cleanup(void) {
 int main(void) {
   test_unique_returns_values_indexes_inverse_and_counts();
   test_set_algebra_and_membership_are_sorted_and_exact();
-  test_numpy_set_variants_preserve_indexes_order_and_shape();
-  test_in1d_and_ediff1d_match_numpy_flattening_and_edges();
+  test_numeric_set_variants_preserve_indexes_order_and_shape();
+  test_in1d_and_ediff1d_match_reference_flattening_and_edges();
   test_unique_axis_returns_values_indexes_inverse_and_counts();
   test_set_rejections_and_partial_allocation_cleanup();
   return 0;

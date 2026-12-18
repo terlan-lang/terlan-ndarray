@@ -1,13 +1,13 @@
 use super::*;
 
 pub(super) fn accepts_chunk_46(operation: &str) -> bool {
-    matches!(operation, "ndarray.numpy.select" | "ndarray.numpy.shares_memory" | "ndarray.numpy.shares_memory_with_work" | "ndarray.numpy.tril_indices" | "ndarray.numpy.tril_indices_from" | "ndarray.numpy.triu_indices" | "ndarray.numpy.triu_indices_from" | "ndarray.numpy.unravel_index_native" | "ndarray.numpy.vsplit" | "ndarray.numpy.vstack" | "ndarray.numpy.average_weighted" | "ndarray.numpy.average_with_sum" | "ndarray.numpy.average_weighted_with_sum" | "ndarray.numpy.covariance_typed" | "ndarray.numpy.covariance_pair" | "ndarray.numpy.covariance_frequency_weighted")
+    matches!(operation, "ndarray.numeric.select" | "ndarray.numeric.shares_memory" | "ndarray.numeric.shares_memory_with_work" | "ndarray.numeric.tril_indices" | "ndarray.numeric.tril_indices_from" | "ndarray.numeric.triu_indices" | "ndarray.numeric.triu_indices_from" | "ndarray.numeric.unravel_index_native" | "ndarray.numeric.vsplit" | "ndarray.numeric.vstack" | "ndarray.numeric.average_weighted" | "ndarray.numeric.average_with_sum" | "ndarray.numeric.average_weighted_with_sum" | "ndarray.numeric.covariance_typed" | "ndarray.numeric.covariance_pair" | "ndarray.numeric.covariance_frequency_weighted")
 }
 
 impl Worker {
     pub(super) fn execute_chunk_46(&mut self, request: Request) -> String {
         match request.operation.as_str() {
-            "ndarray.numpy.select" => {
+            "ndarray.numeric.select" => {
                 let [conditions @ (Arg::Handles(_) | Arg::EmptyList), choices @ (Arg::Handles(_) | Arg::EmptyList), Arg::Handle(default_value)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "select expects its declared arguments");
                 };
@@ -47,7 +47,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.shares_memory" => {
+            "ndarray.numeric.shares_memory" => {
                 let [Arg::Handle(lhs), Arg::Handle(rhs)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "shares_memory expects its declared arguments");
                 };
@@ -61,7 +61,7 @@ impl Worker {
                 };
                 match value_lhs.shares_memory(value_rhs) { Ok(value) => format!("ok_bool {value}"), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.shares_memory_with_work" => {
+            "ndarray.numeric.shares_memory_with_work" => {
                 let [Arg::Handle(lhs), Arg::Handle(rhs), Arg::Int(max_work)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "shares_memory_with_work expects its declared arguments");
                 };
@@ -75,7 +75,7 @@ impl Worker {
                 };
                 match value_lhs.shares_memory_with_work(value_rhs, *max_work) { Ok(value) => format!("ok_bool {value}"), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.tril_indices" => {
+            "ndarray.numeric.tril_indices" => {
                 let [Arg::Int(rows), Arg::Int(offset), Arg::Int(columns)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "tril_indices expects its declared arguments");
                 };
@@ -89,7 +89,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.tril_indices_from" => {
+            "ndarray.numeric.tril_indices_from" => {
                 let [Arg::Handle(array), Arg::Int(offset)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "tril_indices_from expects its declared arguments");
                 };
@@ -107,7 +107,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.triu_indices" => {
+            "ndarray.numeric.triu_indices" => {
                 let [Arg::Int(rows), Arg::Int(offset), Arg::Int(columns)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "triu_indices expects its declared arguments");
                 };
@@ -121,7 +121,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.triu_indices_from" => {
+            "ndarray.numeric.triu_indices_from" => {
                 let [Arg::Handle(array), Arg::Int(offset)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "triu_indices_from expects its declared arguments");
                 };
@@ -139,7 +139,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.unravel_index_native" => {
+            "ndarray.numeric.unravel_index_native" => {
                 let [Arg::Handle(indexes), dimensions @ (Arg::Ints(_) | Arg::EmptyList), Arg::Int(order)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "unravel_index_native expects its declared arguments");
                 };
@@ -161,7 +161,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.vsplit" => {
+            "ndarray.numeric.vsplit" => {
                 let [Arg::Handle(array), Arg::Int(sections)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "vsplit expects its declared arguments");
                 };
@@ -183,7 +183,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.vstack" => {
+            "ndarray.numeric.vstack" => {
                 let [arrays @ (Arg::Handles(_) | Arg::EmptyList)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "vstack expects its declared arguments");
                 };
@@ -208,7 +208,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.average_weighted" => {
+            "ndarray.numeric.average_weighted" => {
                 let [Arg::Handle(array), Arg::Handle(weights), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "average_weighted expects its declared arguments");
                 };
@@ -230,7 +230,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.average_with_sum" => {
+            "ndarray.numeric.average_with_sum" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "average_with_sum expects its declared arguments");
                 };
@@ -252,7 +252,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.average_weighted_with_sum" => {
+            "ndarray.numeric.average_weighted_with_sum" => {
                 let [Arg::Handle(array), Arg::Handle(weights), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "average_weighted_with_sum expects its declared arguments");
                 };
@@ -278,7 +278,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.covariance_typed" => {
+            "ndarray.numeric.covariance_typed" => {
                 let [Arg::Handle(array), Arg::Int(row_variables), Arg::Int(correction), Arg::Int(dtype)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "covariance_typed expects its declared arguments");
                 };
@@ -296,7 +296,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.covariance_pair" => {
+            "ndarray.numeric.covariance_pair" => {
                 let [Arg::Handle(array), Arg::Handle(other), Arg::Int(row_variables), Arg::Int(correction), Arg::Int(dtype)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "covariance_pair expects its declared arguments");
                 };
@@ -318,7 +318,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.covariance_frequency_weighted" => {
+            "ndarray.numeric.covariance_frequency_weighted" => {
                 let [Arg::Handle(array), Arg::Handle(frequency_weights), Arg::Int(row_variables), Arg::Int(correction), Arg::Int(dtype)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "covariance_frequency_weighted expects its declared arguments");
                 };

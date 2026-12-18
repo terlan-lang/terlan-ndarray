@@ -2,7 +2,7 @@ module ndarray.TypeCheckTest.
 
 import ndarray.Array.{dispose, dtype_code, from_complex, from_floats, from_ints, is_finite, is_nan, live_count, to_bools, to_floats, to_ints}.
 import ndarray.Creation.{linspace_steps}.
-import ndarray.Numpy.{asfarray, imag, nan_to_num_default, nan_to_num_into, real}.
+import ndarray.Numeric.{asfarray, imag, nan_to_num_default, nan_to_num_into, real}.
 
 @test
 pub numeric_components_and_classification_preserve_typed_array_semantics(): Bool ->

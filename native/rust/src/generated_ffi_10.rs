@@ -47,42 +47,42 @@ unsafe extern "C" {
         pub fn terlan_ndarray_v1_nuclear_norm(array: *mut TerlanNdArray, out_value: *mut f64) -> i32;
         /// Invokes the raw `terlan_ndarray_v1_numel` C ABI symbol.
         pub fn terlan_ndarray_v1_numel(array: *mut TerlanNdArray, out_numel: *mut i64) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogram` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogram(array: *mut TerlanNdArray, bins: i64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogram_bin_edges` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogram_bin_edges(array: *mut TerlanNdArray, bins: i64, out_array: *mut *mut TerlanNdArray) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogram_bin_edges_estimator` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogram_bin_edges_estimator(array: *mut TerlanNdArray, estimator: i64, out_array: *mut *mut TerlanNdArray) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogram_edges` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogram_edges(array: *mut TerlanNdArray, edges: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogram_estimator` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogram_estimator(array: *mut TerlanNdArray, estimator: i64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogram_estimator_range` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogram_estimator_range(array: *mut TerlanNdArray, estimator: i64, lower: f64, upper: f64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogram_range` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogram_range(array: *mut TerlanNdArray, bins: i64, lower: f64, upper: f64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogram_weighted` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogram_weighted(array: *mut TerlanNdArray, weights: *mut TerlanNdArray, bins: i64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogram_weighted_edges` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogram_weighted_edges(array: *mut TerlanNdArray, weights: *mut TerlanNdArray, edges: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogram_weighted_range` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogram_weighted_range(array: *mut TerlanNdArray, weights: *mut TerlanNdArray, bins: i64, lower: f64, upper: f64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogramdd` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogramdd(samples: *mut TerlanNdArray, bins: i64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogramdd_bins_array` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogramdd_bins_array(samples: *mut TerlanNdArray, bins: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogramdd_edges_packed` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogramdd_edges_packed(samples: *mut TerlanNdArray, edges: *mut TerlanNdArray, offsets: *mut TerlanNdArray, dtypes: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogramdd_range_arrays` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogramdd_range_arrays(samples: *mut TerlanNdArray, bins: *mut TerlanNdArray, minima: *mut TerlanNdArray, maxima: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogramdd_weighted` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogramdd_weighted(samples: *mut TerlanNdArray, weights: *mut TerlanNdArray, bins: i64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogramdd_weighted_bins_array` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogramdd_weighted_bins_array(samples: *mut TerlanNdArray, weights: *mut TerlanNdArray, bins: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogramdd_weighted_edges_packed` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogramdd_weighted_edges_packed(samples: *mut TerlanNdArray, weights: *mut TerlanNdArray, edges: *mut TerlanNdArray, offsets: *mut TerlanNdArray, dtypes: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
-        /// Invokes the raw `terlan_ndarray_v1_numpy_histogramdd_weighted_range_arrays` C ABI symbol.
-        pub fn terlan_ndarray_v1_numpy_histogramdd_weighted_range_arrays(samples: *mut TerlanNdArray, weights: *mut TerlanNdArray, bins: *mut TerlanNdArray, minima: *mut TerlanNdArray, maxima: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogram` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogram(array: *mut TerlanNdArray, bins: i64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogram_bin_edges` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogram_bin_edges(array: *mut TerlanNdArray, bins: i64, out_array: *mut *mut TerlanNdArray) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogram_bin_edges_estimator` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogram_bin_edges_estimator(array: *mut TerlanNdArray, estimator: i64, out_array: *mut *mut TerlanNdArray) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogram_edges` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogram_edges(array: *mut TerlanNdArray, edges: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogram_estimator` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogram_estimator(array: *mut TerlanNdArray, estimator: i64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogram_estimator_range` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogram_estimator_range(array: *mut TerlanNdArray, estimator: i64, lower: f64, upper: f64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogram_range` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogram_range(array: *mut TerlanNdArray, bins: i64, lower: f64, upper: f64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogram_weighted` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogram_weighted(array: *mut TerlanNdArray, weights: *mut TerlanNdArray, bins: i64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogram_weighted_edges` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogram_weighted_edges(array: *mut TerlanNdArray, weights: *mut TerlanNdArray, edges: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogram_weighted_range` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogram_weighted_range(array: *mut TerlanNdArray, weights: *mut TerlanNdArray, bins: i64, lower: f64, upper: f64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogramdd` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogramdd(samples: *mut TerlanNdArray, bins: i64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogramdd_bins_array` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogramdd_bins_array(samples: *mut TerlanNdArray, bins: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogramdd_edges_packed` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogramdd_edges_packed(samples: *mut TerlanNdArray, edges: *mut TerlanNdArray, offsets: *mut TerlanNdArray, dtypes: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogramdd_range_arrays` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogramdd_range_arrays(samples: *mut TerlanNdArray, bins: *mut TerlanNdArray, minima: *mut TerlanNdArray, maxima: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogramdd_weighted` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogramdd_weighted(samples: *mut TerlanNdArray, weights: *mut TerlanNdArray, bins: i64, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogramdd_weighted_bins_array` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogramdd_weighted_bins_array(samples: *mut TerlanNdArray, weights: *mut TerlanNdArray, bins: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogramdd_weighted_edges_packed` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogramdd_weighted_edges_packed(samples: *mut TerlanNdArray, weights: *mut TerlanNdArray, edges: *mut TerlanNdArray, offsets: *mut TerlanNdArray, dtypes: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
+        /// Invokes the raw `terlan_ndarray_v1_numeric_histogramdd_weighted_range_arrays` C ABI symbol.
+        pub fn terlan_ndarray_v1_numeric_histogramdd_weighted_range_arrays(samples: *mut TerlanNdArray, weights: *mut TerlanNdArray, bins: *mut TerlanNdArray, minima: *mut TerlanNdArray, maxima: *mut TerlanNdArray, density: bool, out_values: *mut *mut u64, out_length: *mut usize) -> i32;
         /// Invokes the raw `terlan_ndarray_v1_ones` C ABI symbol.
         pub fn terlan_ndarray_v1_ones(shape: *const i64, rank: i64, dtype: i32, out_array: *mut *mut TerlanNdArray) -> i32;
         /// Invokes the raw `terlan_ndarray_v1_ones_like` C ABI symbol.

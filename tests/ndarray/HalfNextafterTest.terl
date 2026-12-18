@@ -1,7 +1,7 @@
 module ndarray.HalfNextafterTest.
 
 import ndarray.Array.{dispose, dtype_code, from_floats_as, live_count, nextafter, to_floats_cast}.
-import ndarray.Numpy.{allclose, spacing}.
+import ndarray.Numeric.{allclose, spacing}.
 
 @test
 pub float16_spacing_and_nextafter_follow_binary16_encodings(): Bool ->

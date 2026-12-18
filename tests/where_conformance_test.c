@@ -21,7 +21,7 @@ static void assert_scalar_values(TerlanNdArrayHandle array,
   }
 }
 
-static void test_numpy_where_covers_all_admitted_dtypes_and_scalars(void) {
+static void test_numeric_where_covers_all_admitted_dtypes_and_scalars(void) {
   const uint8_t predicates[] = {1, 0, 1, 0, 1};
   const int64_t shape[] = {5};
   const int64_t true_integers[] = {1, 2, 3, 4, 5};
@@ -129,7 +129,7 @@ static void test_numpy_where_covers_all_admitted_dtypes_and_scalars(void) {
   assert(terlan_ndarray_v1_delete(condition) == TERLAN_NDARRAY_OK);
 }
 
-static void test_numpy_where_preserves_strided_and_empty_shapes(void) {
+static void test_numeric_where_preserves_strided_and_empty_shapes(void) {
   const uint8_t predicates[] = {1, 0, 0, 1, 1, 0, 0, 1, 1, 0};
   const int64_t true_values[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
   const int64_t false_values[] = {10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
@@ -184,14 +184,14 @@ static void test_numpy_where_preserves_strided_and_empty_shapes(void) {
   assert(terlan_ndarray_v1_delete(condition) == TERLAN_NDARRAY_OK);
 }
 
-static void test_numpy_where_basic_matches_all_dtype_scalar_and_stride_cases(
+static void test_numeric_where_basic_matches_all_dtype_scalar_and_stride_cases(
     void) {
-  test_numpy_where_covers_all_admitted_dtypes_and_scalars();
-  test_numpy_where_preserves_strided_and_empty_shapes();
+  test_numeric_where_covers_all_admitted_dtypes_and_scalars();
+  test_numeric_where_preserves_strided_and_empty_shapes();
 }
 
 int main(void) {
-  test_numpy_where_basic_matches_all_dtype_scalar_and_stride_cases();
+  test_numeric_where_basic_matches_all_dtype_scalar_and_stride_cases();
   assert(terlan_ndarray_v1_live_count() == 0);
   return 0;
 }

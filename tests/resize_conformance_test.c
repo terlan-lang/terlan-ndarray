@@ -27,7 +27,7 @@ static void assert_ints(TerlanNdArrayHandle array, const int64_t *expected,
   terlan_ndarray_v1_delete_int_values(values);
 }
 
-static void test_numpy_resize_growth_shrink_and_freeform_shapes(void) {
+static void test_numeric_resize_growth_shrink_and_freeform_shapes(void) {
   const int64_t identity[] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
   const int64_t grown[] = {
       1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0,
@@ -56,7 +56,7 @@ static void test_numpy_resize_growth_shrink_and_freeform_shapes(void) {
   assert(terlan_ndarray_v1_live_count() == 0);
 }
 
-static void test_numpy_resize_rank_zero_and_appended_zero_contract(void) {
+static void test_numeric_resize_rank_zero_and_appended_zero_contract(void) {
   TerlanNdArrayHandle array = NULL;
   int64_t iteration;
   for (iteration = 0; iteration < 10; ++iteration) {
@@ -86,7 +86,7 @@ static void test_numpy_resize_rank_zero_and_appended_zero_contract(void) {
   assert(terlan_ndarray_v1_live_count() == 0);
 }
 
-static void test_numpy_resize_alias_empty_and_atomic_rejections(void) {
+static void test_numeric_resize_alias_empty_and_atomic_rejections(void) {
   const int64_t values[] = {1, 2, 3, 4};
   TerlanNdArrayHandle source = NULL;
   TerlanNdArrayHandle alias = NULL;
@@ -134,8 +134,8 @@ static void test_numpy_resize_alias_empty_and_atomic_rejections(void) {
 }
 
 int main(void) {
-  test_numpy_resize_growth_shrink_and_freeform_shapes();
-  test_numpy_resize_rank_zero_and_appended_zero_contract();
-  test_numpy_resize_alias_empty_and_atomic_rejections();
+  test_numeric_resize_growth_shrink_and_freeform_shapes();
+  test_numeric_resize_rank_zero_and_appended_zero_contract();
+  test_numeric_resize_alias_empty_and_atomic_rejections();
   return 0;
 }

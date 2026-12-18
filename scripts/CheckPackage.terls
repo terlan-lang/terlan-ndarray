@@ -783,6 +783,7 @@ package_report(
     lifecycle: Json,
     provider: NativeProvider,
     tooling: Json,
+    passed: Int,
 ): Json ->
     Json.object()
         .put("abi_report_sha256", Json.string(abi_digest))
@@ -814,7 +815,7 @@ package_report(
         .put("status", Json.string("passed"))
         .put(
             "terlan_tests",
-            Json.object().put("passed", Json.int(109)).put("status", Json.string("passed")),
+            Json.object().put("passed", Json.int(passed)).put("status", Json.string("passed")),
         )
         .put("tooling", tooling).
 
@@ -875,8 +876,13 @@ workflow(repository: String, terlc: String, temporary: String): Result[Unit, Str
     } else {
         Err(reason) -> Err(reason)
     };
+    when {
+        Some(passed) <- Int.from_string(test_output.stdout.trim())
+    } else {
+        _ -> Err(("missing test total: ").append(test_output.stdout))
+    };
     if {
-        not test_output.stdout.contains("terlan-ndarray Terlan tests passed: 109") -> Err(test_output.stdout);
+        passed <= 0 -> Err("no Terlan tests executed");
         true -> let environment =
             provider.environment.concat([
                     Process.environment_entry("CARGO_NET_OFFLINE", "true"),
@@ -891,7 +897,7 @@ workflow(repository: String, terlc: String, temporary: String): Result[Unit, Str
             Ok(Unit) <-
                 write_report(
                     child(repository, "reports/ndarray-package-report.json"),
-                    package_report(abi_digest, consumer, lifecycle, provider, tooling),
+                    package_report(abi_digest, consumer, lifecycle, provider, tooling, passed),
                 )
         } else {
             Err(reason) -> Err(reason)

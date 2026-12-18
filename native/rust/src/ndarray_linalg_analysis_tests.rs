@@ -150,7 +150,7 @@ fn matrix_rank_covers_scalars_vectors_stacks_hermitian_tolerance_and_reduced_ran
 }
 
 #[test]
-fn lstsq_covers_numpy_empty_shapes_residuals_dtypes_and_incompatible_dimensions() {
+fn lstsq_covers_reference_empty_shapes_residuals_dtypes_and_incompatible_dimensions() {
     unsafe {
         for (rows, columns, rhs_columns) in [
             (4usize, 2usize, 2usize),

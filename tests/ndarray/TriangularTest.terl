@@ -4,7 +4,7 @@ import ndarray.Array.{dispose, dtype_code, from_ints, live_count, shape, to_floa
 import ndarray.Creation.{tri, tril, triu}.
 
 @test
-pub triangular_defaults_and_numeric_dtypes_match_numpy(): Bool ->
+pub triangular_defaults_and_numeric_dtypes_match_reference(): Bool ->
     let standard = tri(3);
     let boolean = tri(3, dtype = 1);
     let integers = from_ints([1, 1, 1, 1], [2, 2]);
@@ -27,7 +27,7 @@ pub triangular_defaults_and_numeric_dtypes_match_numpy(): Bool ->
     valid and live_count() == 0.
 
 @test
-pub triangular_rank_three_offsets_and_immutability_match_numpy(): Bool ->
+pub triangular_rank_three_offsets_and_immutability_match_reference(): Bool ->
     let cube = from_ints([1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0], [3, 2, 2]);
     let cube_lower = tril(cube);
     let cube_upper = triu(cube);

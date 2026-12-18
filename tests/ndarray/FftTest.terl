@@ -1,10 +1,10 @@
 module ndarray.FftTest.
 
 import ndarray.Array.{complex_imags, complex_reals, dispose, dtype_code, fft, fftfreq, fftn, fftshift, from_floats, from_floats_as, hfft, ifft, ifftn, ifftshift, ihfft, irfft, live_count, rfft, rfftfreq, shape, to_floats_cast}.
-import ndarray.Numpy.{allclose}.
+import ndarray.Numeric.{allclose}.
 
 @test
-pub transforms_promote_to_numpy_fft_dtypes_and_round_trip(): Bool ->
+pub transforms_promote_to_reference_fft_dtypes_and_round_trip(): Bool ->
     let source = from_floats_as([1.0, 0.0, 0.0, 0.0], [4], 11);
     let spectrum = fft(source, -1, 0);
     let restored = ifft(spectrum, -1, 0);
@@ -38,7 +38,7 @@ pub multidimensional_transforms_respect_explicit_axis_order(): Bool ->
     valid and live_count() == 0.
 
 @test
-pub frequency_and_shift_helpers_match_numpy_even_and_odd_layouts(): Bool ->
+pub frequency_and_shift_helpers_match_reference_even_and_odd_layouts(): Bool ->
     let even = fftfreq(4, 0.5);
     let odd_real = rfftfreq(5, 2.0);
     let source = from_floats([0.0, 1.0, 2.0, 3.0, 4.0], [5]);

@@ -98,7 +98,7 @@ static void test_ranges_spacing_and_identity(void) {
   assert(terlan_ndarray_v1_delete(array) == TERLAN_NDARRAY_OK);
 }
 
-static void test_arange_matches_numpy_numeric_boundaries(void) {
+static void test_arange_matches_reference_numeric_boundaries(void) {
   const int64_t ascending[] = {0, 1, 2, 3, 4};
   const int64_t descending[] = {5, 3, 1, -1};
   const int64_t high[] = {INT64_MAX - 2, INT64_MAX - 1};
@@ -180,7 +180,7 @@ static void test_arange_matches_numpy_numeric_boundaries(void) {
   assert(terlan_ndarray_v1_live_count() == 0);
 }
 
-static void test_linspace_matches_numpy_scalar_dtype_and_rounding_semantics(
+static void test_linspace_matches_reference_scalar_dtype_and_rounding_semantics(
     void) {
   const int64_t rounded[] = {-1, -1, 0, 0, 1, 1, 2, 3};
   const double scalar_limits[] = {-120.0, -65.0, -10.0, 45.0, 100.0};
@@ -327,7 +327,7 @@ static void test_linspace_matches_numpy_scalar_dtype_and_rounding_semantics(
   }
 }
 
-static void test_linspace_arrays_match_numpy_broadcast_axis_complex_and_step(
+static void test_linspace_arrays_match_reference_broadcast_axis_complex_and_step(
     void) {
   const int64_t vector_shape[] = {2};
   const int64_t incompatible_shape[] = {3};
@@ -487,7 +487,7 @@ static void test_linspace_arrays_match_numpy_broadcast_axis_complex_and_step(
   assert(terlan_ndarray_v1_live_count() == 0);
 }
 
-static void test_eye_matches_numpy_shape_diagonal_dtype_bounds_and_order(void) {
+static void test_eye_matches_reference_shape_diagonal_dtype_bounds_and_order(void) {
   TerlanNdArrayHandle array = NULL;
   int32_t dtype = -1;
   int32_t contiguous = -1;
@@ -593,10 +593,10 @@ static void test_creation_rejections_are_typed(void) {
 int main(void) {
   test_fill_constructors_cover_scalar_empty_and_matrix();
   test_ranges_spacing_and_identity();
-  test_arange_matches_numpy_numeric_boundaries();
-  test_linspace_matches_numpy_scalar_dtype_and_rounding_semantics();
-  test_linspace_arrays_match_numpy_broadcast_axis_complex_and_step();
-  test_eye_matches_numpy_shape_diagonal_dtype_bounds_and_order();
+  test_arange_matches_reference_numeric_boundaries();
+  test_linspace_matches_reference_scalar_dtype_and_rounding_semantics();
+  test_linspace_arrays_match_reference_broadcast_axis_complex_and_step();
+  test_eye_matches_reference_shape_diagonal_dtype_bounds_and_order();
   test_diagonal_is_a_mutable_shared_view();
   test_creation_rejections_are_typed();
   return 0;

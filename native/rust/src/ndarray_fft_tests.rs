@@ -330,7 +330,7 @@ fn frequency_bins_shifts_normalization_and_strided_input_match_contract() {
 }
 
 #[test]
-fn fft_accepts_admitted_precisions_and_promotes_to_numpy_fft_dtypes() {
+fn fft_accepts_admitted_precisions_and_promotes_to_reference_fft_dtypes() {
     unsafe {
         for input_dtype in [14, 11, 3] {
             let real = real_array_as(&[1.0, 2.0, 3.0, 4.0], &[4], input_dtype);
@@ -415,7 +415,7 @@ fn fft_rejects_empty_axes_bad_normalization_duplicate_axes_and_shapes() {
 }
 
 #[test]
-fn numpy_fft_direct_values_and_all_normalizations_match() {
+fn numeric_fft_direct_values_and_all_normalizations_match() {
     unsafe {
         let values = (0..30)
             .map(|index| Complex64::new((index as f64 * 0.37).sin(), (index as f64 * 0.19).cos()))
@@ -462,7 +462,7 @@ fn numpy_fft_direct_values_and_all_normalizations_match() {
 }
 
 #[test]
-fn numpy_fft_identity_covers_every_upstream_length() {
+fn numeric_fft_identity_covers_every_upstream_length() {
     unsafe {
         for length in 1..512usize {
             let real_values = (0..length)
@@ -508,7 +508,7 @@ fn numpy_fft_identity_covers_every_upstream_length() {
 }
 
 #[test]
-fn numpy_sized_transforms_zero_pad_truncate_and_preserve_norms() {
+fn numeric_sized_transforms_zero_pad_truncate_and_preserve_norms() {
     unsafe {
         let values = (0..30)
             .map(|index| (index as f64 * 0.127).sin())
@@ -626,7 +626,7 @@ fn numpy_sized_transforms_zero_pad_truncate_and_preserve_norms() {
 }
 
 #[test]
-fn numpy_fft_multidimensional_axes_and_norms_round_trip() {
+fn numeric_fft_multidimensional_axes_and_norms_round_trip() {
     unsafe {
         let shape = [2, 3, 4];
         let values = (0..24)
@@ -705,7 +705,7 @@ fn numpy_fft_multidimensional_axes_and_norms_round_trip() {
 }
 
 #[test]
-fn numpy_real_and_hermitian_norms_round_trip() {
+fn numeric_real_and_hermitian_norms_round_trip() {
     unsafe {
         let values = (0..30)
             .map(|index| (index as f64 * 0.31).cos())
@@ -746,7 +746,7 @@ fn numpy_real_and_hermitian_norms_round_trip() {
 }
 
 #[test]
-fn numpy_frequency_and_shift_helpers_cover_odd_even_axes_and_empty_dimensions() {
+fn numeric_frequency_and_shift_helpers_cover_odd_even_axes_and_empty_dimensions() {
     unsafe {
         for length in [9i64, 10] {
             let mut frequencies = std::ptr::null_mut();
@@ -804,7 +804,7 @@ fn numpy_frequency_and_shift_helpers_cover_odd_even_axes_and_empty_dimensions() 
 }
 
 #[test]
-fn numpy_irfftn_supports_a_real_axis_that_is_not_last() {
+fn numeric_irfftn_supports_a_real_axis_that_is_not_last() {
     unsafe {
         let shape = [2, 8, 4, 3];
         let values = (0..192)
@@ -830,7 +830,7 @@ fn numpy_irfftn_supports_a_real_axis_that_is_not_last() {
 }
 
 #[test]
-fn numpy_fft_calls_are_thread_safe_without_shared_planner_state() {
+fn numeric_fft_calls_are_thread_safe_without_shared_planner_state() {
     let workers = (0..16)
         .map(|worker| {
             std::thread::spawn(move || unsafe {
@@ -866,7 +866,7 @@ fn numpy_fft_calls_are_thread_safe_without_shared_planner_state() {
 }
 
 #[test]
-fn numpy_fft_layouts_match_for_all_admitted_precision_families() {
+fn numeric_fft_layouts_match_for_all_admitted_precision_families() {
     unsafe {
         let shape = [2, 3, 4];
         let transposed_shape = [3, 2, 4];

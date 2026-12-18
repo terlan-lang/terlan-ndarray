@@ -5,7 +5,7 @@ unsafe fn integer_values(array: Array) -> Vec<i64> {
 }
 
 #[test]
-fn triangle_indices_match_numpy_square_rectangular_offsets_and_empty_shapes() {
+fn triangle_indices_match_reference_square_rectangular_offsets_and_empty_shapes() {
     unsafe {
         let mut lower = std::ptr::null_mut();
         let mut lower_offset = std::ptr::null_mut();

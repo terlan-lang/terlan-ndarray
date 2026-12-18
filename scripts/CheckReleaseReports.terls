@@ -257,7 +257,7 @@ produce_reports(
                 repository,
                 environment,
             );
-        Ok(_receivers) <- run_command("python3", [child(repository, "scripts/PreferReceivers.py"), terlc, child(repository, "generated/src")], repository, environment);
+        Ok(_receivers) <- run_command(terlc, ["run", child(repository, "scripts/PreferReceivers.terls"), "--", terlc, child(repository, "generated/src")], repository, environment);
         Ok(_abi) <-
             run_terlan_script(
                 terlc,

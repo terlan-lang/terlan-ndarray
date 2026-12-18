@@ -115,7 +115,7 @@ unsafe fn truth_operand(values: &[i64], dtype_code: i32) -> Array {
 }
 
 #[test]
-fn bool_logical_bitwise_and_minmax_truth_tables_match_numpy() {
+fn bool_logical_bitwise_and_minmax_truth_tables_match_reference() {
     const LHS: [i64; 4] = [0, 0, 3, 2];
     const RHS: [i64; 4] = [0, 4, 0, 2];
     const OR: [i64; 4] = [0, 1, 1, 1];
@@ -159,7 +159,7 @@ fn bool_logical_bitwise_and_minmax_truth_tables_match_numpy() {
 }
 
 #[test]
-fn bool_logical_absolute_and_destination_operations_match_numpy() {
+fn bool_logical_absolute_and_destination_operations_match_reference() {
     unsafe {
         let true_base = owned_bool(&[1; 41], &[41]).unwrap();
         let false_base = owned_bool(&[0; 41], &[41]).unwrap();
@@ -431,7 +431,7 @@ fn assert_classification(dtype_code: i32, groups: usize, lanes: usize, offsets: 
 }
 
 #[test]
-fn float32_and_float64_boolean_comparisons_match_numpy_offset_fixtures() {
+fn float32_and_float64_boolean_comparisons_match_reference_offset_fixtures() {
     assert_comparisons(11, 32, 8, 4);
     assert_comparisons(3, 16, 4, 2);
     assert_classification(11, 32, 8, 4);

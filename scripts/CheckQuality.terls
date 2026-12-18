@@ -495,31 +495,38 @@ duplicate(values: List[String], seen: List[String]): Bool ->
 same_surface(left: List[String], right: List[String]): Bool ->
     left.length() == right.length() and all_references_exist(left, right).
 
-missing_extension_declarations(
-    names: List[String],
-    source: String,
-    output: List[String],
-): List[String] ->
-    case names {
-        [] -> output;
-        [name | rest] ->
-            if {
-                source.contains(String.concat(["pub ", name, "("])) -> missing_extension_declarations(rest, source, output);
-                true -> missing_extension_declarations(rest, source, [name | output])
+/**
+ * Count each public implementation once. Native declarations may share
+ * names with extension overloads but have no source body.
+ */
+implemented_names(headers: List[String], signature: Regex, names: List[String]): List[String] ->
+    case headers {
+        [] -> names;
+        [header | rest] ->
+            case signature.capture(header, 1) {
+                Some(name) -> implemented_names(rest, signature, [name | names]);
+                None -> implemented_names(rest, signature, names)
             }
     }.
 
-extension_declarations_exist(names: List[String], paths: List[String]): Bool ->
+extension_declarations_exist(
+    names: List[String],
+    paths: List[String],
+    signature: Regex,
+    scrubber: Regex,
+): Bool ->
     case paths {
         [] -> names == [];
         [path | rest] ->
-            case File.read_text(path) {
-                Err(_reason) -> false;
-                Ok(source) ->
-                    extension_declarations_exist(
-                        missing_extension_declarations(names, source, []),
-                        rest,
-                    )
+            if {
+                not path.ends_with(".terl") -> extension_declarations_exist(names, rest, signature, scrubber);
+                _ -> case File.read_text(path) {
+                    Err(_reason) -> false;
+                    Ok(source) ->
+                        let headers = signature.find_all(scrubber.replace(source, ""));
+                        let implemented = implemented_names(headers, signature, []);
+                        extension_declarations_exist(names.subtract(implemented), rest, signature, scrubber)
+                }
             }
     }.
 
@@ -573,7 +580,9 @@ check_coverage(): CoverageResult ->
         Ok(extension_functions) <- extension_items.keys();
         Some(extension_declarations) <- extension_declaration_names(extension_functions, extension_items);
         Some(expected) <- public_functions(manifest);
-        Ok(generated_paths) <- Directory.files_recursive_excluding("generated/src", [])
+        Ok(signature) <- Regex.compile("(?m)^pub (?:\\([^)]+\\) )?(\\w+)\\([^)]*\\): [^.\\n]+ ->");
+        Ok(scrubber) <- Regex.compile("(?s)/\\*.*?\\*/|//[^\\n]*|\"(?:\\\\.|[^\"\\\\])*\"");
+        Ok(generated_paths) <- Directory.files_recursive_excluding("generated/src", [".terlan"])
     } else {
         _ ->
             CoverageResult(
@@ -620,7 +629,7 @@ if {
         reason = "coverage surface differs from generated public API",
         public_functions = 0,
     );
-    not extension_declarations_exist(extension_declarations, generated_paths) -> CoverageResult(
+    not extension_declarations_exist(extension_declarations, generated_paths, signature, scrubber) -> CoverageResult(
         valid = false,
         reason = "Terlan extension surface differs from generated source",
         public_functions = 0,

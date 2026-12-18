@@ -1,7 +1,7 @@
 module ndarray.IntegerIndexTest.
 
 import ndarray.Array.{dispose, from_ints, from_ints_as, live_count, put_along_axis, shape, slice_axis, take_along_axis, to_ints}.
-import ndarray.Numpy.{TakeMode, take, take_into}.
+import ndarray.Numeric.{TakeMode, take, take_into}.
 
 @test
 pub signed_and_unsigned_index_dtypes_select_and_assign(): Bool ->

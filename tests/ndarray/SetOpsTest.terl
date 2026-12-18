@@ -1,7 +1,7 @@
 module ndarray.SetOpsTest.
 
 import ndarray.Array.{dispose, ediff1d_edges, from_ints, in1d, intersect, intersect_all, is_in, live_count, logical_not, set_difference, set_difference_unique, set_xor, shape, to_bools, to_ints, union, unique_all, unique_axis_all}.
-import ndarray.Numpy.{ediff1d}.
+import ndarray.Numeric.{ediff1d}.
 
 @test
 pub set_algebra_flattens_deduplicates_sorts_and_handles_empty_inputs(): Bool ->
@@ -74,7 +74,7 @@ pub unique_returns_values_first_indexes_inverse_and_counts(): Bool ->
 (dispose(counts); dispose(inverse); dispose(indexes); dispose(values); dispose(source); valid and live_count() == 0)).
 
 @test
-pub numpy_set_variants_preserve_indexes_order_flattening_and_typed_edges(): Bool ->
+pub numeric_set_variants_preserve_indexes_order_flattening_and_typed_edges(): Bool ->
     let left = from_ints([1, 2, 2, 3, 4, 3, 2], [1, 7]);
     let right = from_ints([1, 8, 4, 2, 2, 3, 2, 3], [2, 4]);
     when {

@@ -2,13 +2,13 @@ module ndarray.ShapeTest.
 
 import ndarray.Array.{choose, compress, compress_flat, dispose, dtype_code, expand_dims, flip, from_bools, from_floats, from_ints, from_ints_as, live_count, put_along_axis, repeat_counts, repeat_flat, resize, resize_in_place, select_where, set_int, shape, slice_axis, strides, take_along_axis, take_mode, to_bools, to_floats, to_floats_cast, to_ints}.
 import ndarray.Indexing.{compress_flat_into, compress_into}.
-import ndarray.Numpy.{column_stack, dsplit, dstack, hsplit, hstack, meshgrid, putmask, vsplit, vstack}.
+import ndarray.Numeric.{column_stack, dsplit, dstack, hsplit, hstack, meshgrid, putmask, vsplit, vstack}.
 import ndarray.Shape.{atleast_1d, atleast_2d, atleast_3d, concatenate_flat, concatenate_flat_into, concatenate_flat_with_dtype, concatenate_into, concatenate_with_dtype, flip_all, fliplr, flipud, rot90}.
 
-import ndarray.Numpy.{MeshIndexing}.
+import ndarray.Numeric.{MeshIndexing}.
 
 @test
-pub rank_adaptation_preserves_values_and_numpy_axis_placement(): Bool ->
+pub rank_adaptation_preserves_values_and_numeric_axis_placement(): Bool ->
     let scalar = from_ints([7], []);
     let vector = from_ints([1, 2], [2]);
     let matrix = from_ints([1, 2, 3, 4], [2, 2]);
@@ -40,7 +40,7 @@ pub rank_adaptation_preserves_values_and_numpy_axis_placement(): Bool ->
     valid and live_count() == 0.
 
 @test
-pub stacking_and_designated_splits_follow_numpy_rank_rules(): Bool ->
+pub stacking_and_designated_splits_follow_reference_rank_rules(): Bool ->
     let scalar_a = from_ints([1], []);
     let scalar_b = from_ints([2], []);
     let vector_a = from_ints([1, 2], [2]);
@@ -113,7 +113,7 @@ pub matrix_axis_flips_are_shared_negative_stride_views(): Bool ->
     (dispose(up_down); dispose(left_right); dispose(source); initial and shared and live_count() == 0).
 
 @test
-pub flips_and_rotations_cover_numpy_axis_semantics(): Bool ->
+pub flips_and_rotations_cover_reference_axis_semantics(): Bool ->
     let source = from_ints([0, 1, 2, 3, 4, 5, 6, 7], [2, 2, 2]);
     let unchanged = flip(source, []);
     let all_axes = flip_all(source);
@@ -161,7 +161,7 @@ pub mutating_resize_preserves_prefix_and_zero_initializes_growth(): Bool ->
     (resize_in_place(array, []); let scalar = shape(array) == [] and to_ints(array) == [1]; (dispose(array); grown and scalar and live_count() == 0)).
 
 @test
-pub meshgrid_preserves_numpy_indexing_sparse_copy_and_empty_semantics(): Bool ->
+pub meshgrid_preserves_reference_indexing_sparse_copy_and_empty_semantics(): Bool ->
     let x = from_ints([1, 2], [2]);
     let y = from_ints([10, 20, 30], [3]);
     let z = from_ints([5, 6], [2]);
@@ -251,7 +251,7 @@ pub shape_overloads_and_along_axis_broadcasting_are_public(): Bool ->
     (dispose(replacement); dispose(target); dispose(selected); dispose(expanded_many); dispose(expanded_once); dispose(indices); dispose(source); valid and live_count() == 0).
 
 @test
-pub repeat_counts_preserve_numpy_axis_and_flatten_order(): Bool ->
+pub repeat_counts_preserve_reference_axis_and_flatten_order(): Bool ->
     let source = from_ints([1, 2, 3, 4, 5, 6], [2, 3]);
     let rows = repeat_counts(source, [2, 1], 0);
     let columns = repeat_counts(source, [1, 3, 2], 1);
@@ -298,7 +298,7 @@ pub concatenate_supports_flatten_dtype_and_exact_output_paths(): Bool ->
     (dispose(row_destination); dispose(flat_destination); dispose(joined); dispose(rows); dispose(converted); dispose(flat); dispose(vector); dispose(matrix); valid and live_count() == 0).
 
 @test
-pub take_modes_and_compress_truncation_match_numpy(): Bool ->
+pub take_modes_and_compress_truncation_match_reference(): Bool ->
     let source = from_ints([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [2, 5]);
     let wrapped = take_mode(source, [-1, 2], 0, 1);
     let clipped = take_mode(source, [-1, 2], 0, 2);

@@ -105,7 +105,7 @@ static void test_noncontiguous_nan_and_stable_ties(void) {
   assert(terlan_ndarray_v1_delete(array) == TERLAN_NDARRAY_OK);
 }
 
-static void test_complex_nan_order_matches_numpy(void) {
+static void test_complex_nan_order_matches_reference(void) {
   const double real[] = {NAN, NAN, NAN, 1.0, 0.0, 1.0, 1.0, 0.0, 0.0};
   const double imag[] = {NAN, 1.0, 0.0, NAN, NAN, 1.0, 0.0, 1.0, 0.0};
   const double expected_real[] = {0.0, 0.0, 0.0, 1.0, 1.0,
@@ -195,7 +195,7 @@ static void test_sort_all_admitted_scalar_dtypes(void) {
   }
 }
 
-static void test_argsort_complex_is_stable_and_uses_numpy_nan_order(void) {
+static void test_argsort_complex_is_stable_and_uses_numeric_nan_order(void) {
   const double real[] = {1.0, 0.0, 1.0, 0.0, NAN, NAN, NAN, 1.0, 0.0};
   const double imag[] = {1.0, 0.0, 0.0, 1.0, 1.0, NAN, 0.0, NAN, NAN};
   const int64_t expected[] = {1, 3, 8, 2, 0, 7, 6, 4, 5};
@@ -550,7 +550,7 @@ static void test_sorter_search_lexsort_and_unstable_modes(void) {
   assert(terlan_ndarray_v1_delete(unsorted) == 0);
 }
 
-static void test_numpy_lexsort_all_admitted_numeric_dtypes(void) {
+static void test_numeric_lexsort_all_admitted_numeric_dtypes(void) {
   const int32_t dtypes[] = {
       TERLAN_NDARRAY_DTYPE_UINT8,   TERLAN_NDARRAY_DTYPE_UINT16,
       TERLAN_NDARRAY_DTYPE_UINT32,  TERLAN_NDARRAY_DTYPE_UINT64,
@@ -576,7 +576,7 @@ static void test_numpy_lexsort_all_admitted_numeric_dtypes(void) {
   }
 }
 
-static void test_numpy_lexsort_normalizes_axes_and_rejects_invalid_axes(void) {
+static void test_numeric_lexsort_normalizes_axes_and_rejects_invalid_axes(void) {
   const int64_t keys[] = {1, 2, 1, 3, 1, 2, 0, 0, 0, 1, 0, 1};
   TerlanNdArrayHandle array = NULL;
   TerlanNdArrayHandle output = NULL;
@@ -605,7 +605,7 @@ static void test_numpy_lexsort_normalizes_axes_and_rejects_invalid_axes(void) {
   assert(terlan_ndarray_v1_live_count() == 0);
 }
 
-static void test_numpy_lexsort_empty_strided_and_buffer_bounds(void) {
+static void test_numeric_lexsort_empty_strided_and_buffer_bounds(void) {
   int64_t equal_keys[200];
   int64_t stable_indices[100];
   TerlanNdArrayHandle empty = NULL;
@@ -747,21 +747,21 @@ static void test_empty_ordering_preserves_shape(void) {
   assert(terlan_ndarray_v1_delete(array) == 0);
 }
 
-static void test_numpy_partition_method_contract(void) {
-  test_complex_nan_order_matches_numpy();
+static void test_numeric_partition_method_contract(void) {
+  test_complex_nan_order_matches_reference();
   test_partition_and_argpartition_satisfy_kth_contract();
   test_partition_multiple_kths_flattening_and_mutation();
   test_partition_empty_axes_and_invalid_kths();
   test_partition_fuzz_and_axis_contracts();
 }
 
-static void test_numpy_searchsorted_method_contract(void) {
+static void test_numeric_searchsorted_method_contract(void) {
   test_searchsorted_left_right_and_nan_order();
   test_searchsorted_all_admitted_scalar_dtypes();
   test_sorter_search_lexsort_and_unstable_modes();
-  test_numpy_lexsort_all_admitted_numeric_dtypes();
-  test_numpy_lexsort_normalizes_axes_and_rejects_invalid_axes();
-  test_numpy_lexsort_empty_strided_and_buffer_bounds();
+  test_numeric_lexsort_all_admitted_numeric_dtypes();
+  test_numeric_lexsort_normalizes_axes_and_rejects_invalid_axes();
+  test_numeric_lexsort_empty_strided_and_buffer_bounds();
   test_searchsorted_strided_sorters_and_bad_permutations();
 }
 
@@ -769,10 +769,10 @@ int main(void) {
   test_sort_and_argsort_each_axis();
   test_noncontiguous_nan_and_stable_ties();
   test_sort_all_admitted_scalar_dtypes();
-  test_argsort_complex_is_stable_and_uses_numpy_nan_order();
-  test_numpy_searchsorted_method_contract();
+  test_argsort_complex_is_stable_and_uses_numeric_nan_order();
+  test_numeric_searchsorted_method_contract();
   test_ordering_rejects_invalid_inputs();
-  test_numpy_partition_method_contract();
+  test_numeric_partition_method_contract();
   test_empty_ordering_preserves_shape();
   return 0;
 }

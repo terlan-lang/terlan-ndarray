@@ -33,7 +33,7 @@ static void expect_ints(TerlanNdArrayHandle array, const int64_t *expected,
   terlan_ndarray_v1_delete_int_values(values);
 }
 
-static void test_numpy_resize_repeats_zero_shapes_and_dtype(void) {
+static void test_numeric_resize_repeats_zero_shapes_and_dtype(void) {
   const int64_t matrix_values[] = {1, 2, 3, 4};
   TerlanNdArrayHandle matrix =
       ints(matrix_values, 4, (const int64_t[]){2, 2}, 2);
@@ -262,7 +262,7 @@ static void test_choose_into_stages_overlap_and_rejects_invalid_outputs(void) {
 }
 
 int main(void) {
-  test_numpy_resize_repeats_zero_shapes_and_dtype();
+  test_numeric_resize_repeats_zero_shapes_and_dtype();
   test_choose_fill_and_resize_preserve_broadcast_and_dtype();
   test_choose_promotes_all_admitted_mixed_scalar_dtypes();
   test_completion_rejections_leave_no_partial_output();

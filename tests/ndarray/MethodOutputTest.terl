@@ -33,7 +33,7 @@ pub inner_and_vdot_preserve_rank_and_complex_conjugation(): Bool ->
     valid and live_count() == 0.
 
 @test
-pub masked_truth_and_choose_outputs_match_numpy(): Bool ->
+pub masked_truth_and_choose_outputs_match_reference(): Bool ->
     let values = from_bools([true, false, true, false, false, false, true, true, true], [3, 3]);
     let lower = from_bools([false, false, true], [3, 1]);
     let middle = from_bools([false, true, false], [3, 1]);
@@ -51,7 +51,7 @@ pub masked_truth_and_choose_outputs_match_numpy(): Bool ->
     (dispose(destination); dispose(high); dispose(low); dispose(indexes); dispose(selected_any); dispose(selected_all); dispose(middle); dispose(lower); dispose(values); valid and live_count() == 0).
 
 @test
-pub rounded_complex_and_linear_algebra_outputs_match_numpy(): Bool ->
+pub rounded_complex_and_linear_algebra_outputs_match_reference(): Bool ->
     let decimals = from_floats([12.15, 15.51], [2]);
     let rounded = round_decimals(decimals, 1);
     let rounded_destination = from_floats([0.0, 0.0], [2]);

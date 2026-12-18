@@ -2,7 +2,7 @@ module ndarray.NanReductionTest.
 
 import ndarray.Array.{concatenate, dispose, dtype_code, from_floats, from_ints, is_nan, live_count, reshape, shape, to_bools, to_floats, to_floats_cast}.
 import ndarray.Creation.{linspace_steps}.
-import ndarray.Numpy.{nanargmax_axes, nanargmin_axes, nancumprod, nancumprod_as, nancumprod_flat, nancumprod_flat_into, nancumprod_into, nancumsum, nancumsum_as, nancumsum_flat, nancumsum_flat_into, nancumsum_into, nanmax, nanmax_into, nanmean, nanmean_as, nanmean_into, nanmin, nanmin_into, nanprod, nanprod_as, nanprod_into, nanstd, nanstd_as, nanstd_into, nansum, nansum_as, nansum_into, nanvar, nanvar_as, nanvar_into}.
+import ndarray.Numeric.{nanargmax_axes, nanargmin_axes, nancumprod, nancumprod_as, nancumprod_flat, nancumprod_flat_into, nancumprod_into, nancumsum, nancumsum_as, nancumsum_flat, nancumsum_flat_into, nancumsum_into, nanmax, nanmax_into, nanmean, nanmean_as, nanmean_into, nanmin, nanmin_into, nanprod, nanprod_as, nanprod_into, nanstd, nanstd_as, nanstd_into, nansum, nansum_as, nansum_into, nanvar, nanvar_as, nanvar_into}.
 
 @test
 pub nan_reductions_cover_axes_dtypes_outputs_and_all_nan_values(): Bool ->

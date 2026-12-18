@@ -82,7 +82,7 @@ fn float32_transcendentals_preserve_dtype_and_strided_values() {
 
 /// Covers scalar transcendental values, boundaries, and precision-sensitive identities.
 #[test]
-fn scalar_transcendental_families_match_numpy_special_values() {
+fn scalar_transcendental_families_match_reference_special_values() {
     unsafe {
         let cubes = owned_real(
             &[
@@ -350,7 +350,7 @@ fn arctan2_hypot_and_logaddexp_cover_ieee_quadrants() {
 
 /// Covers power, floor-division, and remainder ordering across signed values.
 #[test]
-fn power_division_and_remainder_match_numpy_numeric_rules() {
+fn power_division_and_remainder_match_reference_math_rules() {
     unsafe {
         let bases = owned_int(&[-3, -2, -1, 0, 1, 2, 3], &[7]).unwrap();
         let exponents = owned_int(&[0, 1, 2, 3, 4, 5, 6], &[7]).unwrap();
@@ -377,7 +377,7 @@ fn power_division_and_remainder_match_numpy_numeric_rules() {
 
 /// Covers floating classification, signs, extrema, and adjacent-value operations.
 #[test]
-fn classification_extrema_and_adjacent_values_match_numpy() {
+fn classification_extrema_and_adjacent_values_match_reference() {
     unsafe {
         let source = owned_real(
             &[
@@ -485,7 +485,7 @@ fn classification_extrema_and_adjacent_values_match_numpy() {
 
 /// Covers Rust-owned numerical completion kernels used by the public NumPy module.
 #[test]
-fn heaviside_ldexp_and_frexp_match_numpy_boundaries() {
+fn heaviside_ldexp_and_frexp_match_reference_boundaries() {
     unsafe {
         let values = owned_real(
             &[
@@ -505,7 +505,7 @@ fn heaviside_ldexp_and_frexp_match_numpy_boundaries() {
         let zero = owned_real(&[0.5], &[], 3).unwrap();
         let mut heaviside = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_numeric_extension::terlan_ndarray_v1_heaviside(
+            super::numeric_math_extension::terlan_ndarray_v1_heaviside(
                 values,
                 zero,
                 &mut heaviside
@@ -522,7 +522,7 @@ fn heaviside_ldexp_and_frexp_match_numpy_boundaries() {
         let exponents = owned_int(&[3, 2, 1, 0, -1, -2, -3], &[7]).unwrap();
         let mut expanded = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_numeric_extension::terlan_ndarray_v1_ldexp(
+            super::numeric_math_extension::terlan_ndarray_v1_ldexp(
                 mantissas,
                 exponents,
                 &mut expanded
@@ -606,7 +606,7 @@ fn complex_power_and_division_preserve_components() {
 
 /// Covers IEEE special values across the admitted real unary loops.
 #[test]
-fn special_float_unary_operations_match_numpy_classification_and_signs() {
+fn special_float_unary_operations_match_reference_classification_and_signs() {
     unsafe {
         for dtype_code in [14, 11, 3] {
             let input = owned_real(
@@ -775,7 +775,7 @@ fn float_power_promotes_real_and_complex_inputs_to_wide_results() {
         for input in [bools, int8, float16, float32, float64] {
             let mut output = std::ptr::null_mut();
             assert_eq!(
-                super::numpy_numeric_extension::terlan_ndarray_v1_float_power(
+                super::numeric_math_extension::terlan_ndarray_v1_float_power(
                     input,
                     exponent,
                     &mut output,
@@ -788,7 +788,7 @@ fn float_power_promotes_real_and_complex_inputs_to_wide_results() {
         for input in [complex64, complex128] {
             let mut output = std::ptr::null_mut();
             assert_eq!(
-                super::numpy_numeric_extension::terlan_ndarray_v1_float_power(
+                super::numeric_math_extension::terlan_ndarray_v1_float_power(
                     input,
                     exponent,
                     &mut output,
@@ -811,7 +811,7 @@ fn float_power_promotes_real_and_complex_inputs_to_wide_results() {
 
 /// Covers stable complex `expm1`, NaN comparisons, and finite ordering.
 #[test]
-fn complex_expm1_comparisons_and_nan_extrema_match_numpy() {
+fn complex_expm1_comparisons_and_nan_extrema_match_reference() {
     unsafe {
         let tiny = owned_complex(
             &[Complex64::new(1.0e-12, 0.0), Complex64::new(0.0, 1.0e-12)],
@@ -901,7 +901,7 @@ fn ldexp_gcd_and_lcm_handle_machine_integer_boundaries() {
         let exponents = owned_int(&[i64::MAX, i64::MIN, i64::MAX, i64::MIN], &[4]).unwrap();
         let mut expanded = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_numeric_extension::terlan_ndarray_v1_ldexp(
+            super::numeric_math_extension::terlan_ndarray_v1_ldexp(
                 values,
                 exponents,
                 &mut expanded,

@@ -1,13 +1,13 @@
 use super::*;
 
 pub(super) fn accepts_chunk_37(operation: &str) -> bool {
-    matches!(operation, "ndarray.numpy.array_equal_nan" | "ndarray.numpy.array_equiv" | "ndarray.numpy.asarray_chkfinite" | "ndarray.numpy.asarray_chkfinite_as" | "ndarray.numpy.asfarray" | "ndarray.numpy.difference_prepend" | "ndarray.numpy.difference_append" | "ndarray.numpy.difference_surround" | "ndarray.numpy.gradient_edge" | "ndarray.numpy.gradient_coordinates" | "ndarray.numpy.gradient_all" | "ndarray.numpy.gradient_uniform_axes" | "ndarray.numpy.gradient_axes" | "ndarray.numpy.unwrap_discontinuity" | "ndarray.numpy.unwrap_integer_period" | "ndarray.numpy.interpolate_default")
+    matches!(operation, "ndarray.numeric.array_equal_nan" | "ndarray.numeric.array_equiv" | "ndarray.numeric.asarray_chkfinite" | "ndarray.numeric.asarray_chkfinite_as" | "ndarray.numeric.asfarray" | "ndarray.numeric.difference_prepend" | "ndarray.numeric.difference_append" | "ndarray.numeric.difference_surround" | "ndarray.numeric.gradient_edge" | "ndarray.numeric.gradient_coordinates" | "ndarray.numeric.gradient_all" | "ndarray.numeric.gradient_uniform_axes" | "ndarray.numeric.gradient_axes" | "ndarray.numeric.unwrap_discontinuity" | "ndarray.numeric.unwrap_integer_period" | "ndarray.numeric.interpolate_default")
 }
 
 impl Worker {
     pub(super) fn execute_chunk_37(&mut self, request: Request) -> String {
         match request.operation.as_str() {
-            "ndarray.numpy.array_equal_nan" => {
+            "ndarray.numeric.array_equal_nan" => {
                 let [Arg::Handle(lhs), Arg::Handle(rhs)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "array_equal_nan expects its declared arguments");
                 };
@@ -21,7 +21,7 @@ impl Worker {
                 };
                 match value_lhs.array_equal_nan(value_rhs) { Ok(value) => format!("ok_bool {value}"), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.array_equiv" => {
+            "ndarray.numeric.array_equiv" => {
                 let [Arg::Handle(lhs), Arg::Handle(rhs)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "array_equiv expects its declared arguments");
                 };
@@ -35,7 +35,7 @@ impl Worker {
                 };
                 match value_lhs.array_equiv(value_rhs) { Ok(value) => format!("ok_bool {value}"), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.asarray_chkfinite" => {
+            "ndarray.numeric.asarray_chkfinite" => {
                 let [Arg::Handle(array)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "asarray_chkfinite expects its declared arguments");
                 };
@@ -53,7 +53,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.asarray_chkfinite_as" => {
+            "ndarray.numeric.asarray_chkfinite_as" => {
                 let [Arg::Handle(array), Arg::Int(requested_dtype), Arg::Int(order)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "asarray_chkfinite expects its declared arguments");
                 };
@@ -71,7 +71,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.asfarray" => {
+            "ndarray.numeric.asfarray" => {
                 let [Arg::Handle(array)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "asfarray expects its declared arguments");
                 };
@@ -89,7 +89,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.difference_prepend" => {
+            "ndarray.numeric.difference_prepend" => {
                 let [Arg::Handle(array), Arg::Handle(prepend), Arg::Int(order), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "difference_prepend expects its declared arguments");
                 };
@@ -111,7 +111,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.difference_append" => {
+            "ndarray.numeric.difference_append" => {
                 let [Arg::Handle(array), Arg::Handle(append), Arg::Int(order), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "difference_append expects its declared arguments");
                 };
@@ -133,7 +133,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.difference_surround" => {
+            "ndarray.numeric.difference_surround" => {
                 let [Arg::Handle(array), Arg::Handle(prepend), Arg::Handle(append), Arg::Int(order), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "difference_surround expects its declared arguments");
                 };
@@ -159,7 +159,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.gradient_edge" => {
+            "ndarray.numeric.gradient_edge" => {
                 let [Arg::Handle(array), Arg::Float(spacing), Arg::Int(axis), Arg::Int(edge_order)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "gradient_edge expects its declared arguments");
                 };
@@ -177,7 +177,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.gradient_coordinates" => {
+            "ndarray.numeric.gradient_coordinates" => {
                 let [Arg::Handle(array), Arg::Handle(coordinates), Arg::Int(axis), Arg::Int(edge_order)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "gradient_coordinates expects its declared arguments");
                 };
@@ -199,7 +199,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.gradient_all" => {
+            "ndarray.numeric.gradient_all" => {
                 let [Arg::Handle(array), Arg::Float(spacing), Arg::Int(edge_order)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "gradient_all expects its declared arguments");
                 };
@@ -221,7 +221,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.gradient_uniform_axes" => {
+            "ndarray.numeric.gradient_uniform_axes" => {
                 let [Arg::Handle(array), spacings @ (Arg::Floats(_) | Arg::EmptyList), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Int(edge_order)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "gradient_uniform_axes expects its declared arguments");
                 };
@@ -243,7 +243,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.gradient_axes" => {
+            "ndarray.numeric.gradient_axes" => {
                 let [Arg::Handle(array), spacings @ (Arg::Handles(_) | Arg::EmptyList), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Int(edge_order)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "gradient_axes expects its declared arguments");
                 };
@@ -276,7 +276,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.unwrap_discontinuity" => {
+            "ndarray.numeric.unwrap_discontinuity" => {
                 let [Arg::Handle(array), Arg::Float(period), Arg::Float(discontinuity), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "unwrap_discontinuity expects its declared arguments");
                 };
@@ -294,7 +294,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.unwrap_integer_period" => {
+            "ndarray.numeric.unwrap_integer_period" => {
                 let [Arg::Handle(array), Arg::Int(period), Arg::Int(discontinuity), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "unwrap_integer_period expects its declared arguments");
                 };
@@ -312,7 +312,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.interpolate_default" => {
+            "ndarray.numeric.interpolate_default" => {
                 let [Arg::Handle(values), Arg::Handle(coordinates), Arg::Handle(samples)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "interpolate_default expects its declared arguments");
                 };

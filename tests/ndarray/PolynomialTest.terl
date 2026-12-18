@@ -1,11 +1,11 @@
 module ndarray.PolynomialTest.
 
 import ndarray.Array.{dispose, from_floats, from_ints, live_count, shape}.
-import ndarray.Numpy.{allclose}.
+import ndarray.Numeric.{allclose}.
 import ndarray.Polynomial.{polyder_axis, polyfit_covariance, polyfit_degrees, polyfit_weighted_degrees, polyint_axis, polyvalfromroots_tensor}.
 
 @test
-pub tensor_calculus_matches_numpy_axis_bound_and_scaling_semantics(): Bool ->
+pub tensor_calculus_matches_reference_axis_bound_and_scaling_semantics(): Bool ->
     let coefficients = from_floats([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0], [3, 4]);
     let derivative = polyder_axis(coefficients, 1, 0.5, -1);
     let expected_derivative = from_floats([1.0, 3.0, 6.0, 3.0, 7.0, 12.0, 5.0, 11.0, 18.0], [3, 3]);
@@ -77,7 +77,7 @@ pub selected_degree_fitting_supports_matrix_values_and_weights(): Bool ->
     valid and live_count() == 0.
 
 @test
-pub covariance_fitting_returns_numpy_scaled_estimates(): Bool ->
+pub covariance_fitting_returns_numeric_scaled_estimates(): Bool ->
     let coordinates = from_floats([0.0, 1.0 / 3.0, 2.0 / 3.0, 1.0, 4.0 / 3.0, 5.0 / 3.0, 2.0], [7]);
     let observations = from_floats([2.0, 1.0, 14.0 / 3.0, 5.0, 10.0, 35.0 / 3.0, 18.0], [7]);
     when {

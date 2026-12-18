@@ -1,10 +1,10 @@
 module ndarray.ConversionTest.
 
 import ndarray.Array.{ArrayOrder, CastingRule, astype_with, copy_with_order, dispose, from_bools, from_complex, from_floats, from_floats_as, from_ints_as, is_c_contiguous, is_fortran_contiguous, item_bool, item_int, live_count, positive, shape, strides, to_floats_cast, to_ints_cast, transpose, zeros}.
-import ndarray.Numpy.{copyto, copyto_where, copyto_with_casting, shares_memory}.
+import ndarray.Numeric.{copyto, copyto_where, copyto_with_casting, shares_memory}.
 
 @test
-pub astype_and_copy_preserve_numpy_order_and_ownership_semantics(): Bool ->
+pub astype_and_copy_preserve_reference_order_and_ownership_semantics(): Bool ->
     let source = from_floats_as([0.0, 1.0, 2.0, 3.0, 4.0, 5.0], [2, 3], 11);
     let transposed = transpose(source, 0, 1);
     let converted = astype_with(transposed, 6, ArrayOrder.KEEP, true, CastingRule.UNSAFE);

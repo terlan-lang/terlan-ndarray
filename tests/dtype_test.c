@@ -99,7 +99,7 @@ static void test_complex_components_and_checked_casts(void) {
   assert(terlan_ndarray_v1_live_count() == 0);
 }
 
-static void test_promotion_table_matches_numpy_array_dtypes(void) {
+static void test_promotion_table_matches_reference_array_dtypes(void) {
   static const int32_t expected[14][14] = {
       {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14},
       {2, 2, 3, 2, 2, 2, 2, 2, 2, 3, 3, 13, 13, 3},
@@ -155,7 +155,7 @@ static void test_invalid_and_overflowing_casts_fail_without_outputs(void) {
 int main(void) {
   test_every_real_dtype_constructs_and_casts();
   test_complex_components_and_checked_casts();
-  test_promotion_table_matches_numpy_array_dtypes();
+  test_promotion_table_matches_reference_array_dtypes();
   test_invalid_and_overflowing_casts_fail_without_outputs();
   return 0;
 }

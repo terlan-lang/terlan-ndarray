@@ -1,13 +1,13 @@
 use super::*;
 
 pub(super) fn accepts_chunk_45(operation: &str) -> bool {
-    matches!(operation, "ndarray.numpy.hstack" | "ndarray.numpy.insert" | "ndarray.numpy.insert_indexes" | "ndarray.numpy.insert_scalar_axis" | "ndarray.numpy.insert_indexes_axis" | "ndarray.numpy.ix_" | "ndarray.numpy.may_share_memory" | "ndarray.numpy.may_share_memory_with_work" | "ndarray.numpy.internal_overlap" | "ndarray.numpy.meshgrid_native" | "ndarray.numpy.msort" | "ndarray.numpy.pad" | "ndarray.numpy.place" | "ndarray.numpy.putmask" | "ndarray.numpy.ravel_multi_index_native" | "ndarray.numpy.row_stack")
+    matches!(operation, "ndarray.numeric.hstack" | "ndarray.numeric.insert" | "ndarray.numeric.insert_indexes" | "ndarray.numeric.insert_scalar_axis" | "ndarray.numeric.insert_indexes_axis" | "ndarray.numeric.ix_" | "ndarray.numeric.may_share_memory" | "ndarray.numeric.may_share_memory_with_work" | "ndarray.numeric.internal_overlap" | "ndarray.numeric.meshgrid_native" | "ndarray.numeric.msort" | "ndarray.numeric.pad" | "ndarray.numeric.place" | "ndarray.numeric.putmask" | "ndarray.numeric.ravel_multi_index_native" | "ndarray.numeric.row_stack")
 }
 
 impl Worker {
     pub(super) fn execute_chunk_45(&mut self, request: Request) -> String {
         match request.operation.as_str() {
-            "ndarray.numpy.hstack" => {
+            "ndarray.numeric.hstack" => {
                 let [arrays @ (Arg::Handles(_) | Arg::EmptyList)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "hstack expects its declared arguments");
                 };
@@ -32,7 +32,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.insert" => {
+            "ndarray.numeric.insert" => {
                 let [Arg::Handle(array), Arg::Int(index), Arg::Handle(values)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "insert expects its declared arguments");
                 };
@@ -54,7 +54,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.insert_indexes" => {
+            "ndarray.numeric.insert_indexes" => {
                 let [Arg::Handle(array), indexes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Handle(values)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "insert expects its declared arguments");
                 };
@@ -76,7 +76,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.insert_scalar_axis" => {
+            "ndarray.numeric.insert_scalar_axis" => {
                 let [Arg::Handle(array), Arg::Int(index), Arg::Handle(values), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "insert expects its declared arguments");
                 };
@@ -98,7 +98,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.insert_indexes_axis" => {
+            "ndarray.numeric.insert_indexes_axis" => {
                 let [Arg::Handle(array), indexes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Handle(values), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "insert expects its declared arguments");
                 };
@@ -120,7 +120,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.ix_" => {
+            "ndarray.numeric.ix_" => {
                 let [Arg::Handle(first), remaining @ (Arg::Handles(_) | Arg::EmptyList)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "ix_ expects its declared arguments");
                 };
@@ -153,7 +153,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.may_share_memory" => {
+            "ndarray.numeric.may_share_memory" => {
                 let [Arg::Handle(lhs), Arg::Handle(rhs)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "may_share_memory expects its declared arguments");
                 };
@@ -167,7 +167,7 @@ impl Worker {
                 };
                 match value_lhs.may_share_memory(value_rhs) { Ok(value) => format!("ok_bool {value}"), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.may_share_memory_with_work" => {
+            "ndarray.numeric.may_share_memory_with_work" => {
                 let [Arg::Handle(lhs), Arg::Handle(rhs), Arg::Int(max_work)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "may_share_memory_with_work expects its declared arguments");
                 };
@@ -181,7 +181,7 @@ impl Worker {
                 };
                 match value_lhs.may_share_memory_with_work(value_rhs, *max_work) { Ok(value) => format!("ok_bool {value}"), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.internal_overlap" => {
+            "ndarray.numeric.internal_overlap" => {
                 let [Arg::Handle(array)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "internal_overlap expects its declared arguments");
                 };
@@ -191,7 +191,7 @@ impl Worker {
                 };
                 match value_array.internal_overlap() { Ok(value) => format!("ok_bool {value}"), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.meshgrid_native" => {
+            "ndarray.numeric.meshgrid_native" => {
                 let [Arg::Handle(first), remaining @ (Arg::Handles(_) | Arg::EmptyList), Arg::Int(indexing), Arg::Bool(sparse), Arg::Bool(copy)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "meshgrid_native expects its declared arguments");
                 };
@@ -224,7 +224,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.msort" => {
+            "ndarray.numeric.msort" => {
                 let [Arg::Handle(array)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "msort expects its declared arguments");
                 };
@@ -242,7 +242,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.pad" => {
+            "ndarray.numeric.pad" => {
                 let [Arg::Handle(array), leading @ (Arg::Ints(_) | Arg::EmptyList), trailing @ (Arg::Ints(_) | Arg::EmptyList), Arg::Float(value)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "pad expects its declared arguments");
                 };
@@ -260,7 +260,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.place" => {
+            "ndarray.numeric.place" => {
                 let [Arg::Handle(array), Arg::Handle(mask), Arg::Handle(values)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "place expects its declared arguments");
                 };
@@ -297,7 +297,7 @@ impl Worker {
                 };
                 match value_array.place(value_mask, value_values) { Ok(()) => "ok_unit".to_string(), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.putmask" => {
+            "ndarray.numeric.putmask" => {
                 let [Arg::Handle(array), Arg::Handle(mask), Arg::Handle(values)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "putmask expects its declared arguments");
                 };
@@ -334,7 +334,7 @@ impl Worker {
                 };
                 match value_array.putmask(value_mask, value_values) { Ok(()) => "ok_unit".to_string(), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.ravel_multi_index_native" => {
+            "ndarray.numeric.ravel_multi_index_native" => {
                 let [Arg::Handle(coordinates), dimensions @ (Arg::Ints(_) | Arg::EmptyList), modes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Int(order)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "ravel_multi_index_native expects its declared arguments");
                 };
@@ -352,7 +352,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.row_stack" => {
+            "ndarray.numeric.row_stack" => {
                 let [arrays @ (Arg::Handles(_) | Arg::EmptyList)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "row_stack expects its declared arguments");
                 };

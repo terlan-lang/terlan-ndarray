@@ -121,8 +121,8 @@ pub fn bartlett(length: i64) -> Result<Array, CAbiError> {
     let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
     // SAFETY: generated arguments follow the reviewed ownership metadata.
     let status = unsafe { ffi::terlan_ndarray_v1_bartlett(length, &mut raw) };
-    check_status("ndarray.numpy.bartlett", status, 0)?;
-    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.bartlett", status: -1 })?;
+    check_status("ndarray.numeric.bartlett", status, 0)?;
+    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.bartlett", status: -1 })?;
     Ok(Array { raw })
 }
 
@@ -131,8 +131,8 @@ pub fn blackman(length: i64) -> Result<Array, CAbiError> {
     let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
     // SAFETY: generated arguments follow the reviewed ownership metadata.
     let status = unsafe { ffi::terlan_ndarray_v1_blackman(length, &mut raw) };
-    check_status("ndarray.numpy.blackman", status, 0)?;
-    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.blackman", status: -1 })?;
+    check_status("ndarray.numeric.blackman", status, 0)?;
+    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.blackman", status: -1 })?;
     Ok(Array { raw })
 }
 
@@ -141,8 +141,8 @@ pub fn hamming(length: i64) -> Result<Array, CAbiError> {
     let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
     // SAFETY: generated arguments follow the reviewed ownership metadata.
     let status = unsafe { ffi::terlan_ndarray_v1_hamming(length, &mut raw) };
-    check_status("ndarray.numpy.hamming", status, 0)?;
-    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.hamming", status: -1 })?;
+    check_status("ndarray.numeric.hamming", status, 0)?;
+    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.hamming", status: -1 })?;
     Ok(Array { raw })
 }
 
@@ -151,8 +151,8 @@ pub fn hanning(length: i64) -> Result<Array, CAbiError> {
     let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
     // SAFETY: generated arguments follow the reviewed ownership metadata.
     let status = unsafe { ffi::terlan_ndarray_v1_hanning(length, &mut raw) };
-    check_status("ndarray.numpy.hanning", status, 0)?;
-    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.hanning", status: -1 })?;
+    check_status("ndarray.numeric.hanning", status, 0)?;
+    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.hanning", status: -1 })?;
     Ok(Array { raw })
 }
 
@@ -161,94 +161,94 @@ pub fn kaiser(length: i64, beta: f64) -> Result<Array, CAbiError> {
     let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
     // SAFETY: generated arguments follow the reviewed ownership metadata.
     let status = unsafe { ffi::terlan_ndarray_v1_kaiser(length, beta, &mut raw) };
-    check_status("ndarray.numpy.kaiser", status, 0)?;
-    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.kaiser", status: -1 })?;
+    check_status("ndarray.numeric.kaiser", status, 0)?;
+    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.kaiser", status: -1 })?;
     Ok(Array { raw })
 }
 
 /// Provides NumPy-compatible block behavior.
 pub fn block_native(arrays: &[&Array], layout: &[i64]) -> Result<Array, CAbiError> {
     let arrays_handles = arrays.iter().map(|value| value.raw.as_ptr() as usize as u64).collect::<Vec<_>>();
-    let arrays_length = i64::try_from(arrays.len()).map_err(|_| CAbiError { operation: "ndarray.numpy.block_native", status: -2 })?;
-    let layout_length = i64::try_from(layout.len()).map_err(|_| CAbiError { operation: "ndarray.numpy.block_native", status: -2 })?;
+    let arrays_length = i64::try_from(arrays.len()).map_err(|_| CAbiError { operation: "ndarray.numeric.block_native", status: -2 })?;
+    let layout_length = i64::try_from(layout.len()).map_err(|_| CAbiError { operation: "ndarray.numeric.block_native", status: -2 })?;
     let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
     // SAFETY: generated arguments follow the reviewed ownership metadata.
     let status = unsafe { ffi::terlan_ndarray_v1_block(arrays_handles.as_ptr(), arrays_length, layout.as_ptr(), layout_length, &mut raw) };
-    check_status("ndarray.numpy.block_native", status, 0)?;
-    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.block_native", status: -1 })?;
+    check_status("ndarray.numeric.block_native", status, 0)?;
+    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.block_native", status: -1 })?;
     Ok(Array { raw })
 }
 
 /// Provides NumPy-compatible column stack behavior.
 pub fn column_stack(arrays: &[&Array]) -> Result<Array, CAbiError> {
     let arrays_handles = arrays.iter().map(|value| value.raw.as_ptr() as usize as u64).collect::<Vec<_>>();
-    let arrays_length = i64::try_from(arrays.len()).map_err(|_| CAbiError { operation: "ndarray.numpy.column_stack", status: -2 })?;
+    let arrays_length = i64::try_from(arrays.len()).map_err(|_| CAbiError { operation: "ndarray.numeric.column_stack", status: -2 })?;
     let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
     // SAFETY: generated arguments follow the reviewed ownership metadata.
     let status = unsafe { ffi::terlan_ndarray_v1_column_stack(arrays_handles.as_ptr(), arrays_length, &mut raw) };
-    check_status("ndarray.numpy.column_stack", status, 0)?;
-    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.column_stack", status: -1 })?;
+    check_status("ndarray.numeric.column_stack", status, 0)?;
+    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.column_stack", status: -1 })?;
     Ok(Array { raw })
 }
 
 /// Provides NumPy-compatible dstack behavior.
 pub fn dstack(arrays: &[&Array]) -> Result<Array, CAbiError> {
     let arrays_handles = arrays.iter().map(|value| value.raw.as_ptr() as usize as u64).collect::<Vec<_>>();
-    let arrays_length = i64::try_from(arrays.len()).map_err(|_| CAbiError { operation: "ndarray.numpy.dstack", status: -2 })?;
+    let arrays_length = i64::try_from(arrays.len()).map_err(|_| CAbiError { operation: "ndarray.numeric.dstack", status: -2 })?;
     let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
     // SAFETY: generated arguments follow the reviewed ownership metadata.
     let status = unsafe { ffi::terlan_ndarray_v1_dstack(arrays_handles.as_ptr(), arrays_length, &mut raw) };
-    check_status("ndarray.numpy.dstack", status, 0)?;
-    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.dstack", status: -1 })?;
+    check_status("ndarray.numeric.dstack", status, 0)?;
+    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.dstack", status: -1 })?;
     Ok(Array { raw })
 }
 
 /// Provides NumPy-compatible hstack behavior.
 pub fn hstack(arrays: &[&Array]) -> Result<Array, CAbiError> {
     let arrays_handles = arrays.iter().map(|value| value.raw.as_ptr() as usize as u64).collect::<Vec<_>>();
-    let arrays_length = i64::try_from(arrays.len()).map_err(|_| CAbiError { operation: "ndarray.numpy.hstack", status: -2 })?;
+    let arrays_length = i64::try_from(arrays.len()).map_err(|_| CAbiError { operation: "ndarray.numeric.hstack", status: -2 })?;
     let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
     // SAFETY: generated arguments follow the reviewed ownership metadata.
     let status = unsafe { ffi::terlan_ndarray_v1_hstack(arrays_handles.as_ptr(), arrays_length, &mut raw) };
-    check_status("ndarray.numpy.hstack", status, 0)?;
-    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.hstack", status: -1 })?;
+    check_status("ndarray.numeric.hstack", status, 0)?;
+    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.hstack", status: -1 })?;
     Ok(Array { raw })
 }
 
 /// Provides NumPy-compatible row stack behavior.
 pub fn row_stack(arrays: &[&Array]) -> Result<Array, CAbiError> {
     let arrays_handles = arrays.iter().map(|value| value.raw.as_ptr() as usize as u64).collect::<Vec<_>>();
-    let arrays_length = i64::try_from(arrays.len()).map_err(|_| CAbiError { operation: "ndarray.numpy.row_stack", status: -2 })?;
+    let arrays_length = i64::try_from(arrays.len()).map_err(|_| CAbiError { operation: "ndarray.numeric.row_stack", status: -2 })?;
     let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
     // SAFETY: generated arguments follow the reviewed ownership metadata.
     let status = unsafe { ffi::terlan_ndarray_v1_row_stack(arrays_handles.as_ptr(), arrays_length, &mut raw) };
-    check_status("ndarray.numpy.row_stack", status, 0)?;
-    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.row_stack", status: -1 })?;
+    check_status("ndarray.numeric.row_stack", status, 0)?;
+    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.row_stack", status: -1 })?;
     Ok(Array { raw })
 }
 
 /// Provides NumPy-compatible select behavior.
 pub fn select(conditions: &[&Array], choices: &[&Array], default_value: &Array) -> Result<Array, CAbiError> {
     let conditions_handles = conditions.iter().map(|value| value.raw.as_ptr() as usize as u64).collect::<Vec<_>>();
-    let conditions_length = i64::try_from(conditions.len()).map_err(|_| CAbiError { operation: "ndarray.numpy.select", status: -2 })?;
+    let conditions_length = i64::try_from(conditions.len()).map_err(|_| CAbiError { operation: "ndarray.numeric.select", status: -2 })?;
     let choices_handles = choices.iter().map(|value| value.raw.as_ptr() as usize as u64).collect::<Vec<_>>();
-    let choices_length = i64::try_from(choices.len()).map_err(|_| CAbiError { operation: "ndarray.numpy.select", status: -2 })?;
+    let choices_length = i64::try_from(choices.len()).map_err(|_| CAbiError { operation: "ndarray.numeric.select", status: -2 })?;
     let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
     // SAFETY: generated arguments follow the reviewed ownership metadata.
     let status = unsafe { ffi::terlan_ndarray_v1_select(conditions_handles.as_ptr(), conditions_length, choices_handles.as_ptr(), choices_length, default_value.raw.as_ptr(), &mut raw) };
-    check_status("ndarray.numpy.select", status, 0)?;
-    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.select", status: -1 })?;
+    check_status("ndarray.numeric.select", status, 0)?;
+    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.select", status: -1 })?;
     Ok(Array { raw })
 }
 
 /// Provides NumPy-compatible vstack behavior.
 pub fn vstack(arrays: &[&Array]) -> Result<Array, CAbiError> {
     let arrays_handles = arrays.iter().map(|value| value.raw.as_ptr() as usize as u64).collect::<Vec<_>>();
-    let arrays_length = i64::try_from(arrays.len()).map_err(|_| CAbiError { operation: "ndarray.numpy.vstack", status: -2 })?;
+    let arrays_length = i64::try_from(arrays.len()).map_err(|_| CAbiError { operation: "ndarray.numeric.vstack", status: -2 })?;
     let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
     // SAFETY: generated arguments follow the reviewed ownership metadata.
     let status = unsafe { ffi::terlan_ndarray_v1_vstack(arrays_handles.as_ptr(), arrays_length, &mut raw) };
-    check_status("ndarray.numpy.vstack", status, 0)?;
-    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.vstack", status: -1 })?;
+    check_status("ndarray.numeric.vstack", status, 0)?;
+    let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.vstack", status: -1 })?;
     Ok(Array { raw })
 }

@@ -6,8 +6,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_fmod(self.raw.as_ptr(), rhs.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.fmod", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.fmod", status: -1 })?;
+        check_status("ndarray.numeric.fmod", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.fmod", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -16,8 +16,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_heaviside(self.raw.as_ptr(), zero_value.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.heaviside", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.heaviside", status: -1 })?;
+        check_status("ndarray.numeric.heaviside", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.heaviside", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -26,8 +26,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_i0(self.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.i0", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.i0", status: -1 })?;
+        check_status("ndarray.numeric.i0", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.i0", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -36,8 +36,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_real(self.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.real", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.real", status: -1 })?;
+        check_status("ndarray.numeric.real", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.real", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -46,8 +46,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_imag(self.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.imag", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.imag", status: -1 })?;
+        check_status("ndarray.numeric.imag", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.imag", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -56,8 +56,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_iscomplex(self.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.iscomplex", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.iscomplex", status: -1 })?;
+        check_status("ndarray.numeric.iscomplex", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.iscomplex", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -66,8 +66,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_isreal(self.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.isreal", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.isreal", status: -1 })?;
+        check_status("ndarray.numeric.isreal", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.isreal", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -76,7 +76,7 @@ impl Array {
         let mut out_out_value: bool = Default::default();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_iscomplexobj(self.raw.as_ptr(), &mut out_out_value) };
-        check_status("ndarray.numpy.iscomplexobj", status, 0)?;
+        check_status("ndarray.numeric.iscomplexobj", status, 0)?;
         Ok(out_out_value)
     }
 
@@ -85,7 +85,7 @@ impl Array {
         let mut out_out_value: bool = Default::default();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_isrealobj(self.raw.as_ptr(), &mut out_out_value) };
-        check_status("ndarray.numpy.isrealobj", status, 0)?;
+        check_status("ndarray.numeric.isrealobj", status, 0)?;
         Ok(out_out_value)
     }
 
@@ -94,8 +94,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_isneginf(self.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.isneginf", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.isneginf", status: -1 })?;
+        check_status("ndarray.numeric.isneginf", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.isneginf", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -104,8 +104,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_isposinf(self.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.isposinf", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.isposinf", status: -1 })?;
+        check_status("ndarray.numeric.isposinf", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.isposinf", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -114,8 +114,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_ldexp(self.raw.as_ptr(), exponents.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.ldexp", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.ldexp", status: -1 })?;
+        check_status("ndarray.numeric.ldexp", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.ldexp", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -124,8 +124,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_nan_to_num(self.raw.as_ptr(), nan, positive_infinity, negative_infinity, &mut raw) };
-        check_status("ndarray.numpy.nan_to_num", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.nan_to_num", status: -1 })?;
+        check_status("ndarray.numeric.nan_to_num", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.nan_to_num", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -134,8 +134,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_real_if_close(self.raw.as_ptr(), tolerance, &mut raw) };
-        check_status("ndarray.numpy.real_if_close", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.real_if_close", status: -1 })?;
+        check_status("ndarray.numeric.real_if_close", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.real_if_close", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -144,8 +144,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_sinc(self.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.sinc", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.sinc", status: -1 })?;
+        check_status("ndarray.numeric.sinc", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.sinc", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -154,8 +154,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_spacing(self.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.spacing", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.spacing", status: -1 })?;
+        check_status("ndarray.numeric.spacing", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.spacing", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -164,8 +164,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_sort_complex(self.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.sort_complex", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.sort_complex", status: -1 })?;
+        check_status("ndarray.numeric.sort_complex", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.sort_complex", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -174,8 +174,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_trim_zeros(self.raw.as_ptr(), mode, &mut raw) };
-        check_status("ndarray.numpy.trim_zeros", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.trim_zeros", status: -1 })?;
+        check_status("ndarray.numeric.trim_zeros", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.trim_zeros", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -184,8 +184,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_unique(self.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.unique", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.unique", status: -1 })?;
+        check_status("ndarray.numeric.unique", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.unique", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -194,8 +194,8 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_invert(self.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.invert", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.invert", status: -1 })?;
+        check_status("ndarray.numeric.invert", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.invert", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -204,19 +204,19 @@ impl Array {
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_trunc(self.raw.as_ptr(), &mut raw) };
-        check_status("ndarray.numpy.trunc", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.trunc", status: -1 })?;
+        check_status("ndarray.numeric.trunc", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.trunc", status: -1 })?;
         Ok(Self { raw })
     }
 
     /// Provides NumPy-compatible frombuffer behavior.
     pub fn frombuffer(bytes: &[u8]) -> Result<Self, CAbiError> {
-        let bytes_length = i64::try_from(bytes.len()).map_err(|_| CAbiError { operation: "ndarray.numpy.frombuffer", status: -2 })?;
+        let bytes_length = i64::try_from(bytes.len()).map_err(|_| CAbiError { operation: "ndarray.numeric.frombuffer", status: -2 })?;
         let mut raw: *mut ffi::TerlanNdArray = std::ptr::null_mut();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_frombuffer(bytes.as_ptr(), bytes_length, &mut raw) };
-        check_status("ndarray.numpy.frombuffer", status, 0)?;
-        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numpy.frombuffer", status: -1 })?;
+        check_status("ndarray.numeric.frombuffer", status, 0)?;
+        let raw = NonNull::new(raw).ok_or(CAbiError { operation: "ndarray.numeric.frombuffer", status: -1 })?;
         Ok(Self { raw })
     }
 
@@ -225,7 +225,7 @@ impl Array {
         let mut out_out_value: i64 = Default::default();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_nanargmax(self.raw.as_ptr(), &mut out_out_value) };
-        check_status("ndarray.numpy.nanargmax", status, 0)?;
+        check_status("ndarray.numeric.nanargmax", status, 0)?;
         Ok(out_out_value)
     }
 
@@ -234,7 +234,7 @@ impl Array {
         let mut out_out_value: i64 = Default::default();
         // SAFETY: generated arguments follow the reviewed ownership metadata.
         let status = unsafe { ffi::terlan_ndarray_v1_nanargmin(self.raw.as_ptr(), &mut out_out_value) };
-        check_status("ndarray.numpy.nanargmin", status, 0)?;
+        check_status("ndarray.numeric.nanargmin", status, 0)?;
         Ok(out_out_value)
     }
 

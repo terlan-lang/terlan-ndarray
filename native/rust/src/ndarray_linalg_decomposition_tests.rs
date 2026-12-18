@@ -159,7 +159,7 @@ fn qr_modes_cover_reduced_complete_r_raw_dtypes_and_empty_matrices() {
 }
 
 #[test]
-fn cholesky_preserves_numpy_dtypes_batches_empty_shapes_and_selected_triangle() {
+fn cholesky_preserves_reference_dtypes_batches_empty_shapes_and_selected_triangle() {
     unsafe {
         for dtype_code in [11, 3, 12, 13] {
             let complex = matches!(dtype_code, 12 | 13);
@@ -266,7 +266,7 @@ fn cholesky_preserves_numpy_dtypes_batches_empty_shapes_and_selected_triangle() 
 }
 
 #[test]
-fn qr_preserves_numpy_shapes_dtypes_complex_values_batches_and_empty_identities() {
+fn qr_preserves_reference_shapes_dtypes_complex_values_batches_and_empty_identities() {
     unsafe {
         for dtype_code in [11, 3, 12, 13] {
             let source_values = if matches!(dtype_code, 12 | 13) {
@@ -345,7 +345,7 @@ fn qr_preserves_numpy_shapes_dtypes_complex_values_batches_and_empty_identities(
 }
 
 #[test]
-fn svd_preserves_numpy_dtypes_reconstructs_complex_batches_and_handles_empty_identity() {
+fn svd_preserves_reference_dtypes_reconstructs_complex_batches_and_handles_empty_identity() {
     unsafe {
         for (dtype_code, real_dtype) in [(11, 11), (3, 3), (12, 11), (13, 3)] {
             let source_values = if matches!(dtype_code, 12 | 13) {
@@ -503,7 +503,7 @@ fn unsupported_float16_linalg_is_rejected_without_output() {
 }
 
 #[test]
-fn hermitian_eigen_obeys_uplo_batches_empty_shapes_and_numpy_dtype_rules() {
+fn hermitian_eigen_obeys_uplo_batches_empty_shapes_and_numeric_dtype_rules() {
     unsafe {
         for (dtype_code, real_dtype) in [(11, 11), (3, 3), (12, 11), (13, 3)] {
             let complex = matches!(dtype_code, 12 | 13);

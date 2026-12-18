@@ -4135,1520 +4135,1520 @@ returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.lexsort"]
-operation = "ndarray.numpy.lexsort"
+[functions."ndarray.Numeric.lexsort"]
+operation = "ndarray.numeric.lexsort"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.allclose"]
-operation = "ndarray.numpy.allclose"
+[functions."ndarray.Numeric.allclose"]
+operation = "ndarray.numeric.allclose"
 arity = 5
 returns = "Bool"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.isclose"]
-operation = "ndarray.numpy.isclose"
+[functions."ndarray.Numeric.isclose"]
+operation = "ndarray.numeric.isclose"
 arity = 5
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.angle"]
-operation = "ndarray.numpy.angle"
+[functions."ndarray.Numeric.angle"]
+operation = "ndarray.numeric.angle"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.array_equal"]
-operation = "ndarray.numpy.array_equal"
+[functions."ndarray.Numeric.array_equal"]
+operation = "ndarray.numeric.array_equal"
 arity = 2
 returns = "Bool"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.array_equal_nan"]
-operation = "ndarray.numpy.array_equal_nan"
+[functions."ndarray.Numeric.array_equal_nan"]
+operation = "ndarray.numeric.array_equal_nan"
 arity = 2
 returns = "Bool"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.array_equiv"]
-operation = "ndarray.numpy.array_equiv"
+[functions."ndarray.Numeric.array_equiv"]
+operation = "ndarray.numeric.array_equiv"
 arity = 2
 returns = "Bool"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.asarray_chkfinite/1"]
-operation = "ndarray.numpy.asarray_chkfinite"
+[functions."ndarray.Numeric.asarray_chkfinite/1"]
+operation = "ndarray.numeric.asarray_chkfinite"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.asarray_chkfinite/3"]
-operation = "ndarray.numpy.asarray_chkfinite_as"
+[functions."ndarray.Numeric.asarray_chkfinite/3"]
+operation = "ndarray.numeric.asarray_chkfinite_as"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.asfarray"]
-operation = "ndarray.numpy.asfarray"
+[functions."ndarray.Numeric.asfarray"]
+operation = "ndarray.numeric.asfarray"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.difference_prepend"]
-operation = "ndarray.numpy.difference_prepend"
+[functions."ndarray.Numeric.difference_prepend"]
+operation = "ndarray.numeric.difference_prepend"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.difference_append"]
-operation = "ndarray.numpy.difference_append"
+[functions."ndarray.Numeric.difference_append"]
+operation = "ndarray.numeric.difference_append"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.difference_surround"]
-operation = "ndarray.numpy.difference_surround"
+[functions."ndarray.Numeric.difference_surround"]
+operation = "ndarray.numeric.difference_surround"
 arity = 5
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.gradient_edge"]
-operation = "ndarray.numpy.gradient_edge"
+[functions."ndarray.Numeric.gradient_edge"]
+operation = "ndarray.numeric.gradient_edge"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.gradient_coordinates"]
-operation = "ndarray.numpy.gradient_coordinates"
+[functions."ndarray.Numeric.gradient_coordinates"]
+operation = "ndarray.numeric.gradient_coordinates"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.gradient_all"]
-operation = "ndarray.numpy.gradient_all"
+[functions."ndarray.Numeric.gradient_all"]
+operation = "ndarray.numeric.gradient_all"
 arity = 3
 returns = "List[Array]"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.gradient_uniform_axes"]
-operation = "ndarray.numpy.gradient_uniform_axes"
+[functions."ndarray.Numeric.gradient_uniform_axes"]
+operation = "ndarray.numeric.gradient_uniform_axes"
 arity = 4
 returns = "List[Array]"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.gradient_axes"]
-operation = "ndarray.numpy.gradient_axes"
+[functions."ndarray.Numeric.gradient_axes"]
+operation = "ndarray.numeric.gradient_axes"
 arity = 4
 returns = "List[Array]"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.unwrap_discontinuity"]
-operation = "ndarray.numpy.unwrap_discontinuity"
+[functions."ndarray.Numeric.unwrap_discontinuity"]
+operation = "ndarray.numeric.unwrap_discontinuity"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.unwrap_integer_period"]
-operation = "ndarray.numpy.unwrap_integer_period"
+[functions."ndarray.Numeric.unwrap_integer_period"]
+operation = "ndarray.numeric.unwrap_integer_period"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.interpolate_default"]
-operation = "ndarray.numpy.interpolate_default"
+[functions."ndarray.Numeric.interpolate_default"]
+operation = "ndarray.numeric.interpolate_default"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.interpolate_boundaries"]
-operation = "ndarray.numpy.interpolate_boundaries"
+[functions."ndarray.Numeric.interpolate_boundaries"]
+operation = "ndarray.numeric.interpolate_boundaries"
 arity = 5
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.interpolate_periodic"]
-operation = "ndarray.numpy.interpolate_periodic"
+[functions."ndarray.Numeric.interpolate_periodic"]
+operation = "ndarray.numeric.interpolate_periodic"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.bincount"]
-operation = "ndarray.numpy.bincount"
+[functions."ndarray.Numeric.bincount"]
+operation = "ndarray.numeric.bincount"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.average"]
-operation = "ndarray.numpy.average"
+[functions."ndarray.Numeric.average"]
+operation = "ndarray.numeric.average"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.bartlett"]
-operation = "ndarray.numpy.bartlett"
+[functions."ndarray.Numeric.bartlett"]
+operation = "ndarray.numeric.bartlett"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.blackman"]
-operation = "ndarray.numpy.blackman"
+[functions."ndarray.Numeric.blackman"]
+operation = "ndarray.numeric.blackman"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.hamming"]
-operation = "ndarray.numpy.hamming"
+[functions."ndarray.Numeric.hamming"]
+operation = "ndarray.numeric.hamming"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.hanning"]
-operation = "ndarray.numpy.hanning"
+[functions."ndarray.Numeric.hanning"]
+operation = "ndarray.numeric.hanning"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.kaiser"]
-operation = "ndarray.numpy.kaiser"
+[functions."ndarray.Numeric.kaiser"]
+operation = "ndarray.numeric.kaiser"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.bitwise_not"]
-operation = "ndarray.numpy.bitwise_not"
+[functions."ndarray.Numeric.bitwise_not"]
+operation = "ndarray.numeric.bitwise_not"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.convolve"]
-operation = "ndarray.numpy.convolve"
+[functions."ndarray.Numeric.convolve"]
+operation = "ndarray.numeric.convolve"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.correlate"]
-operation = "ndarray.numpy.correlate"
+[functions."ndarray.Numeric.correlate"]
+operation = "ndarray.numeric.correlate"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.divmod"]
-operation = "ndarray.numpy.divmod"
+[functions."ndarray.Numeric.divmod"]
+operation = "ndarray.numeric.divmod"
 arity = 2
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.fix"]
-operation = "ndarray.numpy.fix"
+[functions."ndarray.Numeric.fix"]
+operation = "ndarray.numeric.fix"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.float_power"]
-operation = "ndarray.numpy.float_power"
+[functions."ndarray.Numeric.float_power"]
+operation = "ndarray.numeric.float_power"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.fmod"]
-operation = "ndarray.numpy.fmod"
+[functions."ndarray.Numeric.fmod"]
+operation = "ndarray.numeric.fmod"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.heaviside"]
-operation = "ndarray.numpy.heaviside"
+[functions."ndarray.Numeric.heaviside"]
+operation = "ndarray.numeric.heaviside"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.i0"]
-operation = "ndarray.numpy.i0"
+[functions."ndarray.Numeric.i0"]
+operation = "ndarray.numeric.i0"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.real"]
-operation = "ndarray.numpy.real"
+[functions."ndarray.Numeric.real"]
+operation = "ndarray.numeric.real"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.imag"]
-operation = "ndarray.numpy.imag"
+[functions."ndarray.Numeric.imag"]
+operation = "ndarray.numeric.imag"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.iscomplex"]
-operation = "ndarray.numpy.iscomplex"
+[functions."ndarray.Numeric.iscomplex"]
+operation = "ndarray.numeric.iscomplex"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.isreal"]
-operation = "ndarray.numpy.isreal"
+[functions."ndarray.Numeric.isreal"]
+operation = "ndarray.numeric.isreal"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.iscomplexobj"]
-operation = "ndarray.numpy.iscomplexobj"
+[functions."ndarray.Numeric.iscomplexobj"]
+operation = "ndarray.numeric.iscomplexobj"
 arity = 1
 returns = "Bool"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.isrealobj"]
-operation = "ndarray.numpy.isrealobj"
+[functions."ndarray.Numeric.isrealobj"]
+operation = "ndarray.numeric.isrealobj"
 arity = 1
 returns = "Bool"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.isneginf"]
-operation = "ndarray.numpy.isneginf"
+[functions."ndarray.Numeric.isneginf"]
+operation = "ndarray.numeric.isneginf"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.isposinf"]
-operation = "ndarray.numpy.isposinf"
+[functions."ndarray.Numeric.isposinf"]
+operation = "ndarray.numeric.isposinf"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.ldexp"]
-operation = "ndarray.numpy.ldexp"
+[functions."ndarray.Numeric.ldexp"]
+operation = "ndarray.numeric.ldexp"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nan_to_num"]
-operation = "ndarray.numpy.nan_to_num"
+[functions."ndarray.Numeric.nan_to_num"]
+operation = "ndarray.numeric.nan_to_num"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.real_if_close"]
-operation = "ndarray.numpy.real_if_close"
+[functions."ndarray.Numeric.real_if_close"]
+operation = "ndarray.numeric.real_if_close"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.sinc"]
-operation = "ndarray.numpy.sinc"
+[functions."ndarray.Numeric.sinc"]
+operation = "ndarray.numeric.sinc"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.spacing"]
-operation = "ndarray.numpy.spacing"
+[functions."ndarray.Numeric.spacing"]
+operation = "ndarray.numeric.spacing"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.sort_complex"]
-operation = "ndarray.numpy.sort_complex"
+[functions."ndarray.Numeric.sort_complex"]
+operation = "ndarray.numeric.sort_complex"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.trim_zeros"]
-operation = "ndarray.numpy.trim_zeros"
+[functions."ndarray.Numeric.trim_zeros"]
+operation = "ndarray.numeric.trim_zeros"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.unique"]
-operation = "ndarray.numpy.unique"
+[functions."ndarray.Numeric.unique"]
+operation = "ndarray.numeric.unique"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.invert"]
-operation = "ndarray.numpy.invert"
+[functions."ndarray.Numeric.invert"]
+operation = "ndarray.numeric.invert"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.trunc"]
-operation = "ndarray.numpy.trunc"
+[functions."ndarray.Numeric.trunc"]
+operation = "ndarray.numeric.trunc"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.frombuffer"]
-operation = "ndarray.numpy.frombuffer"
+[functions."ndarray.Numeric.frombuffer"]
+operation = "ndarray.numeric.frombuffer"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanargmax"]
-operation = "ndarray.numpy.nanargmax"
+[functions."ndarray.Numeric.nanargmax"]
+operation = "ndarray.numeric.nanargmax"
 arity = 1
 returns = "Int"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nanargmin"]
-operation = "ndarray.numpy.nanargmin"
+[functions."ndarray.Numeric.nanargmin"]
+operation = "ndarray.numeric.nanargmin"
 arity = 1
 returns = "Int"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nancumprod"]
-operation = "ndarray.numpy.nancumprod"
+[functions."ndarray.Numeric.nancumprod"]
+operation = "ndarray.numeric.nancumprod"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nancumsum"]
-operation = "ndarray.numpy.nancumsum"
+[functions."ndarray.Numeric.nancumsum"]
+operation = "ndarray.numeric.nancumsum"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanmedian"]
-operation = "ndarray.numpy.nanmedian"
+[functions."ndarray.Numeric.nanmedian"]
+operation = "ndarray.numeric.nanmedian"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanpercentile"]
-operation = "ndarray.numpy.nanpercentile"
+[functions."ndarray.Numeric.nanpercentile"]
+operation = "ndarray.numeric.nanpercentile"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanquantile"]
-operation = "ndarray.numpy.nanquantile"
+[functions."ndarray.Numeric.nanquantile"]
+operation = "ndarray.numeric.nanquantile"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanquantile_axes"]
-operation = "ndarray.numpy.nanquantile_axes"
+[functions."ndarray.Numeric.nanquantile_axes"]
+operation = "ndarray.numeric.nanquantile_axes"
 arity = 5
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanpercentile_axes"]
-operation = "ndarray.numpy.nanpercentile_axes"
+[functions."ndarray.Numeric.nanpercentile_axes"]
+operation = "ndarray.numeric.nanpercentile_axes"
 arity = 5
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanquantiles"]
-operation = "ndarray.numpy.nanquantiles"
+[functions."ndarray.Numeric.nanquantiles"]
+operation = "ndarray.numeric.nanquantiles"
 arity = 5
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanpercentiles"]
-operation = "ndarray.numpy.nanpercentiles"
+[functions."ndarray.Numeric.nanpercentiles"]
+operation = "ndarray.numeric.nanpercentiles"
 arity = 5
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanmedian_axes"]
-operation = "ndarray.numpy.nanmedian_axes"
+[functions."ndarray.Numeric.nanmedian_axes"]
+operation = "ndarray.numeric.nanmedian_axes"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.median_into"]
-operation = "ndarray.numpy.median_into"
+[functions."ndarray.Numeric.median_into"]
+operation = "ndarray.numeric.median_into"
 arity = 4
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nanmedian_into"]
-operation = "ndarray.numpy.nanmedian_into"
+[functions."ndarray.Numeric.nanmedian_into"]
+operation = "ndarray.numeric.nanmedian_into"
 arity = 4
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.quantile_into"]
-operation = "ndarray.numpy.quantile_into"
+[functions."ndarray.Numeric.quantile_into"]
+operation = "ndarray.numeric.quantile_into"
 arity = 6
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.percentile_into"]
-operation = "ndarray.numpy.percentile_into"
+[functions."ndarray.Numeric.percentile_into"]
+operation = "ndarray.numeric.percentile_into"
 arity = 6
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.quantiles_into"]
-operation = "ndarray.numpy.quantiles_into"
+[functions."ndarray.Numeric.quantiles_into"]
+operation = "ndarray.numeric.quantiles_into"
 arity = 6
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.percentiles_into"]
-operation = "ndarray.numpy.percentiles_into"
+[functions."ndarray.Numeric.percentiles_into"]
+operation = "ndarray.numeric.percentiles_into"
 arity = 6
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nanquantile_into"]
-operation = "ndarray.numpy.nanquantile_into"
+[functions."ndarray.Numeric.nanquantile_into"]
+operation = "ndarray.numeric.nanquantile_into"
 arity = 6
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nanpercentile_into"]
-operation = "ndarray.numpy.nanpercentile_into"
+[functions."ndarray.Numeric.nanpercentile_into"]
+operation = "ndarray.numeric.nanpercentile_into"
 arity = 6
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nanquantiles_into"]
-operation = "ndarray.numpy.nanquantiles_into"
+[functions."ndarray.Numeric.nanquantiles_into"]
+operation = "ndarray.numeric.nanquantiles_into"
 arity = 6
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nanpercentiles_into"]
-operation = "ndarray.numpy.nanpercentiles_into"
+[functions."ndarray.Numeric.nanpercentiles_into"]
+operation = "ndarray.numeric.nanpercentiles_into"
 arity = 6
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.packbits"]
-operation = "ndarray.numpy.packbits"
+[functions."ndarray.Numeric.packbits"]
+operation = "ndarray.numeric.packbits"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.unpackbits"]
-operation = "ndarray.numpy.unpackbits"
+[functions."ndarray.Numeric.unpackbits"]
+operation = "ndarray.numeric.unpackbits"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.unpackbits_all"]
-operation = "ndarray.numpy.unpackbits_all"
+[functions."ndarray.Numeric.unpackbits_all"]
+operation = "ndarray.numeric.unpackbits_all"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.packbits_axis"]
-operation = "ndarray.numpy.packbits_axis"
+[functions."ndarray.Numeric.packbits_axis"]
+operation = "ndarray.numeric.packbits_axis"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.unpackbits_axis"]
-operation = "ndarray.numpy.unpackbits_axis"
+[functions."ndarray.Numeric.unpackbits_axis"]
+operation = "ndarray.numeric.unpackbits_axis"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.unpackbits_axis_all"]
-operation = "ndarray.numpy.unpackbits_axis_all"
+[functions."ndarray.Numeric.unpackbits_axis_all"]
+operation = "ndarray.numeric.unpackbits_axis_all"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.alen"]
-operation = "ndarray.numpy.alen"
+[functions."ndarray.Numeric.alen"]
+operation = "ndarray.numeric.alen"
 arity = 1
 returns = "Int"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.append"]
-operation = "ndarray.numpy.append"
+[functions."ndarray.Numeric.append"]
+operation = "ndarray.numeric.append"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.block_native"]
-operation = "ndarray.numpy.block_native"
+[functions."ndarray.Numeric.block_native"]
+operation = "ndarray.numeric.block_native"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.broadcast_arrays"]
-operation = "ndarray.numpy.broadcast_arrays"
+[functions."ndarray.Numeric.broadcast_arrays"]
+operation = "ndarray.numeric.broadcast_arrays"
 arity = 2
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.broadcast_shapes"]
-operation = "ndarray.numpy.broadcast_shapes"
+[functions."ndarray.Numeric.broadcast_shapes"]
+operation = "ndarray.numeric.broadcast_shapes"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.as_strided"]
-operation = "ndarray.numpy.as_strided"
+[functions."ndarray.Numeric.as_strided"]
+operation = "ndarray.numeric.as_strided"
 arity = 3
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.sliding_window_view"]
-operation = "ndarray.numpy.sliding_window_view"
+[functions."ndarray.Numeric.sliding_window_view"]
+operation = "ndarray.numeric.sliding_window_view"
 arity = 3
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.column_stack"]
-operation = "ndarray.numpy.column_stack"
+[functions."ndarray.Numeric.column_stack"]
+operation = "ndarray.numeric.column_stack"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.copyto/2"]
-operation = "ndarray.numpy.copyto"
+[functions."ndarray.Numeric.copyto/2"]
+operation = "ndarray.numeric.copyto"
 arity = 2
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.copyto/3"]
-operation = "ndarray.numpy.copyto_casting"
+[functions."ndarray.Numeric.copyto/3"]
+operation = "ndarray.numeric.copyto_casting"
 arity = 3
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.copyto/4"]
-operation = "ndarray.numpy.copyto_where"
+[functions."ndarray.Numeric.copyto/4"]
+operation = "ndarray.numeric.copyto_where"
 arity = 4
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.delete/2"]
-operation = "ndarray.numpy.delete"
+[functions."ndarray.Numeric.delete/2"]
+operation = "ndarray.numeric.delete"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.delete/3"]
-operation = "ndarray.numpy.delete_axis"
+[functions."ndarray.Numeric.delete/3"]
+operation = "ndarray.numeric.delete_axis"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.delete/3"]
-operation = "ndarray.numpy.delete_mask_axis"
+[functions."ndarray.Numeric.delete/3"]
+operation = "ndarray.numeric.delete_mask_axis"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.diag"]
-operation = "ndarray.numpy.diag"
+[functions."ndarray.Numeric.diag"]
+operation = "ndarray.numeric.diag"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.diag_indices"]
-operation = "ndarray.numpy.diag_indices"
+[functions."ndarray.Numeric.diag_indices"]
+operation = "ndarray.numeric.diag_indices"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.diag_indices_from"]
-operation = "ndarray.numpy.diag_indices_from"
+[functions."ndarray.Numeric.diag_indices_from"]
+operation = "ndarray.numeric.diag_indices_from"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.dsplit"]
-operation = "ndarray.numpy.dsplit"
+[functions."ndarray.Numeric.dsplit"]
+operation = "ndarray.numeric.dsplit"
 arity = 2
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.dstack"]
-operation = "ndarray.numpy.dstack"
+[functions."ndarray.Numeric.dstack"]
+operation = "ndarray.numeric.dstack"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.ediff1d"]
-operation = "ndarray.numpy.ediff1d"
+[functions."ndarray.Numeric.ediff1d"]
+operation = "ndarray.numeric.ediff1d"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.fill_diagonal_native"]
-operation = "ndarray.numpy.fill_diagonal_native"
+[functions."ndarray.Numeric.fill_diagonal_native"]
+operation = "ndarray.numeric.fill_diagonal_native"
 arity = 3
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.full"]
-operation = "ndarray.numpy.full"
+[functions."ndarray.Numeric.full"]
+operation = "ndarray.numeric.full"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.full_like"]
-operation = "ndarray.numpy.full_like"
+[functions."ndarray.Numeric.full_like"]
+operation = "ndarray.numeric.full_like"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogram"]
-operation = "ndarray.numpy.histogram"
+[functions."ndarray.Numeric.histogram"]
+operation = "ndarray.numeric.histogram"
 arity = 3
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogram_range"]
-operation = "ndarray.numpy.histogram_range"
+[functions."ndarray.Numeric.histogram_range"]
+operation = "ndarray.numeric.histogram_range"
 arity = 5
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogram_edges"]
-operation = "ndarray.numpy.histogram_edges"
+[functions."ndarray.Numeric.histogram_edges"]
+operation = "ndarray.numeric.histogram_edges"
 arity = 3
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogram_weighted"]
-operation = "ndarray.numpy.histogram_weighted"
+[functions."ndarray.Numeric.histogram_weighted"]
+operation = "ndarray.numeric.histogram_weighted"
 arity = 4
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogram_weighted_range"]
-operation = "ndarray.numpy.histogram_weighted_range"
+[functions."ndarray.Numeric.histogram_weighted_range"]
+operation = "ndarray.numeric.histogram_weighted_range"
 arity = 6
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogram_weighted_edges"]
-operation = "ndarray.numpy.histogram_weighted_edges"
+[functions."ndarray.Numeric.histogram_weighted_edges"]
+operation = "ndarray.numeric.histogram_weighted_edges"
 arity = 4
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogram_estimator"]
-operation = "ndarray.numpy.histogram_estimator"
+[functions."ndarray.Numeric.histogram_estimator"]
+operation = "ndarray.numeric.histogram_estimator"
 arity = 3
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogram_estimator_range"]
-operation = "ndarray.numpy.histogram_estimator_range"
+[functions."ndarray.Numeric.histogram_estimator_range"]
+operation = "ndarray.numeric.histogram_estimator_range"
 arity = 5
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogram_bin_edges"]
-operation = "ndarray.numpy.histogram_bin_edges"
+[functions."ndarray.Numeric.histogram_bin_edges"]
+operation = "ndarray.numeric.histogram_bin_edges"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogram_bin_edges_estimator"]
-operation = "ndarray.numpy.histogram_bin_edges_estimator"
+[functions."ndarray.Numeric.histogram_bin_edges_estimator"]
+operation = "ndarray.numeric.histogram_bin_edges_estimator"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogram2d"]
-operation = "ndarray.numpy.histogram2d"
+[functions."ndarray.Numeric.histogram2d"]
+operation = "ndarray.numeric.histogram2d"
 arity = 4
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogram2d_range"]
-operation = "ndarray.numpy.histogram2d_range"
+[functions."ndarray.Numeric.histogram2d_range"]
+operation = "ndarray.numeric.histogram2d_range"
 arity = 7
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogram2d_edges"]
-operation = "ndarray.numpy.histogram2d_edges"
+[functions."ndarray.Numeric.histogram2d_edges"]
+operation = "ndarray.numeric.histogram2d_edges"
 arity = 5
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogram2d_x_edges"]
-operation = "ndarray.numpy.histogram2d_x_edges"
+[functions."ndarray.Numeric.histogram2d_x_edges"]
+operation = "ndarray.numeric.histogram2d_x_edges"
 arity = 7
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogram2d_y_edges"]
-operation = "ndarray.numpy.histogram2d_y_edges"
+[functions."ndarray.Numeric.histogram2d_y_edges"]
+operation = "ndarray.numeric.histogram2d_y_edges"
 arity = 7
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogramdd"]
-operation = "ndarray.numpy.histogramdd"
+[functions."ndarray.Numeric.histogramdd"]
+operation = "ndarray.numeric.histogramdd"
 arity = 3
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogramdd_bins_array"]
-operation = "ndarray.numpy.histogramdd_bins_array"
+[functions."ndarray.Numeric.histogramdd_bins_array"]
+operation = "ndarray.numeric.histogramdd_bins_array"
 arity = 3
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogramdd_range_arrays"]
-operation = "ndarray.numpy.histogramdd_range_arrays"
+[functions."ndarray.Numeric.histogramdd_range_arrays"]
+operation = "ndarray.numeric.histogramdd_range_arrays"
 arity = 5
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogramdd_edges_packed"]
-operation = "ndarray.numpy.histogramdd_edges_packed"
+[functions."ndarray.Numeric.histogramdd_edges_packed"]
+operation = "ndarray.numeric.histogramdd_edges_packed"
 arity = 5
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogramdd_weighted"]
-operation = "ndarray.numpy.histogramdd_weighted"
+[functions."ndarray.Numeric.histogramdd_weighted"]
+operation = "ndarray.numeric.histogramdd_weighted"
 arity = 4
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogramdd_weighted_bins_array"]
-operation = "ndarray.numpy.histogramdd_weighted_bins_array"
+[functions."ndarray.Numeric.histogramdd_weighted_bins_array"]
+operation = "ndarray.numeric.histogramdd_weighted_bins_array"
 arity = 4
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogramdd_weighted_range_arrays"]
-operation = "ndarray.numpy.histogramdd_weighted_range_arrays"
+[functions."ndarray.Numeric.histogramdd_weighted_range_arrays"]
+operation = "ndarray.numeric.histogramdd_weighted_range_arrays"
 arity = 6
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.histogramdd_weighted_edges_packed"]
-operation = "ndarray.numpy.histogramdd_weighted_edges_packed"
+[functions."ndarray.Numeric.histogramdd_weighted_edges_packed"]
+operation = "ndarray.numeric.histogramdd_weighted_edges_packed"
 arity = 6
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.hsplit"]
-operation = "ndarray.numpy.hsplit"
+[functions."ndarray.Numeric.hsplit"]
+operation = "ndarray.numeric.hsplit"
 arity = 2
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.hstack"]
-operation = "ndarray.numpy.hstack"
+[functions."ndarray.Numeric.hstack"]
+operation = "ndarray.numeric.hstack"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.insert/3"]
-operation = "ndarray.numpy.insert"
+[functions."ndarray.Numeric.insert/3"]
+operation = "ndarray.numeric.insert"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.insert/3"]
-operation = "ndarray.numpy.insert_indexes"
+[functions."ndarray.Numeric.insert/3"]
+operation = "ndarray.numeric.insert_indexes"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.insert/4"]
-operation = "ndarray.numpy.insert_scalar_axis"
+[functions."ndarray.Numeric.insert/4"]
+operation = "ndarray.numeric.insert_scalar_axis"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.insert/4"]
-operation = "ndarray.numpy.insert_indexes_axis"
+[functions."ndarray.Numeric.insert/4"]
+operation = "ndarray.numeric.insert_indexes_axis"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.ix_"]
-operation = "ndarray.numpy.ix_"
+[functions."ndarray.Numeric.ix_"]
+operation = "ndarray.numeric.ix_"
 arity = 2
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.may_share_memory"]
-operation = "ndarray.numpy.may_share_memory"
+[functions."ndarray.Numeric.may_share_memory"]
+operation = "ndarray.numeric.may_share_memory"
 arity = 2
 returns = "Bool"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.may_share_memory_with_work"]
-operation = "ndarray.numpy.may_share_memory_with_work"
+[functions."ndarray.Numeric.may_share_memory_with_work"]
+operation = "ndarray.numeric.may_share_memory_with_work"
 arity = 3
 returns = "Bool"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.internal_overlap"]
-operation = "ndarray.numpy.internal_overlap"
+[functions."ndarray.Numeric.internal_overlap"]
+operation = "ndarray.numeric.internal_overlap"
 arity = 1
 returns = "Bool"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.meshgrid_native"]
-operation = "ndarray.numpy.meshgrid_native"
+[functions."ndarray.Numeric.meshgrid_native"]
+operation = "ndarray.numeric.meshgrid_native"
 arity = 5
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.msort"]
-operation = "ndarray.numpy.msort"
+[functions."ndarray.Numeric.msort"]
+operation = "ndarray.numeric.msort"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.pad"]
-operation = "ndarray.numpy.pad"
+[functions."ndarray.Numeric.pad"]
+operation = "ndarray.numeric.pad"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.place"]
-operation = "ndarray.numpy.place"
+[functions."ndarray.Numeric.place"]
+operation = "ndarray.numeric.place"
 arity = 3
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.putmask"]
-operation = "ndarray.numpy.putmask"
+[functions."ndarray.Numeric.putmask"]
+operation = "ndarray.numeric.putmask"
 arity = 3
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.ravel_multi_index_native"]
-operation = "ndarray.numpy.ravel_multi_index_native"
+[functions."ndarray.Numeric.ravel_multi_index_native"]
+operation = "ndarray.numeric.ravel_multi_index_native"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.row_stack"]
-operation = "ndarray.numpy.row_stack"
+[functions."ndarray.Numeric.row_stack"]
+operation = "ndarray.numeric.row_stack"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.select"]
-operation = "ndarray.numpy.select"
+[functions."ndarray.Numeric.select"]
+operation = "ndarray.numeric.select"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.shares_memory"]
-operation = "ndarray.numpy.shares_memory"
+[functions."ndarray.Numeric.shares_memory"]
+operation = "ndarray.numeric.shares_memory"
 arity = 2
 returns = "Bool"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.shares_memory_with_work"]
-operation = "ndarray.numpy.shares_memory_with_work"
+[functions."ndarray.Numeric.shares_memory_with_work"]
+operation = "ndarray.numeric.shares_memory_with_work"
 arity = 3
 returns = "Bool"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.tril_indices"]
-operation = "ndarray.numpy.tril_indices"
+[functions."ndarray.Numeric.tril_indices"]
+operation = "ndarray.numeric.tril_indices"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.tril_indices_from"]
-operation = "ndarray.numpy.tril_indices_from"
+[functions."ndarray.Numeric.tril_indices_from"]
+operation = "ndarray.numeric.tril_indices_from"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.triu_indices"]
-operation = "ndarray.numpy.triu_indices"
+[functions."ndarray.Numeric.triu_indices"]
+operation = "ndarray.numeric.triu_indices"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.triu_indices_from"]
-operation = "ndarray.numpy.triu_indices_from"
+[functions."ndarray.Numeric.triu_indices_from"]
+operation = "ndarray.numeric.triu_indices_from"
 arity = 2
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.unravel_index_native"]
-operation = "ndarray.numpy.unravel_index_native"
+[functions."ndarray.Numeric.unravel_index_native"]
+operation = "ndarray.numeric.unravel_index_native"
 arity = 3
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.vsplit"]
-operation = "ndarray.numpy.vsplit"
+[functions."ndarray.Numeric.vsplit"]
+operation = "ndarray.numeric.vsplit"
 arity = 2
 returns = "List[Array]"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.vstack"]
-operation = "ndarray.numpy.vstack"
+[functions."ndarray.Numeric.vstack"]
+operation = "ndarray.numeric.vstack"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.average_weighted"]
-operation = "ndarray.numpy.average_weighted"
+[functions."ndarray.Numeric.average_weighted"]
+operation = "ndarray.numeric.average_weighted"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.average_with_sum"]
-operation = "ndarray.numpy.average_with_sum"
+[functions."ndarray.Numeric.average_with_sum"]
+operation = "ndarray.numeric.average_with_sum"
 arity = 3
 returns = "List[Array]"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.average_weighted_with_sum"]
-operation = "ndarray.numpy.average_weighted_with_sum"
+[functions."ndarray.Numeric.average_weighted_with_sum"]
+operation = "ndarray.numeric.average_weighted_with_sum"
 arity = 4
 returns = "List[Array]"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.covariance_typed"]
-operation = "ndarray.numpy.covariance_typed"
+[functions."ndarray.Numeric.covariance_typed"]
+operation = "ndarray.numeric.covariance_typed"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.covariance_pair"]
-operation = "ndarray.numpy.covariance_pair"
+[functions."ndarray.Numeric.covariance_pair"]
+operation = "ndarray.numeric.covariance_pair"
 arity = 5
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.covariance_frequency_weighted"]
-operation = "ndarray.numpy.covariance_frequency_weighted"
+[functions."ndarray.Numeric.covariance_frequency_weighted"]
+operation = "ndarray.numeric.covariance_frequency_weighted"
 arity = 5
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.covariance_analytic_weighted"]
-operation = "ndarray.numpy.covariance_analytic_weighted"
+[functions."ndarray.Numeric.covariance_analytic_weighted"]
+operation = "ndarray.numeric.covariance_analytic_weighted"
 arity = 5
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.covariance_weighted"]
-operation = "ndarray.numpy.covariance_weighted"
+[functions."ndarray.Numeric.covariance_weighted"]
+operation = "ndarray.numeric.covariance_weighted"
 arity = 6
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.covariance_pair_weighted"]
-operation = "ndarray.numpy.covariance_pair_weighted"
+[functions."ndarray.Numeric.covariance_pair_weighted"]
+operation = "ndarray.numeric.covariance_pair_weighted"
 arity = 7
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.correlation_typed"]
-operation = "ndarray.numpy.correlation_typed"
+[functions."ndarray.Numeric.correlation_typed"]
+operation = "ndarray.numeric.correlation_typed"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.correlation_pair"]
-operation = "ndarray.numpy.correlation_pair"
+[functions."ndarray.Numeric.correlation_pair"]
+operation = "ndarray.numeric.correlation_pair"
 arity = 4
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nansum"]
-operation = "ndarray.numpy.nansum"
+[functions."ndarray.Numeric.nansum"]
+operation = "ndarray.numeric.nansum"
 arity = 3
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanprod"]
-operation = "ndarray.numpy.nanprod"
+[functions."ndarray.Numeric.nanprod"]
+operation = "ndarray.numeric.nanprod"
 arity = 3
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanmean"]
-operation = "ndarray.numpy.nanmean"
+[functions."ndarray.Numeric.nanmean"]
+operation = "ndarray.numeric.nanmean"
 arity = 3
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanmin"]
-operation = "ndarray.numpy.nanmin"
+[functions."ndarray.Numeric.nanmin"]
+operation = "ndarray.numeric.nanmin"
 arity = 3
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanmax"]
-operation = "ndarray.numpy.nanmax"
+[functions."ndarray.Numeric.nanmax"]
+operation = "ndarray.numeric.nanmax"
 arity = 3
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanvar"]
-operation = "ndarray.numpy.nanvar"
+[functions."ndarray.Numeric.nanvar"]
+operation = "ndarray.numeric.nanvar"
 arity = 4
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanstd"]
-operation = "ndarray.numpy.nanstd"
+[functions."ndarray.Numeric.nanstd"]
+operation = "ndarray.numeric.nanstd"
 arity = 4
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nansum_as"]
-operation = "ndarray.numpy.nansum_as"
+[functions."ndarray.Numeric.nansum_as"]
+operation = "ndarray.numeric.nansum_as"
 arity = 4
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanprod_as"]
-operation = "ndarray.numpy.nanprod_as"
+[functions."ndarray.Numeric.nanprod_as"]
+operation = "ndarray.numeric.nanprod_as"
 arity = 4
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanmean_as"]
-operation = "ndarray.numpy.nanmean_as"
+[functions."ndarray.Numeric.nanmean_as"]
+operation = "ndarray.numeric.nanmean_as"
 arity = 4
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanvar_as"]
-operation = "ndarray.numpy.nanvar_as"
+[functions."ndarray.Numeric.nanvar_as"]
+operation = "ndarray.numeric.nanvar_as"
 arity = 5
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanstd_as"]
-operation = "ndarray.numpy.nanstd_as"
+[functions."ndarray.Numeric.nanstd_as"]
+operation = "ndarray.numeric.nanstd_as"
 arity = 5
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanargmin_axes"]
-operation = "ndarray.numpy.nanargmin_axes"
+[functions."ndarray.Numeric.nanargmin_axes"]
+operation = "ndarray.numeric.nanargmin_axes"
 arity = 3
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nanargmax_axes"]
-operation = "ndarray.numpy.nanargmax_axes"
+[functions."ndarray.Numeric.nanargmax_axes"]
+operation = "ndarray.numeric.nanargmax_axes"
 arity = 3
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nansum_into"]
-operation = "ndarray.numpy.nansum_into"
+[functions."ndarray.Numeric.nansum_into"]
+operation = "ndarray.numeric.nansum_into"
 arity = 4
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nanprod_into"]
-operation = "ndarray.numpy.nanprod_into"
+[functions."ndarray.Numeric.nanprod_into"]
+operation = "ndarray.numeric.nanprod_into"
 arity = 4
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nanmean_into"]
-operation = "ndarray.numpy.nanmean_into"
+[functions."ndarray.Numeric.nanmean_into"]
+operation = "ndarray.numeric.nanmean_into"
 arity = 4
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nanmin_into"]
-operation = "ndarray.numpy.nanmin_into"
+[functions."ndarray.Numeric.nanmin_into"]
+operation = "ndarray.numeric.nanmin_into"
 arity = 4
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nanmax_into"]
-operation = "ndarray.numpy.nanmax_into"
+[functions."ndarray.Numeric.nanmax_into"]
+operation = "ndarray.numeric.nanmax_into"
 arity = 4
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nanvar_into"]
-operation = "ndarray.numpy.nanvar_into"
+[functions."ndarray.Numeric.nanvar_into"]
+operation = "ndarray.numeric.nanvar_into"
 arity = 5
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nanstd_into"]
-operation = "ndarray.numpy.nanstd_into"
+[functions."ndarray.Numeric.nanstd_into"]
+operation = "ndarray.numeric.nanstd_into"
 arity = 5
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nancumsum_flat"]
-operation = "ndarray.numpy.nancumsum_flat"
+[functions."ndarray.Numeric.nancumsum_flat"]
+operation = "ndarray.numeric.nancumsum_flat"
 arity = 1
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nancumprod_flat"]
-operation = "ndarray.numpy.nancumprod_flat"
+[functions."ndarray.Numeric.nancumprod_flat"]
+operation = "ndarray.numeric.nancumprod_flat"
 arity = 1
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nancumsum_as"]
-operation = "ndarray.numpy.nancumsum_as"
+[functions."ndarray.Numeric.nancumsum_as"]
+operation = "ndarray.numeric.nancumsum_as"
 arity = 3
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nancumprod_as"]
-operation = "ndarray.numpy.nancumprod_as"
+[functions."ndarray.Numeric.nancumprod_as"]
+operation = "ndarray.numeric.nancumprod_as"
 arity = 3
 returns = "Array"
 blocking = "fast"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nancumsum_into"]
-operation = "ndarray.numpy.nancumsum_into"
+[functions."ndarray.Numeric.nancumsum_into"]
+operation = "ndarray.numeric.nancumsum_into"
 arity = 3
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nancumprod_into"]
-operation = "ndarray.numpy.nancumprod_into"
+[functions."ndarray.Numeric.nancumprod_into"]
+operation = "ndarray.numeric.nancumprod_into"
 arity = 3
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nancumsum_flat_into"]
-operation = "ndarray.numpy.nancumsum_flat_into"
+[functions."ndarray.Numeric.nancumsum_flat_into"]
+operation = "ndarray.numeric.nancumsum_flat_into"
 arity = 2
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nancumprod_flat_into"]
-operation = "ndarray.numpy.nancumprod_flat_into"
+[functions."ndarray.Numeric.nancumprod_flat_into"]
+operation = "ndarray.numeric.nancumprod_flat_into"
 arity = 2
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.nan_to_num_default"]
-operation = "ndarray.numpy.nan_to_num_default"
+[functions."ndarray.Numeric.nan_to_num_default"]
+operation = "ndarray.numeric.nan_to_num_default"
 arity = 1
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.nan_to_num_into"]
-operation = "ndarray.numpy.nan_to_num_into"
+[functions."ndarray.Numeric.nan_to_num_into"]
+operation = "ndarray.numeric.nan_to_num_into"
 arity = 5
 returns = "Unit"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.add_into"]
-operation = "ndarray.numpy.add_into"
+[functions."ndarray.Numeric.add_into"]
+operation = "ndarray.numeric.add_into"
 arity = 3
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.add_where_into"]
-operation = "ndarray.numpy.add_where_into"
+[functions."ndarray.Numeric.add_where_into"]
+operation = "ndarray.numeric.add_where_into"
 arity = 4
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.absolute_into"]
-operation = "ndarray.numpy.absolute_into"
+[functions."ndarray.Numeric.absolute_into"]
+operation = "ndarray.numeric.absolute_into"
 arity = 2
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.logical_not_into"]
-operation = "ndarray.numpy.logical_not_into"
+[functions."ndarray.Numeric.logical_not_into"]
+operation = "ndarray.numeric.logical_not_into"
 arity = 2
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.logical_and_into"]
-operation = "ndarray.numpy.logical_and_into"
+[functions."ndarray.Numeric.logical_and_into"]
+operation = "ndarray.numeric.logical_and_into"
 arity = 3
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.logical_or_into"]
-operation = "ndarray.numpy.logical_or_into"
+[functions."ndarray.Numeric.logical_or_into"]
+operation = "ndarray.numeric.logical_or_into"
 arity = 3
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.logical_xor_into"]
-operation = "ndarray.numpy.logical_xor_into"
+[functions."ndarray.Numeric.logical_xor_into"]
+operation = "ndarray.numeric.logical_xor_into"
 arity = 3
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.invert_into"]
-operation = "ndarray.numpy.invert_into"
+[functions."ndarray.Numeric.invert_into"]
+operation = "ndarray.numeric.invert_into"
 arity = 2
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.invert_where_into"]
-operation = "ndarray.numpy.invert_where_into"
+[functions."ndarray.Numeric.invert_where_into"]
+operation = "ndarray.numeric.invert_where_into"
 arity = 3
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.reciprocal_into"]
-operation = "ndarray.numpy.reciprocal_into"
+[functions."ndarray.Numeric.reciprocal_into"]
+operation = "ndarray.numeric.reciprocal_into"
 arity = 2
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.reciprocal_where_into"]
-operation = "ndarray.numpy.reciprocal_where_into"
+[functions."ndarray.Numeric.reciprocal_where_into"]
+operation = "ndarray.numeric.reciprocal_where_into"
 arity = 3
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.invert_at"]
-operation = "ndarray.numpy.invert_at"
+[functions."ndarray.Numeric.invert_at"]
+operation = "ndarray.numeric.invert_at"
 arity = 2
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.add_at"]
-operation = "ndarray.numpy.add_at"
+[functions."ndarray.Numeric.add_at"]
+operation = "ndarray.numeric.add_at"
 arity = 3
 returns = "Unit"
 blocking = "blocking"
 resource = "value"
 
-[functions."ndarray.Numpy.logical_xor_reduce"]
-operation = "ndarray.numpy.logical_xor_reduce"
+[functions."ndarray.Numeric.logical_xor_reduce"]
+operation = "ndarray.numeric.logical_xor_reduce"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.add_reduceat"]
-operation = "ndarray.numpy.add_reduceat"
+[functions."ndarray.Numeric.add_reduceat"]
+operation = "ndarray.numeric.add_reduceat"
 arity = 3
 returns = "Array"
 blocking = "blocking"
 resource = "opaque_handle"
 
-[functions."ndarray.Numpy.add_reduceat_into"]
-operation = "ndarray.numpy.add_reduceat_into"
+[functions."ndarray.Numeric.add_reduceat_into"]
+operation = "ndarray.numeric.add_reduceat_into"
 arity = 4
 returns = "Unit"
 blocking = "blocking"

@@ -56,7 +56,7 @@ pub(super) fn parse_tensor_packet(packet: &[u8]) -> Result<TensorPacket, i32> {
     })
 }
 
-fn numpy_descriptor(code: u8, bits: u8) -> Result<&'static str, i32> {
+fn npy_descriptor(code: u8, bits: u8) -> Result<&'static str, i32> {
     match (code, bits) {
         (6, 8) => Ok("|b1"),
         (0, 8) => Ok("|i1"),
@@ -230,7 +230,7 @@ unsafe fn array_uses_fortran_order(array: *mut crate::ffi::TerlanNdArray) -> Res
 }
 
 fn encode_npy(mut packet: TensorPacket, fortran_order: bool) -> Result<Vec<u8>, i32> {
-    let descriptor = numpy_descriptor(packet.dtype_code, packet.bits)?;
+    let descriptor = npy_descriptor(packet.dtype_code, packet.bits)?;
     let element_size = usize::from(packet.bits / 8);
     packet.data = reorder_data(
         &packet.data,

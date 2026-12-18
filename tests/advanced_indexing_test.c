@@ -100,7 +100,7 @@ static void test_take_put_and_coordinate_gather(void) {
   assert(terlan_ndarray_v1_delete(source) == 0);
 }
 
-static void test_take_modes_match_numpy_raise_wrap_and_clip(void) {
+static void test_take_modes_match_reference_raise_wrap_and_clip(void) {
   const int64_t source_values[] = {0, 1, 2, 3, 4, 5};
   const int64_t shape[] = {2, 3};
   const int64_t wrap_expected[] = {3, 4, 5, 0, 1, 2, 3, 4, 5};
@@ -345,7 +345,7 @@ static void test_coordinate_assignment_is_atomic_and_alias_safe(void) {
   assert(terlan_ndarray_v1_live_count() == 0);
 }
 
-static void test_coordinate_add_at_matches_numpy_map_iterator(void) {
+static void test_coordinate_add_at_matches_reference_map_iterator(void) {
   const double matrix_values[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
   const double matrix_expected[] = {0, 1, 2, 19, 104, 5, 6, 7,
                                     8, 9, 40, 11};
@@ -405,13 +405,13 @@ static void test_coordinate_add_at_matches_numpy_map_iterator(void) {
 
 int main(void) {
   test_take_put_and_coordinate_gather();
-  test_take_modes_match_numpy_raise_wrap_and_clip();
+  test_take_modes_match_reference_raise_wrap_and_clip();
   test_masks_compress_and_assignment();
   test_compress_truncates_axes_and_flattens_logically();
   test_putmask_stages_overlaps_and_rejects_invalid_destinations();
   test_advanced_indexing_rejects_bad_shapes_and_indexes();
   test_repeated_indexes_apply_in_input_order();
   test_coordinate_assignment_is_atomic_and_alias_safe();
-  test_coordinate_add_at_matches_numpy_map_iterator();
+  test_coordinate_add_at_matches_reference_map_iterator();
   return 0;
 }

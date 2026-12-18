@@ -214,7 +214,7 @@ static void test_arbitrary_rank_transpose_and_float_arithmetic(void) {
   assert(terlan_ndarray_v1_live_count() == 0);
 }
 
-static void test_numpy_binop_broadcast_views_and_chains_preserve_inputs(void) {
+static void test_numeric_binop_broadcast_views_and_chains_preserve_inputs(void) {
   const double half_values[] = {0.5, 0.5};
   const double vector_values[] = {1.0, 2.0};
   TerlanNdArrayHandle halves = NULL;
@@ -268,7 +268,7 @@ static void test_numpy_binop_broadcast_views_and_chains_preserve_inputs(void) {
   assert(terlan_ndarray_v1_live_count() == 0);
 }
 
-static void test_int64_arithmetic_wraps_like_numpy(void) {
+static void test_int64_arithmetic_wraps_like_reference(void) {
   const int64_t shape[] = {1};
   const int64_t maximum[] = {INT64_MAX};
   const int64_t minimum[] = {INT64_MIN};
@@ -453,8 +453,8 @@ int main(void) {
   test_reshape_and_transpose_are_shared_views();
   test_exact_shape_arithmetic_and_rejections();
   test_arbitrary_rank_transpose_and_float_arithmetic();
-  test_numpy_binop_broadcast_views_and_chains_preserve_inputs();
-  test_int64_arithmetic_wraps_like_numpy();
+  test_numeric_binop_broadcast_views_and_chains_preserve_inputs();
+  test_int64_arithmetic_wraps_like_reference();
   test_sum_axes_empty_identity_and_non_finite_values();
   test_operation_failures_leave_sources_usable();
   return 0;

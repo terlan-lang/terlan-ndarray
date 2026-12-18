@@ -7,6 +7,18 @@ The package owns contiguous row-major CPU arrays behind opaque
 interchange foundation for Terlan packages such as Polars and PyTorch; the
 compiler contains no ndarray-specific lowering or runtime branch.
 
+## Numerical operations
+
+Import `ndarray.Numeric` for operations such as `allclose`, `lexsort` and
+`gradient_edge`. Replace earlier `ndarray.Numpy` imports with `ndarray.Numeric`.
+The corresponding native operation prefix is `ndarray.numeric.`. C callers
+using the histogram family should rebuild with the current header and
+replace `terlan_ndarray_v1_numpy_` with `terlan_ndarray_v1_numeric_`.
+
+NumPy 1.21.5 is the compatibility reference for the frozen fixtures.
+The package does not require Python or NumPy at runtime. The binary
+`.npy` file format and its magic bytes are unchanged.
+
 ## Status
 
 The CPU package implements owned Boolean, signed and unsigned integer,

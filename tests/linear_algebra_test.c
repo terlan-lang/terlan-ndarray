@@ -180,7 +180,7 @@ static void test_promoted_and_complex_matmul(void) {
   assert(terlan_ndarray_v1_delete(result) == TERLAN_NDARRAY_OK);
 }
 
-static void test_numpy_dot_shapes(void) {
+static void test_numeric_dot_shapes(void) {
   const int64_t array_shape[] = {2, 2};
   const double scalar_value[] = {2};
   const double array_values[] = {1, 2, 3, 4};
@@ -221,7 +221,7 @@ static void test_numpy_dot_shapes(void) {
   assert(terlan_ndarray_v1_delete(output) == TERLAN_NDARRAY_OK);
 }
 
-static void test_numpy_dot_rank_matrix_and_orientations(void) {
+static void test_numeric_dot_rank_matrix_and_orientations(void) {
   const int64_t matrix_shape[] = {4, 2};
   const int64_t vector_two_shape[] = {2};
   const int64_t vector_four_shape[] = {4};
@@ -339,7 +339,7 @@ static void test_numpy_dot_rank_matrix_and_orientations(void) {
   assert(terlan_ndarray_v1_delete(matrix) == TERLAN_NDARRAY_OK);
 }
 
-static void test_numpy_dot_scalar_vector_matrix_shape_matrix(void) {
+static void test_numeric_dot_scalar_vector_matrix_shape_matrix(void) {
   const int64_t vector_shape[] = {1};
   const int64_t matrix_shape[] = {1, 1};
   const int64_t expected_ranks[] = {0, 1, 2, 1, 0, 1, 2, 1, 2};
@@ -563,7 +563,7 @@ static void test_output_destinations_are_atomic_and_operation_specific(void) {
   assert(terlan_ndarray_v1_delete(identity) == TERLAN_NDARRAY_OK);
 }
 
-static void test_batched_matmul_output_overlap_matches_numpy(void) {
+static void test_batched_matmul_output_overlap_matches_reference(void) {
   const int64_t shape[] = {2, 3, 3};
   const double values[] = {0,  1,  2,  3,  4,  5,  6,  7,  8,
                            9, 10, 11, 12, 13, 14, 15, 16, 17};
@@ -613,7 +613,7 @@ static void test_batched_matmul_output_overlap_matches_numpy(void) {
   assert(terlan_ndarray_v1_delete(reversed_source) == TERLAN_NDARRAY_OK);
 }
 
-static void test_trace_offsets_axes_and_output_match_numpy(void) {
+static void test_trace_offsets_axes_and_output_match_reference(void) {
   const double matrix_values[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
   const double cube_values[] = {0, 1, 2, 3, 4, 5, 6, 7};
   TerlanNdArrayHandle matrix = NULL;
@@ -676,7 +676,7 @@ static void test_trace_offsets_axes_and_output_match_numpy(void) {
   assert(terlan_ndarray_v1_delete(matrix) == TERLAN_NDARRAY_OK);
 }
 
-static void test_numpy_matmul_common_contract(void) {
+static void test_numeric_matmul_common_contract(void) {
   const int64_t vector_shape[] = {2};
   const int64_t matrix_shape[] = {2, 2};
   const int64_t wrong_shape[] = {3};
@@ -754,7 +754,7 @@ static void test_numpy_matmul_common_contract(void) {
   assert(terlan_ndarray_v1_delete(vector) == TERLAN_NDARRAY_OK);
 }
 
-static void test_numpy_matmul_bool_and_empty_contract(void) {
+static void test_numeric_matmul_bool_and_empty_contract(void) {
   const uint8_t bool_values[] = {1, 0, 1, 1};
   const uint8_t bool_expected[] = {1, 0, 1, 1};
   const double sentinel[] = {7};
@@ -810,16 +810,16 @@ int main(void) {
   test_vector_and_matrix_matmul();
   test_batched_broadcast_and_non_contiguous_matmul();
   test_promoted_and_complex_matmul();
-  test_numpy_dot_shapes();
-  test_numpy_dot_rank_matrix_and_orientations();
-  test_numpy_dot_scalar_vector_matrix_shape_matrix();
+  test_numeric_dot_shapes();
+  test_numeric_dot_rank_matrix_and_orientations();
+  test_numeric_dot_scalar_vector_matrix_shape_matrix();
   test_inner_outer_vdot_and_trace();
   test_linear_algebra_rejections();
   test_output_destinations_are_atomic_and_operation_specific();
-  test_batched_matmul_output_overlap_matches_numpy();
-  test_trace_offsets_axes_and_output_match_numpy();
-  test_numpy_matmul_common_contract();
-  test_numpy_matmul_bool_and_empty_contract();
+  test_batched_matmul_output_overlap_matches_reference();
+  test_trace_offsets_axes_and_output_match_reference();
+  test_numeric_matmul_common_contract();
+  test_numeric_matmul_bool_and_empty_contract();
   assert(terlan_ndarray_v1_live_count() == 0);
   return 0;
 }

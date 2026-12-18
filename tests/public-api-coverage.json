@@ -21,7 +21,7 @@
       "path": "tests/advanced_indexing_test.c"
     },
     "native.coordinate-add-at": {
-      "marker": "test_coordinate_add_at_matches_numpy_map_iterator",
+      "marker": "test_coordinate_add_at_matches_reference_map_iterator",
       "path": "tests/advanced_indexing_test.c"
     },
     "native.allocation-failures": {
@@ -44,12 +44,12 @@
       "marker": "test_choose_into_stages_overlap_and_rejects_invalid_outputs",
       "path": "tests/completion_test.c"
     },
-    "native.numpy-resize": {
-      "marker": "test_numpy_resize_repeats_zero_shapes_and_dtype",
+    "native.numeric-resize": {
+      "marker": "test_numeric_resize_repeats_zero_shapes_and_dtype",
       "path": "tests/completion_test.c"
     },
-    "native.numpy-resize-in-place": {
-      "marker": "test_numpy_resize_alias_empty_and_atomic_rejections",
+    "native.numeric-resize-in-place": {
+      "marker": "test_numeric_resize_alias_empty_and_atomic_rejections",
       "path": "tests/resize_conformance_test.c"
     },
     "native.creation": {
@@ -76,68 +76,68 @@
       "marker": "test_trapezoids_and_rejections",
       "path": "tests/histogram_numerical_test.c"
     },
-    "native.numpy-difference": {
-      "marker": "test_difference_numpy_orders_axes_boolean_and_boundaries",
+    "native.numeric-difference": {
+      "marker": "test_difference_numeric_orders_axes_boolean_and_boundaries",
       "path": "tests/histogram_numerical_test.c"
     },
-    "terlan.numpy-difference": {
-      "marker": "pub differences_orders_axes_and_boundaries_match_numpy",
+    "terlan.numeric-difference": {
+      "marker": "pub differences_orders_axes_and_boundaries_match_reference",
       "path": "tests/ndarray/NumericalTest.terl"
     },
-    "native.numpy-gradient": {
+    "native.numeric-gradient": {
       "marker": "test_gradient_coordinate_spacing_and_edge_orders",
       "path": "tests/gradient_test.c"
     },
-    "native.numpy-gradient-adversarial": {
+    "native.numeric-gradient-adversarial": {
       "marker": "test_gradient_rejections_and_allocation_cleanup",
       "path": "tests/gradient_test.c"
     },
-    "terlan.numpy-gradient": {
+    "terlan.numeric-gradient": {
       "marker": "pub gradients_cover_axes_coordinates_edge_orders_and_mixed_spacing",
       "path": "tests/ndarray/NumericalTest.terl"
     },
-    "native.numpy-calculus": {
+    "native.numeric-calculus": {
       "marker": "test_complex_and_periodic_interpolation",
       "path": "tests/calculus_test.c"
     },
-    "native.numpy-calculus-adversarial": {
+    "native.numeric-calculus-adversarial": {
       "marker": "test_calculus_rejections_and_allocation_cleanup",
       "path": "tests/calculus_test.c"
     },
-    "terlan.numpy-calculus": {
+    "terlan.numeric-calculus": {
       "marker": "pub calculus_handles_periods_complex_interpolation_and_coordinate_grids",
       "path": "tests/ndarray/NumericalTest.terl"
     },
-    "native.numpy-counting": {
+    "native.numeric-counting": {
       "marker": "test_digitize_increasing_decreasing_repeated_and_right_edges",
       "path": "tests/bincount_digitize_test.c"
     },
-    "native.numpy-counting-adversarial": {
+    "native.numeric-counting-adversarial": {
       "marker": "test_counting_rejections_and_allocation_cleanup",
       "path": "tests/bincount_digitize_test.c"
     },
-    "terlan.numpy-counting": {
-      "marker": "pub counts_and_bins_match_numpy_for_repeated_and_decreasing_edges",
+    "terlan.numeric-counting": {
+      "marker": "pub counts_and_bins_match_reference_for_repeated_and_decreasing_edges",
       "path": "tests/ndarray/NumericalTest.terl"
     },
     "native.indexing": {
       "marker": "test_take_uses_normalized_integer_indices",
       "path": "tests/indexing_view_test.c"
     },
-    "native.numpy-take-shaped-output": {
-      "marker": "test_numpy_take_preserves_index_shape_and_stages_outputs",
+    "native.numeric-take-shaped-output": {
+      "marker": "test_numeric_take_preserves_index_shape_and_stages_outputs",
       "path": "tests/indexing_view_test.c"
     },
-    "native.numpy-take-dtypes": {
-      "marker": "test_numpy_take_all_admitted_numeric_dtypes",
+    "native.numeric-take-dtypes": {
+      "marker": "test_numeric_take_all_admitted_numeric_dtypes",
       "path": "tests/indexing_view_test.c"
     },
     "native.scalar-conversion": {
-      "marker": "test_numpy_scalar_conversion_contract",
+      "marker": "test_numeric_scalar_conversion_contract",
       "path": "tests/multiarray_reduction_conformance_test.c"
     },
     "native.boolean-reduction": {
-      "marker": "test_numpy_logical_xor_reduction_contract",
+      "marker": "test_numeric_logical_xor_reduction_contract",
       "path": "tests/multiarray_reduction_conformance_test.c"
     },
     "terlan.scalar-conversion": {
@@ -156,12 +156,12 @@
       "marker": "test_batched_broadcast_and_non_contiguous_matmul",
       "path": "tests/linear_algebra_test.c"
     },
-    "native.numpy-inner-vdot": {
-      "marker": "test_numpy_inner_three_dimensional_dtype_and_shape_contract",
+    "native.numeric-inner-vdot": {
+      "marker": "test_numeric_inner_three_dimensional_dtype_and_shape_contract",
       "path": "tests/inner_vdot_conformance_test.c"
     },
-    "native.numpy-inner-vdot-rejections": {
-      "marker": "test_numpy_inner_vdot_rejections_are_atomic",
+    "native.numeric-inner-vdot-rejections": {
+      "marker": "test_numeric_inner_vdot_rejections_are_atomic",
       "path": "tests/inner_vdot_conformance_test.c"
     },
     "native.linear-algebra-rejections": {
@@ -197,19 +197,19 @@
       "path": "tests/operations_test.c"
     },
     "native.reduction-where": {
-      "marker": "test_masked_truth_reductions_match_numpy_identities",
+      "marker": "test_masked_truth_reductions_match_reference_identities",
       "path": "tests/reduction_test.c"
     },
     "native.ordering": {
       "marker": "test_ordering_rejects_invalid_inputs",
       "path": "tests/ordering_test.c"
     },
-    "native.numpy-lexsort": {
-      "marker": "test_numpy_lexsort_all_admitted_numeric_dtypes",
+    "native.numeric-lexsort": {
+      "marker": "test_numeric_lexsort_all_admitted_numeric_dtypes",
       "path": "tests/ordering_test.c"
     },
-    "native.numpy-lexsort-axis": {
-      "marker": "test_numpy_lexsort_normalizes_axes_and_rejects_invalid_axes",
+    "native.numeric-lexsort-axis": {
+      "marker": "test_numeric_lexsort_normalizes_axes_and_rejects_invalid_axes",
       "path": "tests/ordering_test.c"
     },
     "native.partition-sequences": {
@@ -221,7 +221,7 @@
       "path": "tests/ordering_test.c"
     },
     "native.sorting": {
-      "marker": "test_complex_nan_order_matches_numpy",
+      "marker": "test_complex_nan_order_matches_reference",
       "path": "tests/ordering_test.c"
     },
     "native.unary-output": {
@@ -261,11 +261,11 @@
       "path": "tests/reduction_test.c"
     },
     "native.argument-reduction": {
-      "marker": "test_numpy_argument_reduction_destinations_are_exact_and_atomic",
+      "marker": "test_numeric_argument_reduction_destinations_are_exact_and_atomic",
       "path": "tests/argument_reduction_test.c"
     },
     "terlan.statistic-options": {
-      "marker": "statistic_dtype_out_empty_and_complex_semantics_match_numpy",
+      "marker": "statistic_dtype_out_empty_and_complex_semantics_match_reference",
       "path": "tests/ndarray/StatisticsTest.terl"
     },
     "native.searchsorted": {
@@ -285,34 +285,34 @@
       "path": "tests/set_test.c"
     },
     "terlan.set": {
-      "marker": "numpy_set_variants_preserve_indexes_order_flattening_and_typed_edges",
+      "marker": "numeric_set_variants_preserve_indexes_order_flattening_and_typed_edges",
       "path": "tests/ndarray/SetOpsTest.terl"
     },
     "native.shape": {
       "marker": "test_shape_rejections_leave_no_results",
       "path": "tests/shape_test.c"
     },
-    "native.numpy-compress-output": {
+    "native.numeric-compress-output": {
       "marker": "test_compress_outputs_are_exact_atomic_and_overlap_safe",
       "path": "tests/shape_test.c"
     },
-    "terlan.numpy-compress-output": {
-      "marker": "take_modes_and_compress_truncation_match_numpy",
+    "terlan.numeric-compress-output": {
+      "marker": "take_modes_and_compress_truncation_match_reference",
       "path": "tests/ndarray/ShapeTest.terl"
     },
     "native.shape-extra": {
       "marker": "test_flips_rotations_and_rejections",
       "path": "tests/shape_extra_test.c"
     },
-    "native.numpy-methods-order": {
-      "marker": "test_numpy_ordered_reshape_flatten_and_ravel",
+    "native.numeric-methods-order": {
+      "marker": "test_numeric_ordered_reshape_flatten_and_ravel",
       "path": "tests/methods_conformance_test.c"
     },
-    "native.numpy-attributes-fill": {
-      "marker": "test_numpy_fill_mutates_all_admitted_dtypes_and_views",
+    "native.numeric-attributes-fill": {
+      "marker": "test_numeric_fill_mutates_all_admitted_dtypes_and_views",
       "path": "tests/methods_conformance_test.c"
     },
-    "terlan.numpy-attributes-fill": {
+    "terlan.numeric-attributes-fill": {
       "marker": "fill_mutates_the_receiver_with_scalar_dtype_conversion",
       "path": "tests/ndarray/MethodOutputTest.terl"
     },
@@ -329,7 +329,7 @@
       "path": "tests/statistics_test.c"
     },
     "native.covariance": {
-      "marker": "test_covariance_numpy_pair_weight_dtype_and_empty_semantics",
+      "marker": "test_covariance_numeric_pair_weight_dtype_and_empty_semantics",
       "path": "tests/statistics_test.c"
     },
     "native.covariance-adversarial": {
@@ -337,15 +337,15 @@
       "path": "tests/statistics_test.c"
     },
     "terlan.covariance": {
-      "marker": "pub covariance_pair_weights_and_dtype_match_numpy",
+      "marker": "pub covariance_pair_weights_and_dtype_match_reference",
       "path": "tests/ndarray/StatisticsTest.terl"
     },
     "rust.average": {
       "marker": "returned_average_rejects_null_outputs_without_leaking_arrays",
-      "path": "bindings/ndarray_numpy_average_tests.rs"
+      "path": "bindings/ndarray_numeric_average_tests.rs"
     },
     "terlan.average": {
-      "marker": "average_weights_returned_sums_and_dtypes_match_numpy",
+      "marker": "average_weights_returned_sums_and_dtypes_match_reference",
       "path": "tests/ndarray/StatisticsTest.terl"
     },
     "native.unary": {
@@ -380,64 +380,64 @@
       "marker": "singular_values_cover_no_uv_large_and_full_nullspace_regressions",
       "path": "bindings/ndarray_linalg_decomposition_tests.rs"
     },
-    "rust.numpy-data-completion": {
+    "rust.numeric-data-completion": {
       "marker": "data_completion_handles_all_nan_quantiles_and_rejects_bad_bit_requests",
-      "path": "bindings/ndarray_numpy_data_tests.rs"
+      "path": "bindings/ndarray_numeric_data_tests.rs"
     },
-    "rust.numpy-bit-packing": {
-      "marker": "bit_packing_matches_numpy_axes_orders_empty_shapes_and_negative_counts",
-      "path": "bindings/ndarray_numpy_data_tests.rs"
+    "rust.numeric-bit-packing": {
+      "marker": "bit_packing_matches_reference_axes_orders_empty_shapes_and_negative_counts",
+      "path": "bindings/ndarray_numeric_data_tests.rs"
     },
-    "rust.numpy-numeric-completion": {
+    "rust.numeric-numeric-completion": {
       "marker": "numerical_completion_rejects_bad_shapes_modes_domains_and_outputs",
-      "path": "bindings/ndarray_numpy_numeric_tests.rs"
+      "path": "bindings/ndarray_numeric_math_tests.rs"
     },
-    "rust.numpy-allclose-parameter-factories": {
-      "marker": "numpy_allclose_parameter_factories_match_tolerance_and_nonfinite_rules",
-      "path": "bindings/ndarray_numpy_numeric_tests.rs"
+    "rust.numeric-allclose-parameter-factories": {
+      "marker": "numeric_allclose_parameter_factories_match_tolerance_and_nonfinite_rules",
+      "path": "bindings/ndarray_numeric_math_tests.rs"
     },
-    "rust.numpy-shape-completion": {
+    "rust.numeric-shape-completion": {
       "marker": "shape_completion_rejects_bad_ranks_shapes_indexes_and_nulls",
-      "path": "bindings/ndarray_numpy_shape_tests.rs"
+      "path": "bindings/ndarray_numeric_shape_tests.rs"
     },
-    "rust.numpy-block": {
+    "rust.numeric-block": {
       "marker": "block_promotes_rank_and_dtype_and_rejects_shape_depth_and_encoding_errors",
-      "path": "bindings/ndarray_numpy_block_tests.rs"
+      "path": "bindings/ndarray_numeric_block_tests.rs"
     },
-    "rust.numpy-meshgrid": {
+    "rust.numeric-meshgrid": {
       "marker": "meshgrid_matches_xy_ij_sparse_copy_dtype_and_rank_semantics",
-      "path": "bindings/ndarray_numpy_shape_tests.rs"
+      "path": "bindings/ndarray_numeric_shape_tests.rs"
     },
-    "rust.numpy-atleast-dimensions": {
-      "marker": "atleast_dimensions_match_numpy_scalar_vector_matrix_and_cube",
-      "path": "bindings/ndarray_numpy_shape_tests.rs"
+    "rust.numeric-atleast-dimensions": {
+      "marker": "atleast_dimensions_match_reference_scalar_vector_matrix_and_cube",
+      "path": "bindings/ndarray_numeric_shape_tests.rs"
     },
-    "rust.numpy-rank-stack-split": {
-      "marker": "stacking_and_designated_splits_match_numpy_rank_rules",
-      "path": "bindings/ndarray_numpy_shape_tests.rs"
+    "rust.numeric-rank-stack-split": {
+      "marker": "stacking_and_designated_splits_match_reference_rank_rules",
+      "path": "bindings/ndarray_numeric_shape_tests.rs"
     },
-    "rust.numpy-triangle-indices": {
-      "marker": "triangle_indices_match_numpy_square_rectangular_offsets_and_empty_shapes",
+    "rust.numeric-triangle-indices": {
+      "marker": "triangle_indices_match_reference_square_rectangular_offsets_and_empty_shapes",
       "path": "bindings/ndarray_triangle_index_tests.rs"
     },
-    "rust.numpy-histogram2d": {
+    "rust.numeric-histogram2d": {
       "marker": "histogram2d_rejects_bad_counts_edges_ranges_shapes_and_outputs_without_leaks",
       "path": "bindings/ndarray_histogram2d_tests.rs"
     },
-    "rust.numpy-histogram": {
+    "rust.numeric-histogram": {
       "marker": "histogram_rejects_bad_edges_ranges_weights_estimators_and_outputs",
       "path": "bindings/ndarray_histogram_tests.rs"
     },
-    "terlan.numpy-histogram": {
-      "marker": "histogram_counts_edges_density_and_weights_match_numpy",
+    "terlan.numeric-histogram": {
+      "marker": "histogram_counts_edges_density_and_weights_match_reference",
       "path": "tests/ndarray/HistogramTest.terl"
     },
-    "rust.numpy-histogramdd": {
+    "rust.numeric-histogramdd": {
       "marker": "histogramdd_rejects_invalid_shapes_bins_ranges_edges_weights_and_outputs",
       "path": "bindings/ndarray_histogramdd_tests.rs"
     },
-    "terlan.numpy-histogramdd": {
-      "marker": "histogramdd_lists_ranges_edges_weights_and_density_match_numpy",
+    "terlan.numeric-histogramdd": {
+      "marker": "histogramdd_lists_ranges_edges_weights_and_density_match_reference",
       "path": "tests/ndarray/HistogramTest.terl"
     },
     "terlan.linalg-system": {
@@ -445,63 +445,63 @@
       "path": "tests/ndarray/LinearAlgebraTest.terl"
     },
     "terlan.linalg-analysis": {
-      "marker": "rank_least_squares_and_qr_modes_match_numpy_result_contracts",
+      "marker": "rank_least_squares_and_qr_modes_match_reference_result_contracts",
       "path": "tests/ndarray/LinearAlgebraTest.terl"
     },
-    "terlan.numpy-creation-conversion": {
+    "terlan.numeric-creation-conversion": {
       "marker": "array_valued_full_broadcasts_the_fill_pattern",
       "path": "tests/ndarray/CreationTest.terl"
     },
-    "rust.numpy-array-conversion": {
+    "rust.numeric-array-conversion": {
       "marker": "astype_preserves_requested_order_copy_policy_and_casting_rules",
-      "path": "bindings/ndarray_numpy_misc_tests.rs"
+      "path": "bindings/ndarray_numeric_misc_tests.rs"
     },
-    "terlan.numpy-array-conversion": {
-      "marker": "astype_and_copy_preserve_numpy_order_and_ownership_semantics",
+    "terlan.numeric-array-conversion": {
+      "marker": "astype_and_copy_preserve_reference_order_and_ownership_semantics",
       "path": "tests/ndarray/ConversionTest.terl"
     },
-    "terlan.numpy-methods-order": {
-      "marker": "pub ordered_shape_methods_match_numpy",
+    "terlan.numeric-methods-order": {
+      "marker": "pub ordered_shape_methods_match_reference",
       "path": "tests/ndarray/OrderedShapeTest.terl"
     },
-    "terlan.numpy-atleast-dimensions": {
-      "marker": "rank_adaptation_preserves_values_and_numpy_axis_placement",
+    "terlan.numeric-atleast-dimensions": {
+      "marker": "rank_adaptation_preserves_values_and_numeric_axis_placement",
       "path": "tests/ndarray/ShapeTest.terl"
     },
-    "terlan.numpy-rank-stack-split": {
-      "marker": "stacking_and_designated_splits_follow_numpy_rank_rules",
+    "terlan.numeric-rank-stack-split": {
+      "marker": "stacking_and_designated_splits_follow_reference_rank_rules",
       "path": "tests/ndarray/ShapeTest.terl"
     },
-    "terlan.numpy-concatenate": {
+    "terlan.numeric-concatenate": {
       "marker": "concatenate_supports_flatten_dtype_and_exact_output_paths",
       "path": "tests/ndarray/ShapeTest.terl"
     },
-    "terlan.numpy-block": {
-      "marker": "nested_lists_follow_numpy_row_column_rank_and_copy_rules",
+    "terlan.numeric-block": {
+      "marker": "nested_lists_follow_reference_row_column_rank_and_copy_rules",
       "path": "tests/ndarray/BlockTest.terl"
     },
-    "terlan.numpy-meshgrid": {
-      "marker": "meshgrid_preserves_numpy_indexing_sparse_copy_and_empty_semantics",
+    "terlan.numeric-meshgrid": {
+      "marker": "meshgrid_preserves_reference_indexing_sparse_copy_and_empty_semantics",
       "path": "tests/ndarray/ShapeTest.terl"
     },
     "rust.polynomial": {
       "marker": "polynomial_operations_reject_degenerate_and_rank_deficient_inputs",
       "path": "bindings/ndarray_polynomial_tests.rs"
     },
-    "rust.polynomial-numpy-completion": {
-      "marker": "numpy_polynomial_completion_rejects_invalid_controls",
-      "path": "bindings/ndarray_polynomial_numpy_completion_tests.rs"
+    "rust.polynomial-numeric-completion": {
+      "marker": "numeric_polynomial_completion_rejects_invalid_controls",
+      "path": "bindings/ndarray_polynomial_numeric_completion_tests.rs"
     },
-    "rust.polynomial-basis-numpy-completion": {
-      "marker": "numpy_orthogonal_completion_rejects_invalid_axes_modes_and_degrees",
-      "path": "bindings/ndarray_polynomial_basis_numpy_completion_tests.rs"
+    "rust.polynomial-basis-numeric-completion": {
+      "marker": "numeric_orthogonal_completion_rejects_invalid_axes_modes_and_degrees",
+      "path": "bindings/ndarray_polynomial_basis_numeric_completion_tests.rs"
     },
-    "terlan.polynomial-chebyshev-numpy-completion": {
-      "marker": "tensor_evaluation_and_selected_weighted_fitting_match_numpy",
+    "terlan.polynomial-chebyshev-numeric-completion": {
+      "marker": "tensor_evaluation_and_selected_weighted_fitting_match_reference",
       "path": "tests/ndarray/ChebyshevTest.terl"
     },
-    "terlan.polynomial-legendre-numpy-completion": {
-      "marker": "tensor_evaluation_and_selected_weighted_fitting_match_numpy",
+    "terlan.polynomial-legendre-numeric-completion": {
+      "marker": "tensor_evaluation_and_selected_weighted_fitting_match_reference",
       "path": "tests/ndarray/LegendreTest.terl"
     },
     "rust.polynomial-chebyshev": {
@@ -541,11 +541,11 @@
       "path": "bindings/ndarray_random_regression_tests.rs"
     },
     "rust.ordered-zero-construction": {
-      "marker": "ordered_views_reshape_squeeze_and_empty_dot_match_numpy",
+      "marker": "ordered_views_reshape_squeeze_and_empty_dot_match_reference",
       "path": "bindings/ndarray_regression_tests.rs"
     },
     "rust.noncommutative-reduce-accumulate": {
-      "marker": "noncommutative_reduce_and_accumulate_preserve_numpy_order",
+      "marker": "noncommutative_reduce_and_accumulate_preserve_reference_order",
       "path": "bindings/ndarray_regression_tests.rs"
     },
     "rust.random-stream-distributions": {
@@ -633,7 +633,7 @@
       "path": "bindings/ndarray_serialization_tests.rs"
     },
     "terlan.serialization": {
-      "marker": "numpy_bytes_files_and_mmaps_preserve_values_and_fortran_order",
+      "marker": "numeric_bytes_files_and_mmaps_preserve_values_and_fortran_order",
       "path": "tests/ndarray/SerializationTest.terl"
     },
     "rust.shape-composition": {
@@ -641,71 +641,71 @@
       "path": "bindings/ndarray_shape_tests.rs"
     },
     "rust.shape-concatenate-stack": {
-      "marker": "concatenate_and_stack_match_numpy_copy_axis_shape_and_empty_rules",
+      "marker": "concatenate_and_stack_match_reference_copy_axis_shape_and_empty_rules",
       "path": "bindings/ndarray_shape_tests.rs"
     },
-    "rust.numpy-index-errors": {
+    "rust.numeric-index-errors": {
       "marker": "indexing_failures_leave_sources_unchanged_and_outputs_null",
       "path": "bindings/ndarray_index_error_tests.rs"
     },
-    "rust.numpy-index-casting": {
+    "rust.numeric-index-casting": {
       "marker": "boolean_index_assignment_uses_explicit_casting_and_is_atomic",
       "path": "bindings/ndarray_index_error_tests.rs"
     },
-    "rust.numpy-broadcasted-index-assignment": {
+    "rust.numeric-broadcasted-index-assignment": {
       "marker": "Broadcasted assignment tests based on upstream indexing behavior",
       "path": "bindings/ndarray_broadcast_assignment_tests.rs"
     },
-    "rust.numpy-boolean-prefix-indexing": {
+    "rust.numeric-boolean-prefix-indexing": {
       "marker": "Boolean prefix-index selection and assignment tests",
       "path": "bindings/ndarray_boolean_index_tests.rs"
     },
-    "terlan.numpy-boolean-prefix-indexing": {
+    "terlan.numeric-boolean-prefix-indexing": {
       "marker": "boolean_prefix_indexes_preserve_suffix_shape_and_assign_values",
       "path": "tests/ndarray/BooleanIndexTest.terl"
     },
-    "rust.numpy-integer-index-dtypes": {
+    "rust.numeric-integer-index-dtypes": {
       "marker": "Signed and unsigned integer indexing tests",
       "path": "bindings/ndarray_integer_index_tests.rs"
     },
-    "terlan.numpy-integer-index-dtypes": {
+    "terlan.numeric-integer-index-dtypes": {
       "marker": "signed_and_unsigned_index_dtypes_select_and_assign",
       "path": "tests/ndarray/IntegerIndexTest.terl"
     },
-    "terlan.numpy-take-shaped-output": {
+    "terlan.numeric-take-shaped-output": {
       "marker": "shaped_take_preserves_index_rank_and_stages_overlapping_outputs",
       "path": "tests/ndarray/IntegerIndexTest.terl"
     },
-    "rust.numpy-basic-index-views": {
+    "rust.numeric-basic-index-views": {
       "marker": "basic_slice_composes_reverse_ellipsis_squeeze_and_new_axis",
       "path": "bindings/ndarray_shape_tests.rs"
     },
-    "rust.numpy-strided-advanced-indexing": {
+    "rust.numeric-strided-advanced-indexing": {
       "marker": "Strided advanced-index selection and assignment regressions",
       "path": "bindings/ndarray_strided_index_tests.rs"
     },
-    "terlan.numpy-index-casting": {
+    "terlan.numeric-index-casting": {
       "marker": "masked_complex_assignment_requires_an_explicit_unsafe_cast",
       "path": "tests/ndarray/ConversionTest.terl"
     },
-    "rust.numpy-concatenate-flat": {
-      "marker": "concatenate_flat_matches_numpy_axis_none_and_large_input_rules",
+    "rust.numeric-concatenate-flat": {
+      "marker": "concatenate_flat_matches_reference_axis_none_and_large_input_rules",
       "path": "bindings/ndarray_shape_tests.rs"
     },
-    "rust.numpy-concatenate-output": {
+    "rust.numeric-concatenate-output": {
       "marker": "concatenate_dtype_and_destination_paths_are_exact_atomic_and_alias_safe",
       "path": "bindings/ndarray_shape_tests.rs"
     },
     "rust.shape-expand-squeeze": {
-      "marker": "expand_dims_accepts_numpy_final_position_axis_lists",
+      "marker": "expand_dims_accepts_numeric_final_position_axis_lists",
       "path": "bindings/ndarray_shape_tests.rs"
     },
     "rust.shape-split": {
-      "marker": "integer_split_families_match_numpy_uneven_and_boundary_rules",
+      "marker": "integer_split_families_match_reference_uneven_and_boundary_rules",
       "path": "bindings/ndarray_shape_tests.rs"
     },
     "rust.shape-tile": {
-      "marker": "tile_matches_numpy_rank_promotion_empty_and_copy_rules",
+      "marker": "tile_matches_reference_rank_promotion_empty_and_copy_rules",
       "path": "bindings/ndarray_shape_tests.rs"
     },
     "rust.shape-along-axis": {
@@ -733,7 +733,7 @@
       "path": "tests/ndarray/AbiTest.terl"
     },
     "terlan.padding": {
-      "marker": "pub standard_padding_modes_match_numpy",
+      "marker": "pub standard_padding_modes_match_reference",
       "path": "tests/ndarray/PaddingTest.terl"
     },
     "terlan.clip": {
@@ -748,207 +748,207 @@
       "marker": "pub shared_shape_views_and_owned_materialization_are_exact",
       "path": "tests/ndarray/AbiTest.terl"
     },
-    "terlan.numpy-flip-rot90": {
-      "marker": "pub flips_and_rotations_cover_numpy_axis_semantics",
+    "terlan.numeric-flip-rot90": {
+      "marker": "pub flips_and_rotations_cover_reference_axis_semantics",
       "path": "tests/ndarray/ShapeTest.terl"
     },
     "terlan.multiarray-selection": {
-      "marker": "pub repeat_counts_preserve_numpy_axis_and_flatten_order",
+      "marker": "pub repeat_counts_preserve_reference_axis_and_flatten_order",
       "path": "tests/ndarray/ShapeTest.terl"
     },
-    "terlan.numpy-resize": {
+    "terlan.numeric-resize": {
       "marker": "pub resize_repeats_values_and_fills_empty_sources",
       "path": "tests/ndarray/ShapeTest.terl"
     },
-    "terlan.numpy-resize-in-place": {
+    "terlan.numeric-resize-in-place": {
       "marker": "pub mutating_resize_preserves_prefix_and_zero_initializes_growth",
       "path": "tests/ndarray/ShapeTest.terl"
     },
-    "terlan.numpy-lexsort-axis": {
+    "terlan.numeric-lexsort-axis": {
       "marker": "pub lexsort_normalizes_axes_for_stacked_multidimensional_keys",
       "path": "tests/ndarray/SortingTest.terl"
     },
     "terlan.method-output-selection": {
-      "marker": "pub masked_truth_and_choose_outputs_match_numpy",
+      "marker": "pub masked_truth_and_choose_outputs_match_reference",
       "path": "tests/ndarray/MethodOutputTest.terl"
     },
     "terlan.method-output-numeric": {
-      "marker": "pub rounded_complex_and_linear_algebra_outputs_match_numpy",
+      "marker": "pub rounded_complex_and_linear_algebra_outputs_match_reference",
       "path": "tests/ndarray/MethodOutputTest.terl"
     },
-    "terlan.numpy-inner-vdot": {
+    "terlan.numeric-inner-vdot": {
       "marker": "pub inner_and_vdot_preserve_rank_and_complex_conjugation",
       "path": "tests/ndarray/MethodOutputTest.terl"
     },
     "terlan.sorting": {
-      "marker": "pub sorting_defaults_axes_flattening_and_inplace_match_numpy",
+      "marker": "pub sorting_defaults_axes_flattening_and_inplace_match_reference",
       "path": "tests/ndarray/SortingTest.terl"
     },
     "terlan.partition-sequences": {
-      "marker": "pub partition_scalar_sequence_flattening_and_mutation_match_numpy",
+      "marker": "pub partition_scalar_sequence_flattening_and_mutation_match_reference",
       "path": "tests/ndarray/SortingTest.terl"
     },
     "terlan.searchsorter": {
       "marker": "pub searchsorted_supports_strided_integer_sorters_and_empty_inputs",
       "path": "tests/ndarray/SortingTest.terl"
     },
-    "rust.numpy-nan-reductions": {
+    "rust.numeric-nan-reductions": {
       "marker": "nan_reductions_match_axes_keepdims_all_nan_empty_and_mutation_contracts",
       "path": "bindings/ndarray_nan_reduction_tests.rs"
     },
-    "rust.numpy-nan-cumulative": {
+    "rust.numeric-nan-cumulative": {
       "marker": "nan_cumulative_operations_cover_axes_flattening_dtypes_outputs_and_empty_shapes",
       "path": "bindings/ndarray_nan_reduction_tests.rs"
     },
-    "terlan.numpy-nan-reductions": {
+    "terlan.numeric-nan-reductions": {
       "marker": "pub nan_reductions_cover_axes_dtypes_outputs_and_all_nan_values",
       "path": "tests/ndarray/NanReductionTest.terl"
     },
-    "terlan.numpy-nan-cumulative": {
+    "terlan.numeric-nan-cumulative": {
       "marker": "pub nan_cumulative_operations_cover_axes_flattening_integer_dtypes_and_outputs",
       "path": "tests/ndarray/NanReductionTest.terl"
     },
-    "rust.numpy-type-check-completion": {
+    "rust.numeric-type-check-completion": {
       "marker": "asfarray_and_nan_to_num_cover_defaults_complex_components_and_atomic_destinations",
       "path": "bindings/ndarray_type_check_tests.rs"
     },
-    "terlan.numpy-type-check-completion": {
+    "terlan.numeric-type-check-completion": {
       "marker": "pub nan_replacement_supports_dtype_defaults_and_explicit_destinations",
       "path": "tests/ndarray/TypeCheckTest.terl"
     },
-    "rust.numpy-stride-tricks": {
+    "rust.numeric-stride-tricks": {
       "marker": "sliding_windows_cover_one_two_selected_and_repeated_axes",
       "path": "bindings/ndarray_stride_tricks_tests.rs"
     },
-    "rust.numpy-stride-tricks-adversarial": {
+    "rust.numeric-stride-tricks-adversarial": {
       "marker": "stride_tricks_reject_invalid_shapes_axes_and_storage_escape",
       "path": "bindings/ndarray_stride_tricks_tests.rs"
     },
-    "terlan.numpy-stride-tricks": {
+    "terlan.numeric-stride-tricks": {
       "marker": "pub sliding_windows_cover_default_selected_and_repeated_axes",
       "path": "tests/ndarray/StrideTricksTest.terl"
     },
-    "rust.numpy-index-tricks": {
+    "rust.numeric-index-tricks": {
       "marker": "ravel_supports_c_fortran_scalar_and_per_axis_modes",
       "path": "bindings/ndarray_index_tricks_tests.rs"
     },
-    "rust.numpy-index-tricks-adversarial": {
+    "rust.numeric-index-tricks-adversarial": {
       "marker": "index_tricks_reject_invalid_modes_dtypes_bounds_and_overflow",
       "path": "bindings/ndarray_index_tricks_tests.rs"
     },
-    "terlan.numpy-index-tricks": {
+    "terlan.numeric-index-tricks": {
       "marker": "pub multidimensional_indexes_preserve_modes_order_and_result_shape",
       "path": "tests/ndarray/IndexTricksTest.terl"
     },
-    "rust.numpy-memory-overlap": {
+    "rust.numeric-memory-overlap": {
       "marker": "bounded_queries_distinguish_bounds_exactness_and_exhaustion",
       "path": "bindings/ndarray_memory_overlap_tests.rs"
     },
-    "rust.numpy-memory-overlap-adversarial": {
+    "rust.numeric-memory-overlap-adversarial": {
       "marker": "overlap_queries_reject_invalid_arguments_and_work_policies",
       "path": "bindings/ndarray_memory_overlap_tests.rs"
     },
-    "terlan.numpy-memory-overlap": {
+    "terlan.numeric-memory-overlap": {
       "marker": "pub overlap_queries_distinguish_bounds_exactness_and_internal_aliases",
       "path": "tests/ndarray/MemoryOverlapTest.terl"
     },
-    "rust.numpy-ufunc-output-overlap": {
+    "rust.numeric-ufunc-output-overlap": {
       "marker": "unary_binary_and_masked_destinations_stage_every_alias",
       "path": "bindings/ndarray_memory_overlap_tests.rs"
     },
-    "rust.numpy-ufunc-output-adversarial": {
+    "rust.numeric-ufunc-output-adversarial": {
       "marker": "ufunc_output_operations_reject_bad_shapes_indexes_axes_and_mutability_atomically",
       "path": "bindings/ndarray_memory_overlap_tests.rs"
     },
-    "terlan.numpy-ufunc-output-overlap": {
+    "terlan.numeric-ufunc-output-overlap": {
       "marker": "pub ufunc_destinations_and_indexed_updates_stage_overlapping_inputs",
       "path": "tests/ndarray/MemoryOverlapTest.terl"
     },
-    "rust.numpy-function-base": {
+    "rust.numeric-function-base": {
       "marker": "function_base_insert_supports_scalar_list_axis_and_stable_index_semantics",
       "path": "bindings/ndarray_function_base_tests.rs"
     },
-    "rust.numpy-function-base-adversarial": {
+    "rust.numeric-function-base-adversarial": {
       "marker": "function_base_delete_supports_axes_masks_duplicates_and_order_preservation",
       "path": "bindings/ndarray_function_base_tests.rs"
     },
-    "rust.numpy-scalarmath": {
-      "marker": "scalar_math_floor_divide_and_remainder_match_numpy_sign_and_zero_rules",
+    "rust.numeric-scalarmath": {
+      "marker": "scalar_math_floor_divide_and_remainder_match_reference_sign_and_zero_rules",
       "path": "bindings/ndarray_scalar_math_tests.rs"
     },
-    "rust.numpy-scalarmath-adversarial": {
-      "marker": "scalar_math_negation_subtraction_and_negative_power_match_numpy_errors",
+    "rust.numeric-scalarmath-adversarial": {
+      "marker": "scalar_math_negation_subtraction_and_negative_power_match_reference_errors",
       "path": "bindings/ndarray_scalar_math_tests.rs"
     },
-    "rust.numpy-numeric-roll": {
-      "marker": "numeric_roll_matches_flattened_multi_axis_repeated_and_empty_numpy_rules",
+    "rust.numeric-numeric-roll": {
+      "marker": "numeric_roll_matches_flattened_multi_axis_repeated_and_empty_numeric_rules",
       "path": "bindings/ndarray_numeric_core_tests.rs"
     },
-    "rust.numpy-numeric-roll-adversarial": {
+    "rust.numeric-numeric-roll-adversarial": {
       "marker": "numeric_roll_rejects_malformed_axis_shift_contracts_atomically",
       "path": "bindings/ndarray_numeric_core_tests.rs"
     },
-    "rust.numpy-numeric-indices": {
-      "marker": "numeric_indices_match_dense_sparse_scalar_empty_and_dtype_numpy_rules",
+    "rust.numeric-numeric-indices": {
+      "marker": "numeric_indices_match_dense_sparse_scalar_empty_and_dtype_numeric_rules",
       "path": "bindings/ndarray_numeric_core_tests.rs"
     },
-    "rust.numpy-numeric-indices-adversarial": {
+    "rust.numeric-numeric-indices-adversarial": {
       "marker": "numeric_indices_reject_invalid_contracts_without_partial_outputs",
       "path": "bindings/ndarray_numeric_core_tests.rs"
     },
-    "rust.numpy-numeric-axis-movement": {
-      "marker": "numeric_rollaxis_exhaustively_matches_numpy_shapes_values_and_negative_axes",
+    "rust.numeric-numeric-axis-movement": {
+      "marker": "numeric_rollaxis_exhaustively_matches_reference_shapes_values_and_negative_axes",
       "path": "bindings/ndarray_numeric_core_tests.rs"
     },
-    "rust.numpy-numeric-axis-movement-adversarial": {
+    "rust.numeric-numeric-axis-movement-adversarial": {
       "marker": "numeric_axis_movement_rejects_invalid_axes_counts_and_pointers_atomically",
       "path": "bindings/ndarray_numeric_core_tests.rs"
     },
-    "rust.numpy-numeric-bool-array": {
-      "marker": "bool_logical_absolute_and_destination_operations_match_numpy",
+    "rust.numeric-numeric-bool-array": {
+      "marker": "bool_logical_absolute_and_destination_operations_match_reference",
       "path": "bindings/ndarray_bool_numeric_tests.rs"
     },
-    "rust.numpy-numeric-bool-comparison": {
-      "marker": "float32_and_float64_boolean_comparisons_match_numpy_offset_fixtures",
+    "rust.numeric-numeric-bool-comparison": {
+      "marker": "float32_and_float64_boolean_comparisons_match_reference_offset_fixtures",
       "path": "bindings/ndarray_bool_numeric_tests.rs"
     },
-    "rust.numpy-numeric-bool-adversarial": {
+    "rust.numeric-numeric-bool-adversarial": {
       "marker": "bool_destinations_reject_wrong_shapes_atomically",
       "path": "bindings/ndarray_bool_numeric_tests.rs"
     },
-    "native.numpy-numeric-std-var": {
+    "native.numeric-numeric-std-var": {
       "marker": "test_statistic_correction_and_complex_semantics",
       "path": "tests/reduction_test.c"
     },
-    "rust.numpy-numeric-nonzero-scalar": {
-      "marker": "nonzero_trivial_and_scalar_results_match_numpy_1_21",
+    "rust.numeric-numeric-nonzero-scalar": {
+      "marker": "nonzero_trivial_and_scalar_results_match_reference_1_21",
       "path": "bindings/ndarray_nonzero_tests.rs"
     },
-    "rust.numpy-numeric-nonzero-coordinates": {
-      "marker": "nonzero_coordinates_match_one_two_dimensional_and_sparse_numpy_results",
+    "rust.numeric-numeric-nonzero-coordinates": {
+      "marker": "nonzero_coordinates_match_one_two_dimensional_and_sparse_numeric_results",
       "path": "bindings/ndarray_nonzero_tests.rs"
     },
-    "rust.numpy-numeric-count-nonzero-axes": {
-      "marker": "count_nonzero_axis_order_empty_dimensions_and_keepdims_match_numpy",
+    "rust.numeric-numeric-count-nonzero-axes": {
+      "marker": "count_nonzero_axis_order_empty_dimensions_and_keepdims_match_reference",
       "path": "bindings/ndarray_nonzero_tests.rs"
     },
-    "rust.numpy-numeric-argwhere": {
+    "rust.numeric-numeric-argwhere": {
       "marker": "argwhere_matches_rank_zero_one_two_and_exact_coordinate_order",
       "path": "bindings/ndarray_nonzero_tests.rs"
     },
-    "rust.numpy-numeric-nonzero-adversarial": {
+    "rust.numeric-numeric-nonzero-adversarial": {
       "marker": "nonzero_family_rejects_malformed_calls_without_partial_outputs",
       "path": "bindings/ndarray_nonzero_tests.rs"
     },
-    "rust.numpy-reduction-options": {
+    "rust.numeric-reduction-options": {
       "marker": "sum_where_and_initial_cover_broadcast_axes_and_empty_inputs",
       "path": "bindings/ndarray_reduction_option_tests.rs"
     },
-    "rust.numpy-reduction-outputs": {
+    "rust.numeric-reduction-outputs": {
       "marker": "reduction_destinations_require_exact_shapes_and_preserve_strided_storage",
       "path": "bindings/ndarray_reduction_option_tests.rs"
     },
-    "rust.numpy-ufunc-output-broadcast": {
+    "rust.numeric-ufunc-output-broadcast": {
       "marker": "ufunc_destinations_expand_broadcasts_and_masks_preserve_unselected_values",
       "path": "bindings/ndarray_memory_overlap_tests.rs"
     }
@@ -959,13 +959,13 @@
         "native.advanced-indexing",
         "native.coordinate-indexing",
         "native.coordinate-add-at",
-        "native.numpy-compress-output",
-        "rust.numpy-broadcasted-index-assignment",
-        "rust.numpy-boolean-prefix-indexing",
-        "rust.numpy-integer-index-dtypes",
-        "rust.numpy-index-errors",
-        "rust.numpy-index-casting",
-        "rust.numpy-strided-advanced-indexing",
+        "native.numeric-compress-output",
+        "rust.numeric-broadcasted-index-assignment",
+        "rust.numeric-boolean-prefix-indexing",
+        "rust.numeric-integer-index-dtypes",
+        "rust.numeric-index-errors",
+        "rust.numeric-index-casting",
+        "rust.numeric-strided-advanced-indexing",
         "rust.shape-along-axis",
         "terlan.multiarray-selection"
       ],
@@ -973,13 +973,13 @@
         "native.advanced-indexing",
         "native.coordinate-indexing",
         "native.coordinate-add-at",
-        "native.numpy-compress-output",
-        "rust.numpy-broadcasted-index-assignment",
-        "rust.numpy-boolean-prefix-indexing",
-        "rust.numpy-integer-index-dtypes",
-        "rust.numpy-index-errors",
-        "rust.numpy-index-casting",
-        "rust.numpy-strided-advanced-indexing",
+        "native.numeric-compress-output",
+        "rust.numeric-broadcasted-index-assignment",
+        "rust.numeric-boolean-prefix-indexing",
+        "rust.numeric-integer-index-dtypes",
+        "rust.numeric-index-errors",
+        "rust.numeric-index-casting",
+        "rust.numeric-strided-advanced-indexing",
         "rust.shape-along-axis",
         "terlan.multiarray-selection"
       ],
@@ -1001,38 +1001,38 @@
         "native.advanced-indexing",
         "native.coordinate-indexing",
         "native.coordinate-add-at",
-        "native.numpy-compress-output",
-        "rust.numpy-broadcasted-index-assignment",
-        "rust.numpy-boolean-prefix-indexing",
-        "rust.numpy-integer-index-dtypes",
-        "rust.numpy-index-casting",
-        "rust.numpy-strided-advanced-indexing",
+        "native.numeric-compress-output",
+        "rust.numeric-broadcasted-index-assignment",
+        "rust.numeric-boolean-prefix-indexing",
+        "rust.numeric-integer-index-dtypes",
+        "rust.numeric-index-casting",
+        "rust.numeric-strided-advanced-indexing",
         "rust.shape-along-axis",
         "terlan.multiarray-selection",
-        "terlan.numpy-index-casting",
-        "terlan.numpy-boolean-prefix-indexing",
-        "terlan.numpy-integer-index-dtypes",
-        "terlan.numpy-compress-output"
+        "terlan.numeric-index-casting",
+        "terlan.numeric-boolean-prefix-indexing",
+        "terlan.numeric-integer-index-dtypes",
+        "terlan.numeric-compress-output"
       ]
     },
     "array-completion": {
       "adversarial": [
         "native.completion",
         "native.completion-output",
-        "native.numpy-attributes-fill",
-        "terlan.numpy-attributes-fill",
-        "native.numpy-resize",
-        "native.numpy-resize-in-place"
+        "native.numeric-attributes-fill",
+        "terlan.numeric-attributes-fill",
+        "native.numeric-resize",
+        "native.numeric-resize-in-place"
       ],
       "boundary": [
         "native.completion",
         "native.completion-output",
-        "native.numpy-attributes-fill",
-        "terlan.numpy-attributes-fill",
-        "native.numpy-resize",
-        "terlan.numpy-resize",
-        "native.numpy-resize-in-place",
-        "terlan.numpy-resize-in-place"
+        "native.numeric-attributes-fill",
+        "terlan.numeric-attributes-fill",
+        "native.numeric-resize",
+        "terlan.numeric-resize",
+        "native.numeric-resize-in-place",
+        "terlan.numeric-resize-in-place"
       ],
       "members": [
         "choose",
@@ -1043,13 +1043,13 @@
       ],
       "positive": [
         "native.completion",
-        "native.numpy-attributes-fill",
-        "terlan.numpy-attributes-fill",
+        "native.numeric-attributes-fill",
+        "terlan.numeric-attributes-fill",
         "terlan.method-output-selection",
-        "native.numpy-resize",
-        "terlan.numpy-resize",
-        "native.numpy-resize-in-place",
-        "terlan.numpy-resize-in-place"
+        "native.numeric-resize",
+        "terlan.numeric-resize",
+        "native.numeric-resize-in-place",
+        "terlan.numeric-resize-in-place"
       ]
     },
     "arrow": {
@@ -1075,18 +1075,18 @@
         "native.clip",
         "native.complex-umath",
         "native.half",
-        "rust.numpy-stride-tricks-adversarial",
-        "rust.numpy-scalarmath-adversarial"
+        "rust.numeric-stride-tricks-adversarial",
+        "rust.numeric-scalarmath-adversarial"
       ],
       "boundary": [
         "native.broadcast",
         "native.clip",
         "native.complex-umath",
         "native.half",
-        "rust.numpy-stride-tricks",
-        "rust.numpy-stride-tricks-adversarial",
-        "rust.numpy-scalarmath",
-        "rust.numpy-numeric-bool-comparison"
+        "rust.numeric-stride-tricks",
+        "rust.numeric-stride-tricks-adversarial",
+        "rust.numeric-scalarmath",
+        "rust.numeric-numeric-bool-comparison"
       ],
       "members": [
         "broadcast_to",
@@ -1128,24 +1128,24 @@
         "terlan.complex-umath",
         "terlan.half",
         "terlan.clip",
-        "rust.numpy-stride-tricks",
-        "terlan.numpy-stride-tricks",
-        "rust.numpy-scalarmath",
-        "rust.numpy-numeric-bool-array",
-        "rust.numpy-numeric-bool-comparison"
+        "rust.numeric-stride-tricks",
+        "terlan.numeric-stride-tricks",
+        "rust.numeric-scalarmath",
+        "rust.numeric-numeric-bool-array",
+        "rust.numeric-numeric-bool-comparison"
       ]
     },
     "contractions": {
       "adversarial": [
         "native.linear-algebra-rejections",
         "native.linear-algebra-output",
-        "native.numpy-inner-vdot-rejections"
+        "native.numeric-inner-vdot-rejections"
       ],
       "boundary": [
         "native.linear-algebra-boundaries",
         "native.linear-algebra-output",
-        "native.numpy-inner-vdot",
-        "terlan.numpy-inner-vdot"
+        "native.numeric-inner-vdot",
+        "terlan.numeric-inner-vdot"
       ],
       "members": [
         "inner",
@@ -1156,8 +1156,8 @@
       ],
       "positive": [
         "native.linear-algebra-positive",
-        "native.numpy-inner-vdot",
-        "terlan.numpy-inner-vdot",
+        "native.numeric-inner-vdot",
+        "terlan.numeric-inner-vdot",
         "terlan.method-output-numeric"
       ]
     },
@@ -1165,12 +1165,12 @@
       "adversarial": [
         "native.creation",
         "native.creation-extra",
-        "rust.numpy-numeric-indices-adversarial"
+        "rust.numeric-numeric-indices-adversarial"
       ],
       "boundary": [
         "native.creation",
         "native.creation-extra",
-        "rust.numpy-numeric-indices"
+        "rust.numeric-numeric-indices"
       ],
       "members": [
         "empty",
@@ -1211,7 +1211,7 @@
       "positive": [
         "native.creation",
         "native.creation-extra",
-        "rust.numpy-numeric-indices"
+        "rust.numeric-numeric-indices"
       ]
     },
     "decomposition-core": {
@@ -1306,27 +1306,27 @@
     "histogram-numerical": {
       "adversarial": [
         "native.histogram-numerical",
-        "native.numpy-difference",
-        "native.numpy-gradient-adversarial",
-        "native.numpy-calculus-adversarial",
-        "native.numpy-counting-adversarial"
+        "native.numeric-difference",
+        "native.numeric-gradient-adversarial",
+        "native.numeric-calculus-adversarial",
+        "native.numeric-counting-adversarial"
       ],
       "boundary": [
         "native.histogram-numerical",
-        "native.numpy-difference",
-        "native.numpy-gradient",
-        "native.numpy-calculus",
-        "native.numpy-counting"
+        "native.numeric-difference",
+        "native.numeric-gradient",
+        "native.numeric-calculus",
+        "native.numeric-counting"
       ],
       "members": [
         "ndarray.array.histogram",
-        "ndarray.numpy.histogram",
+        "ndarray.numeric.histogram",
         "ndarray.array.histogram_bin_edges",
-        "ndarray.numpy.histogram_bin_edges",
+        "ndarray.numeric.histogram_bin_edges",
         "ndarray.array.histogramdd",
-        "ndarray.numpy.histogramdd",
+        "ndarray.numeric.histogramdd",
         "ndarray.array.bincount",
-        "ndarray.numpy.bincount",
+        "ndarray.numeric.bincount",
         "digitize",
         "difference",
         "difference_prepend",
@@ -1350,31 +1350,31 @@
       ],
       "positive": [
         "native.histogram-numerical",
-        "native.numpy-difference",
-        "terlan.numpy-difference",
-        "native.numpy-gradient",
-        "terlan.numpy-gradient",
-        "native.numpy-calculus",
-        "terlan.numpy-calculus",
-        "native.numpy-counting",
-        "terlan.numpy-counting"
+        "native.numeric-difference",
+        "terlan.numeric-difference",
+        "native.numeric-gradient",
+        "terlan.numeric-gradient",
+        "native.numeric-calculus",
+        "terlan.numeric-calculus",
+        "native.numeric-counting",
+        "terlan.numeric-counting"
       ]
     },
     "indexing": {
       "adversarial": [
         "native.indexing",
-        "native.numpy-take-dtypes",
-        "native.numpy-take-shaped-output",
+        "native.numeric-take-dtypes",
+        "native.numeric-take-shaped-output",
         "native.scalar-conversion",
-        "rust.numpy-index-errors",
+        "rust.numeric-index-errors",
         "terlan.multiarray-selection"
       ],
       "boundary": [
         "native.indexing",
-        "native.numpy-take-dtypes",
-        "native.numpy-take-shaped-output",
+        "native.numeric-take-dtypes",
+        "native.numeric-take-shaped-output",
         "native.scalar-conversion",
-        "rust.numpy-index-errors",
+        "rust.numeric-index-errors",
         "terlan.multiarray-selection"
       ],
       "members": [
@@ -1400,13 +1400,13 @@
       ],
       "positive": [
         "native.indexing",
-        "native.numpy-take-dtypes",
-        "native.numpy-take-shaped-output",
+        "native.numeric-take-dtypes",
+        "native.numeric-take-shaped-output",
         "native.scalar-conversion",
-        "rust.numpy-basic-index-views",
+        "rust.numeric-basic-index-views",
         "terlan.scalar-conversion",
         "terlan.multiarray-selection",
-        "terlan.numpy-take-shaped-output"
+        "terlan.numeric-take-shaped-output"
       ]
     },
     "linalg-completion": {
@@ -1452,13 +1452,13 @@
     "nonzero": {
       "adversarial": [
         "native.nonzero",
-        "rust.numpy-numeric-nonzero-adversarial"
+        "rust.numeric-numeric-nonzero-adversarial"
       ],
       "boundary": [
         "native.nonzero",
-        "rust.numpy-numeric-nonzero-scalar",
-        "rust.numpy-numeric-count-nonzero-axes",
-        "rust.numpy-numeric-argwhere"
+        "rust.numeric-numeric-nonzero-scalar",
+        "rust.numeric-numeric-count-nonzero-axes",
+        "rust.numeric-numeric-argwhere"
       ],
       "members": [
         "count_nonzero",
@@ -1469,22 +1469,22 @@
       ],
       "positive": [
         "native.nonzero",
-        "rust.numpy-numeric-nonzero-scalar",
-        "rust.numpy-numeric-nonzero-coordinates",
-        "rust.numpy-numeric-count-nonzero-axes",
-        "rust.numpy-numeric-argwhere"
+        "rust.numeric-numeric-nonzero-scalar",
+        "rust.numeric-numeric-nonzero-coordinates",
+        "rust.numeric-numeric-count-nonzero-axes",
+        "rust.numeric-numeric-argwhere"
       ]
     },
     "numeric-ufunc": {
       "adversarial": [
         "native.numeric-ufunc",
         "native.half",
-        "rust.numpy-scalarmath-adversarial"
+        "rust.numeric-scalarmath-adversarial"
       ],
       "boundary": [
         "native.numeric-ufunc",
         "native.half",
-        "rust.numpy-scalarmath"
+        "rust.numeric-scalarmath"
       ],
       "members": [
         "bitwise_and",
@@ -1514,20 +1514,20 @@
         "native.half",
         "terlan.half",
         "terlan.half-nextafter",
-        "rust.numpy-scalarmath"
+        "rust.numeric-scalarmath"
       ]
     },
-    "numpy-data-completion": {
+    "numeric-data-completion": {
       "adversarial": [
-        "rust.numpy-data-completion",
-        "rust.numpy-bit-packing",
-        "rust.numpy-nan-cumulative"
+        "rust.numeric-data-completion",
+        "rust.numeric-bit-packing",
+        "rust.numeric-nan-cumulative"
       ],
       "boundary": [
-        "rust.numpy-data-completion",
-        "rust.numpy-bit-packing",
-        "rust.numpy-nan-cumulative",
-        "terlan.numpy-nan-cumulative"
+        "rust.numeric-data-completion",
+        "rust.numeric-bit-packing",
+        "rust.numeric-nan-cumulative",
+        "terlan.numeric-nan-cumulative"
       ],
       "members": [
         "frombuffer",
@@ -1546,29 +1546,29 @@
         "unpackbits_axis_all"
       ],
       "positive": [
-        "rust.numpy-data-completion",
-        "rust.numpy-bit-packing",
-        "rust.numpy-nan-cumulative",
-        "terlan.numpy-nan-cumulative"
+        "rust.numeric-data-completion",
+        "rust.numeric-bit-packing",
+        "rust.numeric-nan-cumulative",
+        "terlan.numeric-nan-cumulative"
       ]
     },
-    "numpy-numeric-completion": {
+    "numeric-numeric-completion": {
       "adversarial": [
-        "rust.numpy-numeric-completion",
+        "rust.numeric-numeric-completion",
         "rust.half-spacing",
         "rust.average",
-        "rust.numpy-type-check-completion",
-        "rust.numpy-function-base-adversarial"
+        "rust.numeric-type-check-completion",
+        "rust.numeric-function-base-adversarial"
       ],
       "boundary": [
-        "rust.numpy-numeric-completion",
-        "rust.numpy-allclose-parameter-factories",
+        "rust.numeric-numeric-completion",
+        "rust.numeric-allclose-parameter-factories",
         "rust.half-spacing",
         "native.average",
         "rust.average",
-        "rust.numpy-type-check-completion",
-        "terlan.numpy-type-check-completion",
-        "rust.numpy-function-base"
+        "rust.numeric-type-check-completion",
+        "terlan.numeric-type-check-completion",
+        "rust.numeric-function-base"
       ],
       "members": [
         "allclose",
@@ -1577,8 +1577,8 @@
         "array_equal",
         "array_equal_nan",
         "array_equiv",
-        "ndarray.numpy.asarray_chkfinite",
-        "ndarray.numpy.asarray_chkfinite_as",
+        "ndarray.numeric.asarray_chkfinite",
+        "ndarray.numeric.asarray_chkfinite_as",
         "asfarray",
         "average",
         "average_weighted",
@@ -1620,41 +1620,41 @@
         "nan_to_num_into"
       ],
       "positive": [
-        "rust.numpy-numeric-completion",
-        "rust.numpy-allclose-parameter-factories",
+        "rust.numeric-numeric-completion",
+        "rust.numeric-allclose-parameter-factories",
         "rust.half-spacing",
         "terlan.half",
         "native.average",
         "rust.average",
         "terlan.average",
-        "rust.numpy-type-check-completion",
-        "terlan.numpy-type-check-completion",
-        "rust.numpy-function-base"
+        "rust.numeric-type-check-completion",
+        "terlan.numeric-type-check-completion",
+        "rust.numeric-function-base"
       ]
     },
-    "numpy-shape-completion": {
+    "numeric-shape-completion": {
       "adversarial": [
-        "rust.numpy-shape-completion",
-        "rust.numpy-block",
-        "rust.numpy-meshgrid",
-        "rust.numpy-triangle-indices",
-        "rust.numpy-rank-stack-split",
-        "rust.numpy-index-tricks-adversarial",
-        "rust.numpy-memory-overlap-adversarial",
-        "rust.numpy-function-base-adversarial"
+        "rust.numeric-shape-completion",
+        "rust.numeric-block",
+        "rust.numeric-meshgrid",
+        "rust.numeric-triangle-indices",
+        "rust.numeric-rank-stack-split",
+        "rust.numeric-index-tricks-adversarial",
+        "rust.numeric-memory-overlap-adversarial",
+        "rust.numeric-function-base-adversarial"
       ],
       "boundary": [
-        "rust.numpy-shape-completion",
-        "rust.numpy-block",
-        "rust.numpy-meshgrid",
-        "rust.numpy-triangle-indices",
-        "rust.numpy-rank-stack-split",
-        "terlan.numpy-rank-stack-split",
-        "rust.numpy-index-tricks",
-        "terlan.numpy-index-tricks",
-        "rust.numpy-memory-overlap",
-        "terlan.numpy-memory-overlap",
-        "rust.numpy-function-base"
+        "rust.numeric-shape-completion",
+        "rust.numeric-block",
+        "rust.numeric-meshgrid",
+        "rust.numeric-triangle-indices",
+        "rust.numeric-rank-stack-split",
+        "terlan.numeric-rank-stack-split",
+        "rust.numeric-index-tricks",
+        "terlan.numeric-index-tricks",
+        "rust.numeric-memory-overlap",
+        "terlan.numeric-memory-overlap",
+        "rust.numeric-function-base"
       ],
       "members": [
         "alen",
@@ -1662,12 +1662,12 @@
         "broadcast_arrays",
         "broadcast_shapes",
         "column_stack",
-        "ndarray.numpy.copyto",
-        "ndarray.numpy.copyto_casting",
-        "ndarray.numpy.copyto_where",
-        "ndarray.numpy.delete",
-        "ndarray.numpy.delete_axis",
-        "ndarray.numpy.delete_mask_axis",
+        "ndarray.numeric.copyto",
+        "ndarray.numeric.copyto_casting",
+        "ndarray.numeric.copyto_where",
+        "ndarray.numeric.delete",
+        "ndarray.numeric.delete_axis",
+        "ndarray.numeric.delete_mask_axis",
         "diag",
         "diag_indices",
         "diag_indices_from",
@@ -1678,10 +1678,10 @@
         "full_like",
         "hsplit",
         "hstack",
-        "ndarray.numpy.insert",
-        "ndarray.numpy.insert_indexes",
-        "ndarray.numpy.insert_scalar_axis",
-        "ndarray.numpy.insert_indexes_axis",
+        "ndarray.numeric.insert",
+        "ndarray.numeric.insert_indexes",
+        "ndarray.numeric.insert_scalar_axis",
+        "ndarray.numeric.insert_indexes_axis",
         "internal_overlap",
         "ix_",
         "may_share_memory",
@@ -1702,30 +1702,30 @@
         "vstack"
       ],
       "positive": [
-        "rust.numpy-shape-completion",
-        "rust.numpy-block",
-        "terlan.numpy-block",
-        "rust.numpy-meshgrid",
-        "rust.numpy-triangle-indices",
-        "rust.numpy-rank-stack-split",
-        "terlan.numpy-rank-stack-split",
-        "terlan.numpy-meshgrid",
-        "rust.numpy-index-tricks",
-        "terlan.numpy-index-tricks",
-        "rust.numpy-memory-overlap",
-        "terlan.numpy-memory-overlap",
-        "rust.numpy-function-base"
+        "rust.numeric-shape-completion",
+        "rust.numeric-block",
+        "terlan.numeric-block",
+        "rust.numeric-meshgrid",
+        "rust.numeric-triangle-indices",
+        "rust.numeric-rank-stack-split",
+        "terlan.numeric-rank-stack-split",
+        "terlan.numeric-meshgrid",
+        "rust.numeric-index-tricks",
+        "terlan.numeric-index-tricks",
+        "rust.numeric-memory-overlap",
+        "terlan.numeric-memory-overlap",
+        "rust.numeric-function-base"
       ]
     },
-    "numpy-ufunc-output": {
+    "numeric-ufunc-output": {
       "adversarial": [
-        "rust.numpy-ufunc-output-adversarial",
-        "rust.numpy-numeric-bool-adversarial"
+        "rust.numeric-ufunc-output-adversarial",
+        "rust.numeric-numeric-bool-adversarial"
       ],
       "boundary": [
-        "rust.numpy-ufunc-output-overlap",
-        "terlan.numpy-ufunc-output-overlap",
-        "rust.numpy-numeric-bool-array"
+        "rust.numeric-ufunc-output-overlap",
+        "terlan.numeric-ufunc-output-overlap",
+        "rust.numeric-numeric-bool-array"
       ],
       "members": [
         "add_at",
@@ -1745,17 +1745,17 @@
         "reciprocal_where_into"
       ],
       "positive": [
-        "rust.numpy-ufunc-output-overlap",
-        "terlan.numpy-ufunc-output-overlap",
-        "rust.numpy-numeric-bool-array"
+        "rust.numeric-ufunc-output-overlap",
+        "terlan.numeric-ufunc-output-overlap",
+        "rust.numeric-numeric-bool-array"
       ]
     },
-    "numpy-histogram2d": {
+    "numeric-histogram2d": {
       "adversarial": [
-        "rust.numpy-histogram2d"
+        "rust.numeric-histogram2d"
       ],
       "boundary": [
-        "rust.numpy-histogram2d"
+        "rust.numeric-histogram2d"
       ],
       "members": [
         "histogram2d",
@@ -1765,16 +1765,16 @@
         "histogram2d_y_edges"
       ],
       "positive": [
-        "rust.numpy-histogram2d"
+        "rust.numeric-histogram2d"
       ]
     },
-    "numpy-histogram": {
+    "numeric-histogram": {
       "adversarial": [
-        "rust.numpy-histogram"
+        "rust.numeric-histogram"
       ],
       "boundary": [
-        "rust.numpy-histogram",
-        "terlan.numpy-histogram"
+        "rust.numeric-histogram",
+        "terlan.numeric-histogram"
       ],
       "members": [
         "histogram_range",
@@ -1787,36 +1787,36 @@
         "histogram_bin_edges_estimator"
       ],
       "positive": [
-        "rust.numpy-histogram",
-        "terlan.numpy-histogram"
+        "rust.numeric-histogram",
+        "terlan.numeric-histogram"
       ]
     },
-    "numpy-histogramdd": {
+    "numeric-histogramdd": {
       "adversarial": [
-        "rust.numpy-histogramdd"
+        "rust.numeric-histogramdd"
       ],
       "boundary": [
-        "rust.numpy-histogramdd",
-        "terlan.numpy-histogramdd"
+        "rust.numeric-histogramdd",
+        "terlan.numeric-histogramdd"
       ],
       "members": [
         "histogramdd_weighted"
       ],
       "positive": [
-        "rust.numpy-histogramdd",
-        "terlan.numpy-histogramdd"
+        "rust.numeric-histogramdd",
+        "terlan.numeric-histogramdd"
       ]
     },
     "ordering": {
       "adversarial": [
         "native.ordering",
-        "native.numpy-lexsort-axis",
+        "native.numeric-lexsort-axis",
         "native.partition-sequences"
       ],
       "boundary": [
         "native.ordering",
-        "native.numpy-lexsort",
-        "native.numpy-lexsort-axis",
+        "native.numeric-lexsort",
+        "native.numeric-lexsort-axis",
         "native.partition-fuzz",
         "native.partition-sequences",
         "native.sorting"
@@ -1844,14 +1844,14 @@
       ],
       "positive": [
         "native.ordering",
-        "native.numpy-lexsort",
-        "native.numpy-lexsort-axis",
+        "native.numeric-lexsort",
+        "native.numeric-lexsort-axis",
         "native.partition-fuzz",
         "native.partition-sequences",
         "native.sorting",
         "terlan.partition-sequences",
         "terlan.sorting",
-        "terlan.numpy-lexsort-axis"
+        "terlan.numeric-lexsort-axis"
       ]
     },
     "polynomial": {
@@ -1881,11 +1881,11 @@
     "polynomial-chebyshev": {
       "adversarial": [
         "rust.polynomial-chebyshev",
-        "rust.polynomial-basis-numpy-completion"
+        "rust.polynomial-basis-numeric-completion"
       ],
       "boundary": [
         "rust.polynomial-chebyshev",
-        "rust.polynomial-basis-numpy-completion"
+        "rust.polynomial-basis-numeric-completion"
       ],
       "members": [
         "cheb2poly",
@@ -1925,18 +1925,18 @@
       ],
       "positive": [
         "rust.polynomial-chebyshev",
-        "rust.polynomial-basis-numpy-completion",
-        "terlan.polynomial-chebyshev-numpy-completion"
+        "rust.polynomial-basis-numeric-completion",
+        "terlan.polynomial-chebyshev-numeric-completion"
       ]
     },
     "polynomial-legendre": {
       "adversarial": [
         "rust.polynomial-legendre",
-        "rust.polynomial-basis-numpy-completion"
+        "rust.polynomial-basis-numeric-completion"
       ],
       "boundary": [
         "rust.polynomial-legendre",
-        "rust.polynomial-basis-numpy-completion"
+        "rust.polynomial-basis-numeric-completion"
       ],
       "members": [
         "leg2poly",
@@ -1973,8 +1973,8 @@
       ],
       "positive": [
         "rust.polynomial-legendre",
-        "rust.polynomial-basis-numpy-completion",
-        "terlan.polynomial-legendre-numpy-completion"
+        "rust.polynomial-basis-numeric-completion",
+        "terlan.polynomial-legendre-numeric-completion"
       ]
     },
     "polynomial-power": {
@@ -2003,12 +2003,12 @@
         "rust.polynomial-power"
       ]
     },
-    "polynomial-numpy-completion": {
+    "polynomial-numeric-completion": {
       "adversarial": [
-        "rust.polynomial-numpy-completion"
+        "rust.polynomial-numeric-completion"
       ],
       "boundary": [
-        "rust.polynomial-numpy-completion"
+        "rust.polynomial-numeric-completion"
       ],
       "members": [
         "polyder_axis",
@@ -2020,7 +2020,7 @@
         "polyfit_weighted_covariance"
       ],
       "positive": [
-        "rust.polynomial-numpy-completion"
+        "rust.polynomial-numeric-completion"
       ]
     },
     "random": {
@@ -2133,7 +2133,7 @@
         "native.boolean-reduction",
         "native.reduction",
         "native.reduction-where",
-        "native.numpy-numeric-std-var"
+        "native.numeric-numeric-std-var"
       ],
       "members": [
         "product",
@@ -2168,7 +2168,7 @@
         "native.boolean-reduction",
         "native.reduction",
         "terlan.boolean-reduction",
-        "native.numpy-numeric-std-var",
+        "native.numeric-numeric-std-var",
         "terlan.statistic-options",
         "terlan.method-output-selection"
       ]
@@ -2245,42 +2245,42 @@
     },
     "shape": {
       "adversarial": [
-        "native.numpy-methods-order",
+        "native.numeric-methods-order",
         "native.shape",
         "native.shape-extra",
         "native.padding",
         "terlan.padding",
         "rust.shape-composition",
         "rust.shape-concatenate-stack",
-        "rust.numpy-concatenate-flat",
-        "rust.numpy-concatenate-output",
+        "rust.numeric-concatenate-flat",
+        "rust.numeric-concatenate-output",
         "rust.shape-expand-squeeze",
-        "rust.numpy-basic-index-views",
+        "rust.numeric-basic-index-views",
         "rust.shape-tile",
-        "rust.numpy-atleast-dimensions",
-        "rust.numpy-numeric-roll-adversarial",
-        "rust.numpy-numeric-axis-movement-adversarial"
+        "rust.numeric-atleast-dimensions",
+        "rust.numeric-numeric-roll-adversarial",
+        "rust.numeric-numeric-axis-movement-adversarial"
       ],
       "boundary": [
-        "native.numpy-methods-order",
+        "native.numeric-methods-order",
         "native.shape",
         "native.shape-extra",
         "native.padding",
         "terlan.padding",
         "rust.shape-composition",
         "rust.shape-concatenate-stack",
-        "rust.numpy-concatenate-flat",
-        "rust.numpy-concatenate-output",
+        "rust.numeric-concatenate-flat",
+        "rust.numeric-concatenate-output",
         "rust.shape-expand-squeeze",
-        "rust.numpy-basic-index-views",
+        "rust.numeric-basic-index-views",
         "rust.shape-tile",
-        "rust.numpy-atleast-dimensions",
-        "terlan.numpy-atleast-dimensions",
-        "terlan.numpy-concatenate",
+        "rust.numeric-atleast-dimensions",
+        "terlan.numeric-atleast-dimensions",
+        "terlan.numeric-concatenate",
         "terlan.multiarray-selection",
-        "terlan.numpy-flip-rot90",
-        "rust.numpy-numeric-roll",
-        "rust.numpy-numeric-axis-movement"
+        "terlan.numeric-flip-rot90",
+        "rust.numeric-numeric-roll",
+        "rust.numeric-numeric-axis-movement"
       ],
       "members": [
         "ndarray.array.expand_dims",
@@ -2335,26 +2335,26 @@
         "rot90"
       ],
       "positive": [
-        "native.numpy-methods-order",
-        "terlan.numpy-methods-order",
+        "native.numeric-methods-order",
+        "terlan.numeric-methods-order",
         "native.shape",
         "native.shape-extra",
         "native.padding",
         "terlan.padding",
         "rust.shape-composition",
         "rust.shape-concatenate-stack",
-        "rust.numpy-concatenate-flat",
-        "rust.numpy-concatenate-output",
+        "rust.numeric-concatenate-flat",
+        "rust.numeric-concatenate-output",
         "rust.shape-expand-squeeze",
-        "rust.numpy-basic-index-views",
+        "rust.numeric-basic-index-views",
         "rust.shape-tile",
-        "rust.numpy-atleast-dimensions",
-        "terlan.numpy-atleast-dimensions",
-        "terlan.numpy-concatenate",
+        "rust.numeric-atleast-dimensions",
+        "terlan.numeric-atleast-dimensions",
+        "terlan.numeric-concatenate",
         "terlan.multiarray-selection",
-        "terlan.numpy-flip-rot90",
-        "rust.numpy-numeric-roll",
-        "rust.numpy-numeric-axis-movement"
+        "terlan.numeric-flip-rot90",
+        "rust.numeric-numeric-roll",
+        "rust.numeric-numeric-axis-movement"
       ]
     },
     "split": {
@@ -2457,16 +2457,16 @@
         "native.unary-output",
         "native.complex-umath",
         "native.half",
-        "rust.numpy-scalarmath-adversarial"
+        "rust.numeric-scalarmath-adversarial"
       ],
       "boundary": [
         "native.unary",
         "native.unary-output",
         "native.complex-umath",
         "native.half",
-        "rust.numpy-scalarmath",
-        "rust.numpy-numeric-bool-array",
-        "rust.numpy-numeric-bool-comparison"
+        "rust.numeric-scalarmath",
+        "rust.numeric-numeric-bool-array",
+        "rust.numeric-numeric-bool-comparison"
       ],
       "members": [
         "negative",
@@ -2514,18 +2514,18 @@
         "terlan.half",
         "terlan.method-output-numeric",
         "terlan.scalar-conversion",
-        "rust.numpy-scalarmath",
-        "rust.numpy-numeric-bool-array",
-        "rust.numpy-numeric-bool-comparison"
+        "rust.numeric-scalarmath",
+        "rust.numeric-numeric-bool-array",
+        "rust.numeric-numeric-bool-comparison"
       ]
     },
-    "numpy-nan-reductions": {
+    "numeric-nan-reductions": {
       "adversarial": [
-        "rust.numpy-nan-reductions"
+        "rust.numeric-nan-reductions"
       ],
       "boundary": [
-        "rust.numpy-nan-reductions",
-        "terlan.numpy-nan-reductions"
+        "rust.numeric-nan-reductions",
+        "terlan.numeric-nan-reductions"
       ],
       "members": [
         "nansum",
@@ -2551,17 +2551,17 @@
         "nanstd_into"
       ],
       "positive": [
-        "rust.numpy-nan-reductions",
-        "terlan.numpy-nan-reductions"
+        "rust.numeric-nan-reductions",
+        "terlan.numeric-nan-reductions"
       ]
     },
-    "numpy-nan-cumulative-output": {
+    "numeric-nan-cumulative-output": {
       "adversarial": [
-        "rust.numpy-nan-cumulative"
+        "rust.numeric-nan-cumulative"
       ],
       "boundary": [
-        "rust.numpy-nan-cumulative",
-        "terlan.numpy-nan-cumulative"
+        "rust.numeric-nan-cumulative",
+        "terlan.numeric-nan-cumulative"
       ],
       "members": [
         "nancumsum_flat",
@@ -2574,8 +2574,8 @@
         "nancumprod_flat_into"
       ],
       "positive": [
-        "rust.numpy-nan-cumulative",
-        "terlan.numpy-nan-cumulative"
+        "rust.numeric-nan-cumulative",
+        "terlan.numeric-nan-cumulative"
       ]
     }
   },
@@ -2615,13 +2615,13 @@
     },
     "fortran_contiguous_code": {
       "adversarial": [
-        "rust.numpy-array-conversion"
+        "rust.numeric-array-conversion"
       ],
       "boundary": [
-        "rust.numpy-array-conversion"
+        "rust.numeric-array-conversion"
       ],
       "positive": [
-        "terlan.numpy-array-conversion"
+        "terlan.numeric-array-conversion"
       ]
     },
     "device_type_code": {
@@ -2986,365 +2986,365 @@
       ]
     },
     "outer_into": {
-      "adversarial": ["rust.numpy-reduction-options"],
-      "boundary": ["rust.numpy-reduction-options"],
-      "positive": ["rust.numpy-reduction-options"]
+      "adversarial": ["rust.numeric-reduction-options"],
+      "boundary": ["rust.numeric-reduction-options"],
+      "positive": ["rust.numeric-reduction-options"]
     },
     "sum_into": {
-      "adversarial": ["rust.numpy-reduction-outputs"],
-      "boundary": ["rust.numpy-reduction-outputs"],
-      "positive": ["rust.numpy-reduction-outputs"]
+      "adversarial": ["rust.numeric-reduction-outputs"],
+      "boundary": ["rust.numeric-reduction-outputs"],
+      "positive": ["rust.numeric-reduction-outputs"]
     },
     "product_into": {
-      "adversarial": ["rust.numpy-reduction-outputs"],
-      "boundary": ["rust.numpy-reduction-outputs"],
-      "positive": ["rust.numpy-reduction-outputs"]
+      "adversarial": ["rust.numeric-reduction-outputs"],
+      "boundary": ["rust.numeric-reduction-outputs"],
+      "positive": ["rust.numeric-reduction-outputs"]
     },
     "minimum_into": {
-      "adversarial": ["rust.numpy-reduction-outputs"],
-      "boundary": ["rust.numpy-reduction-outputs"],
-      "positive": ["rust.numpy-reduction-outputs"]
+      "adversarial": ["rust.numeric-reduction-outputs"],
+      "boundary": ["rust.numeric-reduction-outputs"],
+      "positive": ["rust.numeric-reduction-outputs"]
     },
     "maximum_into": {
-      "adversarial": ["rust.numpy-reduction-outputs"],
-      "boundary": ["rust.numpy-reduction-outputs"],
-      "positive": ["rust.numpy-reduction-outputs"]
+      "adversarial": ["rust.numeric-reduction-outputs"],
+      "boundary": ["rust.numeric-reduction-outputs"],
+      "positive": ["rust.numeric-reduction-outputs"]
     },
     "sum_where": {
-      "adversarial": ["rust.numpy-reduction-options"],
-      "boundary": ["rust.numpy-reduction-options"],
-      "positive": ["rust.numpy-reduction-options"]
+      "adversarial": ["rust.numeric-reduction-options"],
+      "boundary": ["rust.numeric-reduction-options"],
+      "positive": ["rust.numeric-reduction-options"]
     },
     "sum_initial": {
-      "adversarial": ["rust.numpy-reduction-options"],
-      "boundary": ["rust.numpy-reduction-options"],
-      "positive": ["rust.numpy-reduction-options"]
+      "adversarial": ["rust.numeric-reduction-options"],
+      "boundary": ["rust.numeric-reduction-options"],
+      "positive": ["rust.numeric-reduction-options"]
     },
     "sum_where_initial": {
-      "adversarial": ["rust.numpy-reduction-options"],
-      "boundary": ["rust.numpy-reduction-options"],
-      "positive": ["rust.numpy-reduction-options"]
+      "adversarial": ["rust.numeric-reduction-options"],
+      "boundary": ["rust.numeric-reduction-options"],
+      "positive": ["rust.numeric-reduction-options"]
     },
     "minimum_initial": {
-      "adversarial": ["rust.numpy-reduction-options"],
-      "boundary": ["rust.numpy-reduction-options"],
-      "positive": ["rust.numpy-reduction-options"]
+      "adversarial": ["rust.numeric-reduction-options"],
+      "boundary": ["rust.numeric-reduction-options"],
+      "positive": ["rust.numeric-reduction-options"]
     },
     "maximum_initial": {
-      "adversarial": ["rust.numpy-reduction-options"],
-      "boundary": ["rust.numpy-reduction-options"],
-      "positive": ["rust.numpy-reduction-options"]
+      "adversarial": ["rust.numeric-reduction-options"],
+      "boundary": ["rust.numeric-reduction-options"],
+      "positive": ["rust.numeric-reduction-options"]
     },
     "minimum_where": {
-      "adversarial": ["rust.numpy-reduction-options"],
-      "boundary": ["rust.numpy-reduction-options"],
-      "positive": ["rust.numpy-reduction-options"]
+      "adversarial": ["rust.numeric-reduction-options"],
+      "boundary": ["rust.numeric-reduction-options"],
+      "positive": ["rust.numeric-reduction-options"]
     },
     "maximum_where": {
-      "adversarial": ["rust.numpy-reduction-options"],
-      "boundary": ["rust.numpy-reduction-options"],
-      "positive": ["rust.numpy-reduction-options"]
+      "adversarial": ["rust.numeric-reduction-options"],
+      "boundary": ["rust.numeric-reduction-options"],
+      "positive": ["rust.numeric-reduction-options"]
     },
     "minimum_where_initial": {
-      "adversarial": ["rust.numpy-reduction-options"],
-      "boundary": ["rust.numpy-reduction-options"],
-      "positive": ["rust.numpy-reduction-options"]
+      "adversarial": ["rust.numeric-reduction-options"],
+      "boundary": ["rust.numeric-reduction-options"],
+      "positive": ["rust.numeric-reduction-options"]
     },
     "maximum_where_initial": {
-      "adversarial": ["rust.numpy-reduction-options"],
-      "boundary": ["rust.numpy-reduction-options"],
-      "positive": ["rust.numpy-reduction-options"]
+      "adversarial": ["rust.numeric-reduction-options"],
+      "boundary": ["rust.numeric-reduction-options"],
+      "positive": ["rust.numeric-reduction-options"]
     },
     "fmin_reduce": {
-      "adversarial": ["rust.numpy-reduction-options"],
-      "boundary": ["rust.numpy-reduction-options"],
-      "positive": ["rust.numpy-reduction-options"]
+      "adversarial": ["rust.numeric-reduction-options"],
+      "boundary": ["rust.numeric-reduction-options"],
+      "positive": ["rust.numeric-reduction-options"]
     },
     "fmax_reduce": {
-      "adversarial": ["rust.numpy-reduction-options"],
-      "boundary": ["rust.numpy-reduction-options"],
-      "positive": ["rust.numpy-reduction-options"]
+      "adversarial": ["rust.numeric-reduction-options"],
+      "boundary": ["rust.numeric-reduction-options"],
+      "positive": ["rust.numeric-reduction-options"]
     },
     "bitwise_and_reduce": {
-      "adversarial": ["rust.numpy-reduction-options"],
-      "boundary": ["rust.numpy-reduction-options"],
-      "positive": ["rust.numpy-reduction-options"]
+      "adversarial": ["rust.numeric-reduction-options"],
+      "boundary": ["rust.numeric-reduction-options"],
+      "positive": ["rust.numeric-reduction-options"]
     },
     "bitwise_or_reduce": {
-      "adversarial": ["rust.numpy-reduction-options"],
-      "boundary": ["rust.numpy-reduction-options"],
-      "positive": ["rust.numpy-reduction-options"]
+      "adversarial": ["rust.numeric-reduction-options"],
+      "boundary": ["rust.numeric-reduction-options"],
+      "positive": ["rust.numeric-reduction-options"]
     },
     "bitwise_xor_reduce": {
-      "adversarial": ["rust.numpy-reduction-options"],
-      "boundary": ["rust.numpy-reduction-options"],
-      "positive": ["rust.numpy-reduction-options"]
+      "adversarial": ["rust.numeric-reduction-options"],
+      "boundary": ["rust.numeric-reduction-options"],
+      "positive": ["rust.numeric-reduction-options"]
     }
   },
   "extension_functions": {
     "fill_diagonal": {
       "adversarial": [
-        "rust.numpy-index-tricks-adversarial"
+        "rust.numeric-index-tricks-adversarial"
       ],
       "boundary": [
-        "rust.numpy-index-tricks",
-        "terlan.numpy-index-tricks"
+        "rust.numeric-index-tricks",
+        "terlan.numeric-index-tricks"
       ],
       "positive": [
-        "rust.numpy-index-tricks",
-        "terlan.numpy-index-tricks"
+        "rust.numeric-index-tricks",
+        "terlan.numeric-index-tricks"
       ]
     },
     "ravel_multi_index": {
       "adversarial": [
-        "rust.numpy-index-tricks-adversarial"
+        "rust.numeric-index-tricks-adversarial"
       ],
       "boundary": [
-        "rust.numpy-index-tricks",
-        "terlan.numpy-index-tricks"
+        "rust.numeric-index-tricks",
+        "terlan.numeric-index-tricks"
       ],
       "positive": [
-        "rust.numpy-index-tricks",
-        "terlan.numpy-index-tricks"
+        "rust.numeric-index-tricks",
+        "terlan.numeric-index-tricks"
       ]
     },
     "unravel_index": {
       "adversarial": [
-        "rust.numpy-index-tricks-adversarial"
+        "rust.numeric-index-tricks-adversarial"
       ],
       "boundary": [
-        "rust.numpy-index-tricks",
-        "terlan.numpy-index-tricks"
+        "rust.numeric-index-tricks",
+        "terlan.numeric-index-tricks"
       ],
       "positive": [
-        "rust.numpy-index-tricks",
-        "terlan.numpy-index-tricks"
+        "rust.numeric-index-tricks",
+        "terlan.numeric-index-tricks"
       ]
     },
     "block": {
       "adversarial": [
-        "rust.numpy-block"
+        "rust.numeric-block"
       ],
       "boundary": [
-        "rust.numpy-block",
-        "terlan.numpy-block"
+        "rust.numeric-block",
+        "terlan.numeric-block"
       ],
       "positive": [
-        "rust.numpy-block",
-        "terlan.numpy-block"
+        "rust.numeric-block",
+        "terlan.numeric-block"
       ]
     },
     "meshgrid": {
       "adversarial": [
-        "rust.numpy-meshgrid"
+        "rust.numeric-meshgrid"
       ],
       "boundary": [
-        "rust.numpy-meshgrid"
+        "rust.numeric-meshgrid"
       ],
       "positive": [
-        "terlan.numpy-meshgrid"
+        "terlan.numeric-meshgrid"
       ]
     },
     "take": {
       "adversarial": [
-        "native.numpy-take-shaped-output"
+        "native.numeric-take-shaped-output"
       ],
       "boundary": [
-        "native.numpy-take-shaped-output",
-        "terlan.numpy-take-shaped-output"
+        "native.numeric-take-shaped-output",
+        "terlan.numeric-take-shaped-output"
       ],
       "positive": [
-        "native.numpy-take-shaped-output",
-        "terlan.numpy-take-shaped-output"
+        "native.numeric-take-shaped-output",
+        "terlan.numeric-take-shaped-output"
       ]
     },
     "take_into": {
       "adversarial": [
-        "native.numpy-take-shaped-output"
+        "native.numeric-take-shaped-output"
       ],
       "boundary": [
-        "native.numpy-take-shaped-output",
-        "terlan.numpy-take-shaped-output"
+        "native.numeric-take-shaped-output",
+        "terlan.numeric-take-shaped-output"
       ],
       "positive": [
-        "native.numpy-take-shaped-output",
-        "terlan.numpy-take-shaped-output"
+        "native.numeric-take-shaped-output",
+        "terlan.numeric-take-shaped-output"
       ]
     },
     "astype_with": {
       "adversarial": [
-        "rust.numpy-array-conversion"
+        "rust.numeric-array-conversion"
       ],
       "boundary": [
-        "rust.numpy-array-conversion"
+        "rust.numeric-array-conversion"
       ],
       "positive": [
-        "terlan.numpy-array-conversion"
+        "terlan.numeric-array-conversion"
       ]
     },
     "copy_with_order": {
       "adversarial": [
-        "rust.numpy-array-conversion"
+        "rust.numeric-array-conversion"
       ],
       "boundary": [
-        "rust.numpy-array-conversion"
+        "rust.numeric-array-conversion"
       ],
       "positive": [
-        "terlan.numpy-array-conversion"
+        "terlan.numeric-array-conversion"
       ]
     },
     "reshape_with_order": {
       "adversarial": [
-        "native.numpy-methods-order"
+        "native.numeric-methods-order"
       ],
       "boundary": [
-        "native.numpy-methods-order"
+        "native.numeric-methods-order"
       ],
       "positive": [
-        "terlan.numpy-methods-order"
+        "terlan.numeric-methods-order"
       ]
     },
     "ravel_with_order": {
       "adversarial": [
-        "native.numpy-methods-order"
+        "native.numeric-methods-order"
       ],
       "boundary": [
-        "native.numpy-methods-order"
+        "native.numeric-methods-order"
       ],
       "positive": [
-        "terlan.numpy-methods-order"
+        "terlan.numeric-methods-order"
       ]
     },
     "flatten_with_order": {
       "adversarial": [
-        "native.numpy-methods-order"
+        "native.numeric-methods-order"
       ],
       "boundary": [
-        "native.numpy-methods-order"
+        "native.numeric-methods-order"
       ],
       "positive": [
-        "terlan.numpy-methods-order"
+        "terlan.numeric-methods-order"
       ]
     },
     "copyto_where": {
       "adversarial": [
-        "rust.numpy-array-conversion"
+        "rust.numeric-array-conversion"
       ],
       "boundary": [
-        "rust.numpy-array-conversion"
+        "rust.numeric-array-conversion"
       ],
       "positive": [
-        "terlan.numpy-array-conversion"
+        "terlan.numeric-array-conversion"
       ]
     },
     "copyto_with_casting": {
       "adversarial": [
-        "rust.numpy-array-conversion"
+        "rust.numeric-array-conversion"
       ],
       "boundary": [
-        "rust.numpy-array-conversion"
+        "rust.numeric-array-conversion"
       ],
       "positive": [
-        "terlan.numpy-array-conversion"
+        "terlan.numeric-array-conversion"
       ]
     },
     "full_from": {
       "adversarial": [
-        "terlan.numpy-creation-conversion"
+        "terlan.numeric-creation-conversion"
       ],
       "boundary": [
-        "terlan.numpy-creation-conversion"
+        "terlan.numeric-creation-conversion"
       ],
       "positive": [
-        "terlan.numpy-creation-conversion"
+        "terlan.numeric-creation-conversion"
       ]
     },
     "is_c_contiguous": {
       "adversarial": [
-        "rust.numpy-array-conversion"
+        "rust.numeric-array-conversion"
       ],
       "boundary": [
-        "rust.numpy-array-conversion"
+        "rust.numeric-array-conversion"
       ],
       "positive": [
-        "terlan.numpy-array-conversion"
+        "terlan.numeric-array-conversion"
       ]
     },
     "is_fortran_contiguous": {
       "adversarial": [
-        "rust.numpy-array-conversion"
+        "rust.numeric-array-conversion"
       ],
       "boundary": [
-        "rust.numpy-array-conversion"
+        "rust.numeric-array-conversion"
       ],
       "positive": [
-        "terlan.numpy-array-conversion"
+        "terlan.numeric-array-conversion"
       ]
     },
     "histogramdd_bins": {
       "adversarial": [
-        "rust.numpy-histogramdd"
+        "rust.numeric-histogramdd"
       ],
       "boundary": [
-        "terlan.numpy-histogramdd"
+        "terlan.numeric-histogramdd"
       ],
       "positive": [
-        "terlan.numpy-histogramdd"
+        "terlan.numeric-histogramdd"
       ]
     },
     "histogramdd_edges": {
       "adversarial": [
-        "rust.numpy-histogramdd"
+        "rust.numeric-histogramdd"
       ],
       "boundary": [
-        "terlan.numpy-histogramdd"
+        "terlan.numeric-histogramdd"
       ],
       "positive": [
-        "terlan.numpy-histogramdd"
+        "terlan.numeric-histogramdd"
       ]
     },
     "histogramdd_range": {
       "adversarial": [
-        "rust.numpy-histogramdd"
+        "rust.numeric-histogramdd"
       ],
       "boundary": [
-        "terlan.numpy-histogramdd"
+        "terlan.numeric-histogramdd"
       ],
       "positive": [
-        "terlan.numpy-histogramdd"
+        "terlan.numeric-histogramdd"
       ]
     },
     "histogramdd_weighted_bins": {
       "adversarial": [
-        "rust.numpy-histogramdd"
+        "rust.numeric-histogramdd"
       ],
       "boundary": [
-        "terlan.numpy-histogramdd"
+        "terlan.numeric-histogramdd"
       ],
       "positive": [
-        "terlan.numpy-histogramdd"
+        "terlan.numeric-histogramdd"
       ]
     },
     "histogramdd_weighted_edges": {
       "adversarial": [
-        "rust.numpy-histogramdd"
+        "rust.numeric-histogramdd"
       ],
       "boundary": [
-        "terlan.numpy-histogramdd"
+        "terlan.numeric-histogramdd"
       ],
       "positive": [
-        "terlan.numpy-histogramdd"
+        "terlan.numeric-histogramdd"
       ]
     },
     "histogramdd_weighted_range": {
       "adversarial": [
-        "rust.numpy-histogramdd"
+        "rust.numeric-histogramdd"
       ],
       "boundary": [
-        "terlan.numpy-histogramdd"
+        "terlan.numeric-histogramdd"
       ],
       "positive": [
-        "terlan.numpy-histogramdd"
+        "terlan.numeric-histogramdd"
       ]
     },
     "lstsq": {

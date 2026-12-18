@@ -45,7 +45,7 @@ static TerlanNdArrayHandle fixture(void) {
   return array;
 }
 
-static void test_constant_and_mapping_modes_match_numpy_order(void) {
+static void test_constant_and_mapping_modes_match_reference_order(void) {
   const int64_t before[] = {2};
   const int64_t after[] = {2};
   const double before_value[] = {-1.0};
@@ -107,7 +107,7 @@ static void test_statistical_modes_and_non_contiguous_inputs(void) {
   assert(terlan_ndarray_v1_delete(source) == TERLAN_NDARRAY_OK);
 }
 
-static void test_linear_and_odd_reflection_modes_match_numpy(void) {
+static void test_linear_and_odd_reflection_modes_match_reference(void) {
   const int64_t before[] = {2};
   const int64_t after[] = {3};
   const int64_t wide[] = {5};
@@ -240,7 +240,7 @@ static void test_rank_broadcast_empty_axes_and_transposed_inputs(void) {
   assert(terlan_ndarray_v1_delete(source) == TERLAN_NDARRAY_OK);
 }
 
-static void test_multidimensional_statistics_match_numpy_corner_order(void) {
+static void test_multidimensional_statistics_match_reference_corner_order(void) {
   const int64_t values[] = {1, 2, 3, 4};
   const int64_t shape[] = {2, 2};
   const int64_t width[] = {1};
@@ -361,12 +361,12 @@ static void test_padding_rejections_leave_no_outputs(void) {
 }
 
 int main(void) {
-  test_constant_and_mapping_modes_match_numpy_order();
+  test_constant_and_mapping_modes_match_reference_order();
   test_statistical_modes_and_non_contiguous_inputs();
-  test_linear_and_odd_reflection_modes_match_numpy();
+  test_linear_and_odd_reflection_modes_match_reference();
   test_statistical_defaults_clipping_zero_and_integer_rounding();
   test_rank_broadcast_empty_axes_and_transposed_inputs();
-  test_multidimensional_statistics_match_numpy_corner_order();
+  test_multidimensional_statistics_match_reference_corner_order();
   test_typed_constants_preserve_large_integers_and_complex_ramps();
   test_padding_rejections_leave_no_outputs();
   return 0;

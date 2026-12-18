@@ -11,7 +11,7 @@ use super::native_support::{
     dtype, floats, ints, owned_int_as, owned_real, owned_uint, shape, uints, Array,
     INVALID_ARGUMENT, OK,
 };
-use super::numpy_shape_extension::handles;
+use super::numeric_shape_extension::handles;
 use super::polynomial_power_extension::{broadcast_offset, broadcast_shape, strides};
 use super::random_distribution_extension::{
     logarithmic_series_sample, noncentral_chisquare_sample, von_mises_sample,

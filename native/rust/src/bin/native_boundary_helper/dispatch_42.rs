@@ -1,13 +1,13 @@
 use super::*;
 
 pub(super) fn accepts_chunk_42(operation: &str) -> bool {
-    matches!(operation, "ndarray.numpy.unpackbits_axis_all" | "ndarray.numpy.alen" | "ndarray.numpy.append" | "ndarray.numpy.block_native" | "ndarray.numpy.broadcast_arrays" | "ndarray.numpy.broadcast_shapes" | "ndarray.numpy.as_strided" | "ndarray.numpy.sliding_window_view" | "ndarray.numpy.column_stack" | "ndarray.numpy.copyto" | "ndarray.numpy.copyto_casting" | "ndarray.numpy.copyto_where" | "ndarray.numpy.delete" | "ndarray.numpy.delete_axis" | "ndarray.numpy.delete_mask_axis" | "ndarray.numpy.diag")
+    matches!(operation, "ndarray.numeric.unpackbits_axis_all" | "ndarray.numeric.alen" | "ndarray.numeric.append" | "ndarray.numeric.block_native" | "ndarray.numeric.broadcast_arrays" | "ndarray.numeric.broadcast_shapes" | "ndarray.numeric.as_strided" | "ndarray.numeric.sliding_window_view" | "ndarray.numeric.column_stack" | "ndarray.numeric.copyto" | "ndarray.numeric.copyto_casting" | "ndarray.numeric.copyto_where" | "ndarray.numeric.delete" | "ndarray.numeric.delete_axis" | "ndarray.numeric.delete_mask_axis" | "ndarray.numeric.diag")
 }
 
 impl Worker {
     pub(super) fn execute_chunk_42(&mut self, request: Request) -> String {
         match request.operation.as_str() {
-            "ndarray.numpy.unpackbits_axis_all" => {
+            "ndarray.numeric.unpackbits_axis_all" => {
                 let [Arg::Handle(array), Arg::Int(axis), Arg::Int(bit_order)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "unpackbits_axis_all expects its declared arguments");
                 };
@@ -25,7 +25,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.alen" => {
+            "ndarray.numeric.alen" => {
                 let [Arg::Handle(array)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "alen expects its declared arguments");
                 };
@@ -35,7 +35,7 @@ impl Worker {
                 };
                 match value_array.alen() { Ok(value) => format!("ok_int {value}"), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.append" => {
+            "ndarray.numeric.append" => {
                 let [Arg::Handle(array), Arg::Handle(values), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "append expects its declared arguments");
                 };
@@ -57,7 +57,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.block_native" => {
+            "ndarray.numeric.block_native" => {
                 let [arrays @ (Arg::Handles(_) | Arg::EmptyList), layout @ (Arg::Ints(_) | Arg::EmptyList)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "block_native expects its declared arguments");
                 };
@@ -82,7 +82,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.broadcast_arrays" => {
+            "ndarray.numeric.broadcast_arrays" => {
                 let [Arg::Handle(first), remaining @ (Arg::Handles(_) | Arg::EmptyList)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "broadcast_arrays expects its declared arguments");
                 };
@@ -115,7 +115,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.broadcast_shapes" => {
+            "ndarray.numeric.broadcast_shapes" => {
                 let [lhs @ (Arg::Ints(_) | Arg::EmptyList), rhs @ (Arg::Ints(_) | Arg::EmptyList)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "broadcast_shapes expects its declared arguments");
                 };
@@ -129,7 +129,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.as_strided" => {
+            "ndarray.numeric.as_strided" => {
                 let [Arg::Handle(array), shape @ (Arg::Ints(_) | Arg::EmptyList), strides @ (Arg::Ints(_) | Arg::EmptyList)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "as_strided expects its declared arguments");
                 };
@@ -147,7 +147,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.sliding_window_view" => {
+            "ndarray.numeric.sliding_window_view" => {
                 let [Arg::Handle(array), window_shape @ (Arg::Ints(_) | Arg::EmptyList), axes @ (Arg::Ints(_) | Arg::EmptyList)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "sliding_window_view expects its declared arguments");
                 };
@@ -165,7 +165,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.column_stack" => {
+            "ndarray.numeric.column_stack" => {
                 let [arrays @ (Arg::Handles(_) | Arg::EmptyList)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "column_stack expects its declared arguments");
                 };
@@ -190,7 +190,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.copyto" => {
+            "ndarray.numeric.copyto" => {
                 let [Arg::Handle(destination), Arg::Handle(source)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "copyto expects its declared arguments");
                 };
@@ -214,7 +214,7 @@ impl Worker {
                 };
                 match value_destination.copyto(value_source) { Ok(()) => "ok_unit".to_string(), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.copyto_casting" => {
+            "ndarray.numeric.copyto_casting" => {
                 let [Arg::Handle(destination), Arg::Handle(source), Arg::Int(casting)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "copyto expects its declared arguments");
                 };
@@ -238,7 +238,7 @@ impl Worker {
                 };
                 match value_destination.copyto_casting(value_source, *casting) { Ok(()) => "ok_unit".to_string(), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.copyto_where" => {
+            "ndarray.numeric.copyto_where" => {
                 let [Arg::Handle(destination), Arg::Handle(source), Arg::Handle(mask), Arg::Int(casting)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "copyto expects its declared arguments");
                 };
@@ -275,7 +275,7 @@ impl Worker {
                 };
                 match value_destination.copyto_where(value_source, value_mask, *casting) { Ok(()) => "ok_unit".to_string(), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.delete" => {
+            "ndarray.numeric.delete" => {
                 let [Arg::Handle(array), indexes @ (Arg::Ints(_) | Arg::EmptyList)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "delete expects its declared arguments");
                 };
@@ -293,7 +293,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.delete_axis" => {
+            "ndarray.numeric.delete_axis" => {
                 let [Arg::Handle(array), indexes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "delete expects its declared arguments");
                 };
@@ -311,7 +311,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.delete_mask_axis" => {
+            "ndarray.numeric.delete_mask_axis" => {
                 let [Arg::Handle(array), Arg::Handle(mask), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "delete expects its declared arguments");
                 };
@@ -333,7 +333,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.diag" => {
+            "ndarray.numeric.diag" => {
                 let [Arg::Handle(array), Arg::Int(offset)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "diag expects its declared arguments");
                 };

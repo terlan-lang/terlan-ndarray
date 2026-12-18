@@ -594,8 +594,8 @@ workflow(
                 [],
                 true,
             );
-        Ok(_first_receivers) <- run_command("python3", [child(repository, "scripts/PreferReceivers.py"), terlc, child(first, "src")], repository, [], true);
-        Ok(_second_receivers) <- run_command("python3", [child(repository, "scripts/PreferReceivers.py"), terlc, child(second, "src")], repository, [], true);
+        Ok(_first_receivers) <- run_command(terlc, ["run", child(repository, "scripts/PreferReceivers.terls"), "--", terlc, child(first, "src")], repository, [], true);
+        Ok(_second_receivers) <- run_command(terlc, ["run", child(repository, "scripts/PreferReceivers.terls"), "--", terlc, child(second, "src")], repository, [], true);
         Ok(first_digest) <- Hash.sha256_tree(first);
         Ok(second_digest) <- Hash.sha256_tree(second)
     } else {

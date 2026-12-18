@@ -197,7 +197,7 @@ static void test_zeros_and_zeros_like_cover_all_admitted_dtypes(void) {
   }
 }
 
-static void test_spaced_creation_matches_numpy(void) {
+static void test_spaced_creation_matches_reference(void) {
   TerlanNdArrayHandle result = NULL;
   assert(terlan_ndarray_v1_logspace(0.0, 2.0, 3, 1, 10.0,
                                     TERLAN_NDARRAY_DTYPE_FLOAT64,
@@ -216,7 +216,7 @@ static void test_spaced_creation_matches_numpy(void) {
   assert(terlan_ndarray_v1_delete(result) == TERLAN_NDARRAY_OK);
 }
 
-static void test_logarithmic_spaces_match_numpy_array_and_complex_semantics(
+static void test_logarithmic_spaces_match_reference_array_and_complex_semantics(
     void) {
   const int64_t vector_shape[] = {2};
   const double starts[] = {0.0, 1.0};
@@ -415,7 +415,7 @@ static void test_triangular_and_diagonal_creation(void) {
   assert(terlan_ndarray_v1_delete(source) == TERLAN_NDARRAY_OK);
 }
 
-static void test_triangular_numpy_dtype_rank_and_infinity_contracts(void) {
+static void test_triangular_numeric_dtype_rank_and_infinity_contracts(void) {
   const int32_t dtypes[] = {
       TERLAN_NDARRAY_DTYPE_BOOL,       TERLAN_NDARRAY_DTYPE_INT64,
       TERLAN_NDARRAY_DTYPE_FLOAT64,    TERLAN_NDARRAY_DTYPE_INT8,
@@ -589,10 +589,10 @@ static void test_creation_extra_rejections_release_everything(void) {
 int main(void) {
   test_like_constructors_preserve_shape_and_dtype();
   test_zeros_and_zeros_like_cover_all_admitted_dtypes();
-  test_spaced_creation_matches_numpy();
-  test_logarithmic_spaces_match_numpy_array_and_complex_semantics();
+  test_spaced_creation_matches_reference();
+  test_logarithmic_spaces_match_reference_array_and_complex_semantics();
   test_triangular_and_diagonal_creation();
-  test_triangular_numpy_dtype_rank_and_infinity_contracts();
+  test_triangular_numeric_dtype_rank_and_infinity_contracts();
   test_coordinate_and_vandermonde_creation();
   test_creation_extra_rejections_release_everything();
   return 0;

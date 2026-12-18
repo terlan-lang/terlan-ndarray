@@ -1,40 +1,88 @@
 #!/usr/bin/env -S terlc run
+
 /**
  * Runs and validates the package's public Terlan test suites.
  */
+import std.collections.List.
 import std.core.Option.{Some}.
 import std.core.Result.{Err, Ok}.
-import std.core.String.
+import std.core.{Result, String}.
+import std.data.Json.
 import std.io.Console.{eprintln, println}.
-import std.io.Directory.
+import std.io.{Directory, File}.
+import std.system.Process.Output.
 import std.system.{Arguments, Environment, Process}.
 
-import std.collections.List.
-import std.core.Result.
-import std.system.Process.Output.
-
 failure(message: String): Bool ->
-    let _printed = eprintln(("error[ndarray.terlan-tests]: ").append(message));
+    let _printed = eprintln("error[ndarray.terlan-tests]: ".append(message));
     false.
 
 diagnostic(output: Output): String ->
     String.concat([output.stdout, output.stderr]).
 
+/**
+ * Match the compiler's discovery and completion manifests for each source.
+ */
+completed(path: String, inventory: String, result: String): Result[Int, String] ->
+    when {
+        Ok(source) <- File.read_text(inventory);
+        Ok(document) <- Json.parse(source);
+        Ok(discovery) <- document.required_fields(["module_name"], [], ["tests"]);
+        [expected] <- discovery.array_lengths;
+        Ok(output) <- File.read_text(result);
+        Ok(report) <- Json.parse(output);
+        Ok(summary) <-
+            report
+                .required_fields(
+                    ["module_name", "target"],
+                    ["passed", "failed", "not_executed"],
+                    ["tests"],
+                );
+        [owner, "terlan-vm"] <- summary.strings;
+        [passed, 0, 0] <- summary.ints;
+        [executed] <- summary.array_lengths
+    } else {
+        _ -> Err("missing or incomplete test results for ".append(path))
+    };
+    if {
+        discovery.strings == [owner]
+            and expected > 0
+            and expected == executed
+            and passed == expected -> Ok(passed);
+        _ -> Err("test discovery and execution disagree for ".append(path))
+    }.
+
 run_tests(
     paths: List[String],
     terlc: String,
     repository: String,
+    root: String,
     observed: String,
-): Result[String, String] ->
+    total: Int,
+): Result[{String, Int}, String] ->
     case paths {
-        [] -> Ok(observed);
+        [] -> Ok({observed, total});
         [path | rest] ->
             if {
-                not path.ends_with(".terl") -> run_tests(rest, terlc, repository, observed);
-                true -> let _printed = println(("[ndarray.terlan-tests] running ").append(path));
+                not path.ends_with(".terl") -> run_tests(rest, terlc, repository, root, observed, total);
+                _ -> let suffix = total.to_string();
+                let inventory = String.concat([root, "/tests-", suffix, ".json"]);
+                let result = String.concat([root, "/results-", suffix, ".json"]);
                 let command =
                     Process.command(terlc)
-                        .with_arguments(["--incremental", "test", path, "--target", "terlan-vm"])
+                        .with_arguments(
+                            [
+                                "--incremental",
+                                "test",
+                                path,
+                                "--target",
+                                "terlan-vm",
+                                "--emit-test-manifest",
+                                inventory,
+                                "--emit-test-result-manifest",
+                                result,
+                            ],
+                        )
                         .with_working_directory(repository)
                         .with_timeout_ms(1_800_000)
                         .with_output_limit_bytes(16_777_216);
@@ -44,27 +92,34 @@ run_tests(
                         let current = diagnostic(output);
                         if {
                             output.status != 0 -> Err(current);
-                            true -> run_tests(rest, terlc, repository, observed.append(current))
+                            _ -> case completed(path, inventory, result) {
+                                Err(message) -> Err(message);
+                                Ok(count) ->
+                                    run_tests(
+                                        rest,
+                                        terlc,
+                                        repository,
+                                        root,
+                                        observed.append(current),
+                                        total + count,
+                                    )
+                            }
                         }
                 }
             }
     }.
 
-validate(observed: String): Bool ->
+validate(observed: String, total: Int): Bool ->
     if {
-        not observed.contains("test result: ok. 8 passed; 0 failed") -> failure(observed);
-        not observed.contains("test result: ok. 7 passed; 0 failed") -> failure(observed);
-        not observed.contains("test result: ok. 5 passed; 0 failed") -> failure(observed);
-        not observed.contains("test result: ok. 4 passed; 0 failed") -> failure(observed);
-        not observed.contains("test result: ok. 2 passed; 0 failed") -> failure(observed);
-        not observed.contains("stacking_and_designated_splits_follow_numpy_rank_rules ... ok") -> failure(observed);
-        not observed.contains("nested_lists_follow_numpy_row_column_rank_and_copy_rules ... ok") -> failure(observed);
+        total == 0 -> failure("no Terlan tests executed");
+        not observed.contains("stacking_and_designated_splits_follow_reference_rank_rules ... ok") -> failure(observed);
+        not observed.contains("nested_lists_follow_reference_row_column_rank_and_copy_rules ... ok") -> failure(observed);
         not observed.contains("three_dimensional_blocks_preserve_depth_axes_and_promoted_dtype ... ok") -> failure(observed);
         not observed.contains("boolean_prefix_indexes_preserve_suffix_shape_and_assign_values ... ok") -> failure(observed);
         not observed.contains("signed_and_unsigned_index_dtypes_select_and_assign ... ok") -> failure(observed);
         not observed.contains("shaped_take_preserves_index_rank_and_stages_overlapping_outputs ... ok") -> failure(observed);
         not observed.contains("coordinate_add_at_accumulates_repeated_multidimensional_indexes ... ok") -> failure(observed);
-        true -> let _printed = println("terlan-ndarray Terlan tests passed: 109");
+        _ -> let _printed = println(total.to_string());
         true
     }.
 
@@ -74,9 +129,15 @@ execute(terlc: String): Bool ->
     case Directory.files_recursive(tests) {
         Err(reason) -> failure(reason.message);
         Ok(paths) ->
-            case run_tests(paths, terlc, repository, "") {
-                Err(reason) -> failure(reason);
-                Ok(observed) -> validate(observed)
+            case Directory.create_temporary("ndarray-results") {
+                Err(reason) -> failure(reason.message);
+                Ok(root) ->
+                    let result = run_tests(paths, terlc, repository, root, "", 0);
+                    let _removed = Directory.remove_all(root);
+                    case result {
+                        Err(reason) -> failure(reason);
+                        Ok({observed, total}) -> validate(observed, total)
+                    }
             }
     }.
 

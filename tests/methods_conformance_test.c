@@ -101,7 +101,7 @@ static void assert_scalars(TerlanNdArrayHandle array,
   }
 }
 
-static void test_numpy_product_dtypes_and_axes(void) {
+static void test_numeric_product_dtypes_and_axes(void) {
   const int32_t dtypes[] = {
       TERLAN_NDARRAY_DTYPE_INT16,     TERLAN_NDARRAY_DTYPE_UINT16,
       TERLAN_NDARRAY_DTYPE_INT32,     TERLAN_NDARRAY_DTYPE_UINT32,
@@ -141,7 +141,7 @@ static void test_numpy_product_dtypes_and_axes(void) {
   }
 }
 
-static void test_numpy_conjugate_all_admitted_dtypes(void) {
+static void test_numeric_conjugate_all_admitted_dtypes(void) {
   const int64_t real[] = {1, 1, 23};
   const int64_t boolean_real[] = {1, 1, 1};
   const int64_t imaginary[] = {-1, 1, 23};
@@ -167,7 +167,7 @@ static void test_numpy_conjugate_all_admitted_dtypes(void) {
   }
 }
 
-static void test_numpy_fill_mutates_all_admitted_dtypes_and_views(void) {
+static void test_numeric_fill_mutates_all_admitted_dtypes_and_views(void) {
   const int64_t zeros[] = {0, 0, 0, 0, 0, 0};
   const int64_t expected[] = {7, 7, 7, 7, 7, 7};
   const int64_t expected_bool[] = {1, 1, 1, 1, 1, 1};
@@ -246,7 +246,7 @@ static void test_numpy_fill_mutates_all_admitted_dtypes_and_views(void) {
   }
 }
 
-static void test_numpy_putmask_all_admitted_numeric_dtypes(void) {
+static void test_numeric_putmask_all_admitted_numeric_dtypes(void) {
   const int64_t real[] = {0, 2, 0};
   const int64_t imaginary[] = {1, 2, 3};
   const int64_t expected[] = {7, 2, 7};
@@ -277,7 +277,7 @@ static void test_numpy_putmask_all_admitted_numeric_dtypes(void) {
   }
 }
 
-static void test_numpy_diagonal_offsets_axes_and_lifecycle(void) {
+static void test_numeric_diagonal_offsets_axes_and_lifecycle(void) {
   const int64_t matrix_values[] = {0, 1, 2, 3, 4, 5,
                                    6, 7, 8, 9, 10, 11};
   const int64_t cube_values[] = {0, 1, 2, 3, 4, 5, 6, 7};
@@ -328,7 +328,7 @@ static void test_numpy_diagonal_offsets_axes_and_lifecycle(void) {
   assert(terlan_ndarray_v1_delete(matrix) == TERLAN_NDARRAY_OK);
 }
 
-static void test_numpy_put_all_admitted_dtypes_and_rejections(void) {
+static void test_numeric_put_all_admitted_dtypes_and_rejections(void) {
   const int64_t zeros[] = {0, 0, 0, 0, 0, 0};
   const int64_t values[] = {1, 3, 5};
   const int64_t expected[] = {0, 1, 0, 3, 0, 5};
@@ -366,7 +366,7 @@ static void test_numpy_put_all_admitted_dtypes_and_rejections(void) {
   }
 }
 
-static void test_numpy_squeeze_and_transpose_methods(void) {
+static void test_numeric_squeeze_and_transpose_methods(void) {
   TerlanNdArrayHandle source = numeric_array(
       (const int64_t[]){1, 2, 3}, NULL, 3,
       (const int64_t[]){1, 3, 1}, 3, TERLAN_NDARRAY_DTYPE_INT64);
@@ -401,7 +401,7 @@ static void test_numpy_squeeze_and_transpose_methods(void) {
   assert(terlan_ndarray_v1_delete(source) == TERLAN_NDARRAY_OK);
 }
 
-static void test_numpy_ordered_reshape_flatten_and_ravel(void) {
+static void test_numeric_ordered_reshape_flatten_and_ravel(void) {
   const int64_t matrix_values[] = {1, 2, 3, 4, 5, 6,
                                    7, 8, 9, 10, 11, 12};
   TerlanNdArrayHandle matrix = numeric_array(
@@ -587,7 +587,7 @@ static void assert_transpose_values(TerlanNdArrayHandle source,
   }
 }
 
-static void test_numpy_swapaxes_exhaustive_views(void) {
+static void test_numeric_swapaxes_exhaustive_views(void) {
   int64_t values[24];
   TerlanNdArrayHandle source;
   TerlanNdArrayHandle noncontiguous;
@@ -628,7 +628,7 @@ static void test_numpy_swapaxes_exhaustive_views(void) {
   assert(terlan_ndarray_v1_delete(source) == TERLAN_NDARRAY_OK);
 }
 
-static void test_numpy_arr_mult_and_dot_overlap_dtypes(void) {
+static void test_numeric_arr_mult_and_dot_overlap_dtypes(void) {
   const int32_t multiplication_dtypes[] = {
       TERLAN_NDARRAY_DTYPE_FLOAT32, TERLAN_NDARRAY_DTYPE_FLOAT64,
       TERLAN_NDARRAY_DTYPE_COMPLEX64, TERLAN_NDARRAY_DTYPE_COMPLEX128,
@@ -685,7 +685,7 @@ static void test_numpy_arr_mult_and_dot_overlap_dtypes(void) {
   }
 }
 
-static void test_numpy_broadcast_vector_multiplication(void) {
+static void test_numeric_broadcast_vector_multiplication(void) {
   const int32_t dtypes[] = {
       TERLAN_NDARRAY_DTYPE_INT32, TERLAN_NDARRAY_DTYPE_FLOAT32,
       TERLAN_NDARRAY_DTYPE_FLOAT64, TERLAN_NDARRAY_DTYPE_COMPLEX64,
@@ -736,7 +736,7 @@ static void test_numpy_broadcast_vector_multiplication(void) {
   }
 }
 
-static void test_numpy_zero_dot_lifecycle(void) {
+static void test_numeric_zero_dot_lifecycle(void) {
   TerlanNdArrayHandle empty = numeric_array(
       NULL, NULL, 0, (const int64_t[]){0}, 1, TERLAN_NDARRAY_DTYPE_FLOAT64);
   TerlanNdArrayHandle destination = numeric_array(
@@ -752,7 +752,7 @@ static void test_numpy_zero_dot_lifecycle(void) {
   assert(terlan_ndarray_v1_delete(empty) == TERLAN_NDARRAY_OK);
 }
 
-static void test_numpy_degraded_sort_dataset(void) {
+static void test_numeric_degraded_sort_dataset(void) {
   const int64_t count = 1000000;
   int64_t *values = malloc((size_t)count * sizeof(*values));
   TerlanNdArrayHandle source = NULL;
@@ -794,19 +794,19 @@ static void test_numpy_degraded_sort_dataset(void) {
 }
 
 int main(void) {
-  test_numpy_product_dtypes_and_axes();
-  test_numpy_conjugate_all_admitted_dtypes();
-  test_numpy_fill_mutates_all_admitted_dtypes_and_views();
-  test_numpy_putmask_all_admitted_numeric_dtypes();
-  test_numpy_diagonal_offsets_axes_and_lifecycle();
-  test_numpy_put_all_admitted_dtypes_and_rejections();
-  test_numpy_squeeze_and_transpose_methods();
-  test_numpy_ordered_reshape_flatten_and_ravel();
-  test_numpy_swapaxes_exhaustive_views();
-  test_numpy_arr_mult_and_dot_overlap_dtypes();
-  test_numpy_broadcast_vector_multiplication();
-  test_numpy_zero_dot_lifecycle();
-  test_numpy_degraded_sort_dataset();
+  test_numeric_product_dtypes_and_axes();
+  test_numeric_conjugate_all_admitted_dtypes();
+  test_numeric_fill_mutates_all_admitted_dtypes_and_views();
+  test_numeric_putmask_all_admitted_numeric_dtypes();
+  test_numeric_diagonal_offsets_axes_and_lifecycle();
+  test_numeric_put_all_admitted_dtypes_and_rejections();
+  test_numeric_squeeze_and_transpose_methods();
+  test_numeric_ordered_reshape_flatten_and_ravel();
+  test_numeric_swapaxes_exhaustive_views();
+  test_numeric_arr_mult_and_dot_overlap_dtypes();
+  test_numeric_broadcast_vector_multiplication();
+  test_numeric_zero_dot_lifecycle();
+  test_numeric_degraded_sort_dataset();
   assert(terlan_ndarray_v1_live_count() == 0);
   return 0;
 }

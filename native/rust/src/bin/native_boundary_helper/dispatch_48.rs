@@ -1,13 +1,13 @@
 use super::*;
 
 pub(super) fn accepts_chunk_48(operation: &str) -> bool {
-    matches!(operation, "ndarray.numpy.nanstd_as" | "ndarray.numpy.nanargmin_axes" | "ndarray.numpy.nanargmax_axes" | "ndarray.numpy.nansum_into" | "ndarray.numpy.nanprod_into" | "ndarray.numpy.nanmean_into" | "ndarray.numpy.nanmin_into" | "ndarray.numpy.nanmax_into" | "ndarray.numpy.nanvar_into" | "ndarray.numpy.nanstd_into" | "ndarray.numpy.nancumsum_flat" | "ndarray.numpy.nancumprod_flat" | "ndarray.numpy.nancumsum_as" | "ndarray.numpy.nancumprod_as" | "ndarray.numpy.nancumsum_into" | "ndarray.numpy.nancumprod_into")
+    matches!(operation, "ndarray.numeric.nanstd_as" | "ndarray.numeric.nanargmin_axes" | "ndarray.numeric.nanargmax_axes" | "ndarray.numeric.nansum_into" | "ndarray.numeric.nanprod_into" | "ndarray.numeric.nanmean_into" | "ndarray.numeric.nanmin_into" | "ndarray.numeric.nanmax_into" | "ndarray.numeric.nanvar_into" | "ndarray.numeric.nanstd_into" | "ndarray.numeric.nancumsum_flat" | "ndarray.numeric.nancumprod_flat" | "ndarray.numeric.nancumsum_as" | "ndarray.numeric.nancumprod_as" | "ndarray.numeric.nancumsum_into" | "ndarray.numeric.nancumprod_into")
 }
 
 impl Worker {
     pub(super) fn execute_chunk_48(&mut self, request: Request) -> String {
         match request.operation.as_str() {
-            "ndarray.numpy.nanstd_as" => {
+            "ndarray.numeric.nanstd_as" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims), Arg::Int(correction), Arg::Int(dtype)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanstd_as expects its declared arguments");
                 };
@@ -25,7 +25,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanargmin_axes" => {
+            "ndarray.numeric.nanargmin_axes" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanargmin_axes expects its declared arguments");
                 };
@@ -43,7 +43,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanargmax_axes" => {
+            "ndarray.numeric.nanargmax_axes" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanargmax_axes expects its declared arguments");
                 };
@@ -61,7 +61,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nansum_into" => {
+            "ndarray.numeric.nansum_into" => {
                 let [Arg::Handle(destination), Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nansum_into expects its declared arguments");
                 };
@@ -85,7 +85,7 @@ impl Worker {
                 };
                 match value_destination.nansum_into(value_array, arg_ints(axes), *keep_dims) { Ok(()) => "ok_unit".to_string(), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.nanprod_into" => {
+            "ndarray.numeric.nanprod_into" => {
                 let [Arg::Handle(destination), Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanprod_into expects its declared arguments");
                 };
@@ -109,7 +109,7 @@ impl Worker {
                 };
                 match value_destination.nanprod_into(value_array, arg_ints(axes), *keep_dims) { Ok(()) => "ok_unit".to_string(), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.nanmean_into" => {
+            "ndarray.numeric.nanmean_into" => {
                 let [Arg::Handle(destination), Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanmean_into expects its declared arguments");
                 };
@@ -133,7 +133,7 @@ impl Worker {
                 };
                 match value_destination.nanmean_into(value_array, arg_ints(axes), *keep_dims) { Ok(()) => "ok_unit".to_string(), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.nanmin_into" => {
+            "ndarray.numeric.nanmin_into" => {
                 let [Arg::Handle(destination), Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanmin_into expects its declared arguments");
                 };
@@ -157,7 +157,7 @@ impl Worker {
                 };
                 match value_destination.nanmin_into(value_array, arg_ints(axes), *keep_dims) { Ok(()) => "ok_unit".to_string(), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.nanmax_into" => {
+            "ndarray.numeric.nanmax_into" => {
                 let [Arg::Handle(destination), Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanmax_into expects its declared arguments");
                 };
@@ -181,7 +181,7 @@ impl Worker {
                 };
                 match value_destination.nanmax_into(value_array, arg_ints(axes), *keep_dims) { Ok(()) => "ok_unit".to_string(), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.nanvar_into" => {
+            "ndarray.numeric.nanvar_into" => {
                 let [Arg::Handle(destination), Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims), Arg::Int(correction)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanvar_into expects its declared arguments");
                 };
@@ -205,7 +205,7 @@ impl Worker {
                 };
                 match value_destination.nanvar_into(value_array, arg_ints(axes), *keep_dims, *correction) { Ok(()) => "ok_unit".to_string(), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.nanstd_into" => {
+            "ndarray.numeric.nanstd_into" => {
                 let [Arg::Handle(destination), Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims), Arg::Int(correction)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanstd_into expects its declared arguments");
                 };
@@ -229,7 +229,7 @@ impl Worker {
                 };
                 match value_destination.nanstd_into(value_array, arg_ints(axes), *keep_dims, *correction) { Ok(()) => "ok_unit".to_string(), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.nancumsum_flat" => {
+            "ndarray.numeric.nancumsum_flat" => {
                 let [Arg::Handle(array)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nancumsum_flat expects its declared arguments");
                 };
@@ -247,7 +247,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nancumprod_flat" => {
+            "ndarray.numeric.nancumprod_flat" => {
                 let [Arg::Handle(array)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nancumprod_flat expects its declared arguments");
                 };
@@ -265,7 +265,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nancumsum_as" => {
+            "ndarray.numeric.nancumsum_as" => {
                 let [Arg::Handle(array), Arg::Int(axis), Arg::Int(requested_dtype)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nancumsum_as expects its declared arguments");
                 };
@@ -283,7 +283,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nancumprod_as" => {
+            "ndarray.numeric.nancumprod_as" => {
                 let [Arg::Handle(array), Arg::Int(axis), Arg::Int(requested_dtype)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nancumprod_as expects its declared arguments");
                 };
@@ -301,7 +301,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nancumsum_into" => {
+            "ndarray.numeric.nancumsum_into" => {
                 let [Arg::Handle(destination), Arg::Handle(array), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nancumsum_into expects its declared arguments");
                 };
@@ -325,7 +325,7 @@ impl Worker {
                 };
                 match value_destination.nancumsum_into(value_array, *axis) { Ok(()) => "ok_unit".to_string(), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.nancumprod_into" => {
+            "ndarray.numeric.nancumprod_into" => {
                 let [Arg::Handle(destination), Arg::Handle(array), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nancumprod_into expects its declared arguments");
                 };

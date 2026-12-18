@@ -1,13 +1,13 @@
 use super::*;
 
 pub(super) fn accepts_chunk_38(operation: &str) -> bool {
-    matches!(operation, "ndarray.numpy.interpolate_boundaries" | "ndarray.numpy.interpolate_periodic" | "ndarray.numpy.bincount" | "ndarray.numpy.average" | "ndarray.numpy.bartlett" | "ndarray.numpy.blackman" | "ndarray.numpy.hamming" | "ndarray.numpy.hanning" | "ndarray.numpy.kaiser" | "ndarray.numpy.bitwise_not" | "ndarray.numpy.convolve" | "ndarray.numpy.correlate" | "ndarray.numpy.divmod" | "ndarray.numpy.fix" | "ndarray.numpy.float_power" | "ndarray.numpy.fmod")
+    matches!(operation, "ndarray.numeric.interpolate_boundaries" | "ndarray.numeric.interpolate_periodic" | "ndarray.numeric.bincount" | "ndarray.numeric.average" | "ndarray.numeric.bartlett" | "ndarray.numeric.blackman" | "ndarray.numeric.hamming" | "ndarray.numeric.hanning" | "ndarray.numeric.kaiser" | "ndarray.numeric.bitwise_not" | "ndarray.numeric.convolve" | "ndarray.numeric.correlate" | "ndarray.numeric.divmod" | "ndarray.numeric.fix" | "ndarray.numeric.float_power" | "ndarray.numeric.fmod")
 }
 
 impl Worker {
     pub(super) fn execute_chunk_38(&mut self, request: Request) -> String {
         match request.operation.as_str() {
-            "ndarray.numpy.interpolate_boundaries" => {
+            "ndarray.numeric.interpolate_boundaries" => {
                 let [Arg::Handle(values), Arg::Handle(coordinates), Arg::Handle(samples), Arg::Handle(left), Arg::Handle(right)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "interpolate_boundaries expects its declared arguments");
                 };
@@ -41,7 +41,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.interpolate_periodic" => {
+            "ndarray.numeric.interpolate_periodic" => {
                 let [Arg::Handle(values), Arg::Handle(coordinates), Arg::Handle(samples), Arg::Float(period)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "interpolate_periodic expects its declared arguments");
                 };
@@ -67,7 +67,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.bincount" => {
+            "ndarray.numeric.bincount" => {
                 let [Arg::Handle(values), Arg::Int(minimum_length)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "bincount expects its declared arguments");
                 };
@@ -75,7 +75,7 @@ impl Worker {
                     Ok(value) => value,
                     Err(error) => return error,
                 };
-                let value = match value_values.numpy_bincount(*minimum_length) {
+                let value = match value_values.numeric_bincount(*minimum_length) {
                     Ok(value) => value,
                     Err(error) => return native_error(&error),
                 };
@@ -85,7 +85,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.average" => {
+            "ndarray.numeric.average" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "average expects its declared arguments");
                 };
@@ -103,7 +103,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.bartlett" => {
+            "ndarray.numeric.bartlett" => {
                 let [Arg::Int(length)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "bartlett expects its declared arguments");
                 };
@@ -117,7 +117,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.blackman" => {
+            "ndarray.numeric.blackman" => {
                 let [Arg::Int(length)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "blackman expects its declared arguments");
                 };
@@ -131,7 +131,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.hamming" => {
+            "ndarray.numeric.hamming" => {
                 let [Arg::Int(length)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "hamming expects its declared arguments");
                 };
@@ -145,7 +145,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.hanning" => {
+            "ndarray.numeric.hanning" => {
                 let [Arg::Int(length)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "hanning expects its declared arguments");
                 };
@@ -159,7 +159,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.kaiser" => {
+            "ndarray.numeric.kaiser" => {
                 let [Arg::Int(length), Arg::Float(beta)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "kaiser expects its declared arguments");
                 };
@@ -173,7 +173,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.bitwise_not" => {
+            "ndarray.numeric.bitwise_not" => {
                 let [Arg::Handle(array)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "bitwise_not expects its declared arguments");
                 };
@@ -191,7 +191,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.convolve" => {
+            "ndarray.numeric.convolve" => {
                 let [Arg::Handle(lhs), Arg::Handle(rhs), Arg::Int(mode)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "convolve expects its declared arguments");
                 };
@@ -213,7 +213,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.correlate" => {
+            "ndarray.numeric.correlate" => {
                 let [Arg::Handle(lhs), Arg::Handle(rhs), Arg::Int(mode)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "correlate expects its declared arguments");
                 };
@@ -235,7 +235,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.divmod" => {
+            "ndarray.numeric.divmod" => {
                 let [Arg::Handle(lhs), Arg::Handle(rhs)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "divmod expects its declared arguments");
                 };
@@ -261,7 +261,7 @@ impl Worker {
                 }
                 if handles.is_empty() { "ok_handles".to_string() } else { format!("ok_handles {}", handles.join(",")) }
             }
-            "ndarray.numpy.fix" => {
+            "ndarray.numeric.fix" => {
                 let [Arg::Handle(array)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "fix expects its declared arguments");
                 };
@@ -279,7 +279,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.float_power" => {
+            "ndarray.numeric.float_power" => {
                 let [Arg::Handle(lhs), Arg::Handle(rhs)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "float_power expects its declared arguments");
                 };
@@ -301,7 +301,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.fmod" => {
+            "ndarray.numeric.fmod" => {
                 let [Arg::Handle(lhs), Arg::Handle(rhs)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "fmod expects its declared arguments");
                 };

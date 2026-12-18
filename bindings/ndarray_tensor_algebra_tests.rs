@@ -133,7 +133,7 @@ fn tensordot_and_einsum_execute_matrix_contraction() {
 }
 
 #[test]
-fn tensordot_zero_dimensions_and_scalar_empty_axes_match_numpy() {
+fn tensordot_zero_dimensions_and_scalar_empty_axes_match_reference() {
     unsafe {
         let lhs = array(&[], &[3, 0]);
         let rhs = array(&[], &[0, 4]);
@@ -174,7 +174,7 @@ fn tensordot_zero_dimensions_and_scalar_empty_axes_match_numpy() {
 }
 
 #[test]
-fn kron_and_cross_follow_numpy_axis_order() {
+fn kron_and_cross_follow_reference_axis_order() {
     unsafe {
         let lhs = array(&[1.0, 2.0], &[2]);
         let rhs = array(&[3.0, 4.0], &[2]);

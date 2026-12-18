@@ -149,7 +149,7 @@ static void test_difference_gradient_unwrap_and_interpolation(void) {
   assert(terlan_ndarray_v1_delete(array) == 0);
 }
 
-static void test_difference_numpy_orders_axes_boolean_and_boundaries(void) {
+static void test_difference_numeric_orders_axes_boolean_and_boundaries(void) {
   TerlanNdArrayHandle vector = ints((int64_t[]){1, 4, 6, 7, 12}, 5,
                                     (int64_t[]){5}, 1);
   TerlanNdArrayHandle truth = bools(
@@ -269,7 +269,7 @@ int main(void) {
   test_histograms_bincount_and_digitize();
   test_multidimensional_histogram();
   test_difference_gradient_unwrap_and_interpolation();
-  test_difference_numpy_orders_axes_boolean_and_boundaries();
+  test_difference_numeric_orders_axes_boolean_and_boundaries();
   test_trapezoids_and_rejections();
   return 0;
 }

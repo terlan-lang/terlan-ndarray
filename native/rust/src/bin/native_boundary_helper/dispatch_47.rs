@@ -1,13 +1,13 @@
 use super::*;
 
 pub(super) fn accepts_chunk_47(operation: &str) -> bool {
-    matches!(operation, "ndarray.numpy.covariance_analytic_weighted" | "ndarray.numpy.covariance_weighted" | "ndarray.numpy.covariance_pair_weighted" | "ndarray.numpy.correlation_typed" | "ndarray.numpy.correlation_pair" | "ndarray.numpy.nansum" | "ndarray.numpy.nanprod" | "ndarray.numpy.nanmean" | "ndarray.numpy.nanmin" | "ndarray.numpy.nanmax" | "ndarray.numpy.nanvar" | "ndarray.numpy.nanstd" | "ndarray.numpy.nansum_as" | "ndarray.numpy.nanprod_as" | "ndarray.numpy.nanmean_as" | "ndarray.numpy.nanvar_as")
+    matches!(operation, "ndarray.numeric.covariance_analytic_weighted" | "ndarray.numeric.covariance_weighted" | "ndarray.numeric.covariance_pair_weighted" | "ndarray.numeric.correlation_typed" | "ndarray.numeric.correlation_pair" | "ndarray.numeric.nansum" | "ndarray.numeric.nanprod" | "ndarray.numeric.nanmean" | "ndarray.numeric.nanmin" | "ndarray.numeric.nanmax" | "ndarray.numeric.nanvar" | "ndarray.numeric.nanstd" | "ndarray.numeric.nansum_as" | "ndarray.numeric.nanprod_as" | "ndarray.numeric.nanmean_as" | "ndarray.numeric.nanvar_as")
 }
 
 impl Worker {
     pub(super) fn execute_chunk_47(&mut self, request: Request) -> String {
         match request.operation.as_str() {
-            "ndarray.numpy.covariance_analytic_weighted" => {
+            "ndarray.numeric.covariance_analytic_weighted" => {
                 let [Arg::Handle(array), Arg::Handle(analytic_weights), Arg::Int(row_variables), Arg::Int(correction), Arg::Int(dtype)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "covariance_analytic_weighted expects its declared arguments");
                 };
@@ -29,7 +29,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.covariance_weighted" => {
+            "ndarray.numeric.covariance_weighted" => {
                 let [Arg::Handle(array), Arg::Handle(frequency_weights), Arg::Handle(analytic_weights), Arg::Int(row_variables), Arg::Int(correction), Arg::Int(dtype)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "covariance_weighted expects its declared arguments");
                 };
@@ -55,7 +55,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.covariance_pair_weighted" => {
+            "ndarray.numeric.covariance_pair_weighted" => {
                 let [Arg::Handle(array), Arg::Handle(other), Arg::Handle(frequency_weights), Arg::Handle(analytic_weights), Arg::Int(row_variables), Arg::Int(correction), Arg::Int(dtype)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "covariance_pair_weighted expects its declared arguments");
                 };
@@ -85,7 +85,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.correlation_typed" => {
+            "ndarray.numeric.correlation_typed" => {
                 let [Arg::Handle(array), Arg::Int(row_variables), Arg::Int(dtype)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "correlation_typed expects its declared arguments");
                 };
@@ -103,7 +103,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.correlation_pair" => {
+            "ndarray.numeric.correlation_pair" => {
                 let [Arg::Handle(array), Arg::Handle(other), Arg::Int(row_variables), Arg::Int(dtype)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "correlation_pair expects its declared arguments");
                 };
@@ -125,7 +125,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nansum" => {
+            "ndarray.numeric.nansum" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nansum expects its declared arguments");
                 };
@@ -143,7 +143,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanprod" => {
+            "ndarray.numeric.nanprod" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanprod expects its declared arguments");
                 };
@@ -161,7 +161,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanmean" => {
+            "ndarray.numeric.nanmean" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanmean expects its declared arguments");
                 };
@@ -179,7 +179,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanmin" => {
+            "ndarray.numeric.nanmin" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanmin expects its declared arguments");
                 };
@@ -197,7 +197,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanmax" => {
+            "ndarray.numeric.nanmax" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanmax expects its declared arguments");
                 };
@@ -215,7 +215,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanvar" => {
+            "ndarray.numeric.nanvar" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims), Arg::Int(correction)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanvar expects its declared arguments");
                 };
@@ -233,7 +233,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanstd" => {
+            "ndarray.numeric.nanstd" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims), Arg::Int(correction)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanstd expects its declared arguments");
                 };
@@ -251,7 +251,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nansum_as" => {
+            "ndarray.numeric.nansum_as" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims), Arg::Int(dtype)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nansum_as expects its declared arguments");
                 };
@@ -269,7 +269,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanprod_as" => {
+            "ndarray.numeric.nanprod_as" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims), Arg::Int(dtype)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanprod_as expects its declared arguments");
                 };
@@ -287,7 +287,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanmean_as" => {
+            "ndarray.numeric.nanmean_as" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims), Arg::Int(dtype)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanmean_as expects its declared arguments");
                 };
@@ -305,7 +305,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanvar_as" => {
+            "ndarray.numeric.nanvar_as" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Bool(keep_dims), Arg::Int(correction), Arg::Int(dtype)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanvar_as expects its declared arguments");
                 };

@@ -257,7 +257,7 @@ fn broadcast_stride_cases_cover_scalars_zero_dimensions_and_many_inputs() {
         let mut values = std::ptr::null_mut();
         let mut length = 0_usize;
         assert_eq!(
-            super::numpy_shape_extension::terlan_ndarray_v1_broadcast_arrays(
+            super::numeric_shape_extension::terlan_ndarray_v1_broadcast_arrays(
                 row,
                 identities.as_ptr(),
                 1,
@@ -279,7 +279,7 @@ fn broadcast_stride_cases_cover_scalars_zero_dimensions_and_many_inputs() {
 
         let mut common = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_shape_extension::terlan_ndarray_v1_broadcast_shapes(
+            super::numeric_shape_extension::terlan_ndarray_v1_broadcast_shapes(
                 [1_i64, 0].as_ptr(),
                 2,
                 [0_i64, 1].as_ptr(),
@@ -291,7 +291,7 @@ fn broadcast_stride_cases_cover_scalars_zero_dimensions_and_many_inputs() {
         assert_eq!(ints(common).unwrap(), [0, 0]);
         let mut incompatible = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_shape_extension::terlan_ndarray_v1_broadcast_shapes(
+            super::numeric_shape_extension::terlan_ndarray_v1_broadcast_shapes(
                 [2_i64, 3].as_ptr(),
                 2,
                 [2_i64].as_ptr(),

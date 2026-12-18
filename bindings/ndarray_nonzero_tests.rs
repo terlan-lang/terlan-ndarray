@@ -56,7 +56,7 @@ unsafe fn numeric(values: &[(f64, f64)], shape: &[i64], dtype: i32) -> Array {
 }
 
 #[test]
-fn nonzero_trivial_and_scalar_results_match_numpy_1_21() {
+fn nonzero_trivial_and_scalar_results_match_reference_1_21() {
     unsafe {
         for dtype in [1, 3] {
             for (values, expected_count, expected_coordinates) in [
@@ -88,7 +88,7 @@ fn nonzero_trivial_and_scalar_results_match_numpy_1_21() {
 }
 
 #[test]
-fn nonzero_coordinates_match_one_two_dimensional_and_sparse_numpy_results() {
+fn nonzero_coordinates_match_one_two_dimensional_and_sparse_numeric_results() {
     unsafe {
         let vector = numeric(
             &[
@@ -207,7 +207,7 @@ fn count_nonzero_axes_matches_all_admitted_dtypes_and_empty_axis_identity() {
 }
 
 #[test]
-fn count_nonzero_axis_order_empty_dimensions_and_keepdims_match_numpy() {
+fn count_nonzero_axis_order_empty_dimensions_and_keepdims_match_reference() {
     unsafe {
         let values = (0..16)
             .map(|index| {

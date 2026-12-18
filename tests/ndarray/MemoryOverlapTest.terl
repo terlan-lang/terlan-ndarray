@@ -2,7 +2,7 @@ module ndarray.MemoryOverlapTest.
 
 import ndarray.Array.{dispose, from_ints, live_count, slice_axis, to_ints}.
 import ndarray.Indexing.{add_at_coordinates}.
-import ndarray.Numpy.{add_into, add_reduceat, add_reduceat_into, as_strided, internal_overlap, invert_at, may_share_memory, may_share_memory_with_work, shares_memory, shares_memory_with_work}.
+import ndarray.Numeric.{add_into, add_reduceat, add_reduceat_into, as_strided, internal_overlap, invert_at, may_share_memory, may_share_memory_with_work, shares_memory, shares_memory_with_work}.
 
 @test
 pub overlap_queries_distinguish_bounds_exactness_and_internal_aliases(): Bool ->

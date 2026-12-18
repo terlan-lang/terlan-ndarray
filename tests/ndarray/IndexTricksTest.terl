@@ -1,7 +1,7 @@
 module ndarray.IndexTricksTest.
 
 import ndarray.Array.{ArrayOrder, dispose, from_bools, from_ints, live_count, shape, to_ints}.
-import ndarray.Numpy.{RavelMode, diag_indices, diag_indices_from, fill_diagonal, ix_, ravel_multi_index, unravel_index}.
+import ndarray.Numeric.{RavelMode, diag_indices, diag_indices_from, fill_diagonal, ix_, ravel_multi_index, unravel_index}.
 
 @test
 pub multidimensional_indexes_preserve_modes_order_and_result_shape(): Bool ->
@@ -24,7 +24,7 @@ pub multidimensional_indexes_preserve_modes_order_and_result_shape(): Bool ->
 (dispose(columns); dispose(rows); dispose(mixed); dispose(f_order); dispose(c_order); dispose(coordinates); valid and live_count() == 0)).
 
 @test
-pub open_mesh_and_diagonal_helpers_match_numpy_mutation_rules(): Bool ->
+pub open_mesh_and_diagonal_helpers_match_reference_mutation_rules(): Bool ->
     let mask = from_bools([true, false, true, true], [4]);
     when {
         [selected] <- ix_(mask, [])

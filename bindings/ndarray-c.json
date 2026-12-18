@@ -47,35 +47,35 @@
         "ndarray_nan_reduction_tests.rs",
         "ndarray_native_support.rs",
         "ndarray_norm_support.rs",
-        "ndarray_numpy_average_extension.rs",
-        "ndarray_numpy_average_tests.rs",
-        "ndarray_numpy_block_extension.rs",
-        "ndarray_numpy_block_tests.rs",
-        "ndarray_numpy_comparison_extension.rs",
-        "ndarray_numpy_data_extension.rs",
-        "ndarray_numpy_data_tests.rs",
-        "ndarray_numpy_index_extension.rs",
-        "ndarray_numpy_misc_tests.rs",
-        "ndarray_numpy_numeric_extension.rs",
-        "ndarray_numpy_numeric_tests.rs",
+        "ndarray_numeric_average_extension.rs",
+        "ndarray_numeric_average_tests.rs",
+        "ndarray_numeric_block_extension.rs",
+        "ndarray_numeric_block_tests.rs",
+        "ndarray_numeric_comparison_extension.rs",
+        "ndarray_numeric_data_extension.rs",
+        "ndarray_numeric_data_tests.rs",
+        "ndarray_numeric_index_extension.rs",
+        "ndarray_numeric_misc_tests.rs",
+        "ndarray_numeric_math_extension.rs",
+        "ndarray_numeric_math_tests.rs",
         "ndarray_numeric_core_tests.rs",
         "ndarray_nonzero_tests.rs",
-        "ndarray_numpy_shape_extension.rs",
-        "ndarray_numpy_shape_tests.rs",
-        "ndarray_numpy_small_file_tests.rs",
+        "ndarray_numeric_shape_extension.rs",
+        "ndarray_numeric_shape_tests.rs",
+        "ndarray_numeric_small_file_tests.rs",
         "ndarray_stride_tricks_tests.rs",
-        "ndarray_polynomial_basis_numpy_completion.rs",
-        "ndarray_polynomial_basis_numpy_completion_tests.rs",
-        "ndarray_polynomial_basis_numpy_extended_tests.rs",
+        "ndarray_polynomial_basis_numeric_completion.rs",
+        "ndarray_polynomial_basis_numeric_completion_tests.rs",
+        "ndarray_polynomial_basis_numeric_extended_tests.rs",
         "ndarray_polynomial_basis_support.rs",
         "ndarray_polynomial_chebyshev_extension.rs",
         "ndarray_polynomial_chebyshev_tests.rs",
         "ndarray_polynomial_extension.rs",
         "ndarray_polynomial_legendre_extension.rs",
         "ndarray_polynomial_legendre_tests.rs",
-        "ndarray_polynomial_numpy_completion.rs",
-        "ndarray_polynomial_numpy_completion_tests.rs",
-        "ndarray_polynomial_numpy_tests.rs",
+        "ndarray_polynomial_numeric_completion.rs",
+        "ndarray_polynomial_numeric_completion_tests.rs",
+        "ndarray_polynomial_numeric_tests.rs",
         "ndarray_polynomial_power_extension.rs",
         "ndarray_polynomial_power_tests.rs",
         "ndarray_polynomial_tests.rs",
@@ -132,7 +132,7 @@
       "ndarray.Array": "ndarray_array_extension.terl",
       "ndarray.Creation": "ndarray_creation_extension.terl",
       "ndarray.LinearAlgebra": "ndarray_linear_algebra_extension.terl",
-      "ndarray.Numpy": "ndarray_numpy_extension.terl",
+      "ndarray.Numeric": "ndarray_numeric_extension.terl",
       "ndarray.RandomStream": "ndarray_random_stream_extension.terl",
       "ndarray.Shape": "ndarray_shape_order_extension.terl",
       "ndarray.TensorAlgebra": "ndarray_tensor_algebra_extension.terl"
@@ -25742,8 +25742,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogram",
-        "c_name": "terlan_ndarray_v1_numpy_histogram",
+        "id": "function.numeric_histogram",
+        "c_name": "terlan_ndarray_v1_numeric_histogram",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -25788,8 +25788,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogram_range",
-        "c_name": "terlan_ndarray_v1_numpy_histogram_range",
+        "id": "function.numeric_histogram_range",
+        "c_name": "terlan_ndarray_v1_numeric_histogram_range",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -25846,8 +25846,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogram_edges",
-        "c_name": "terlan_ndarray_v1_numpy_histogram_edges",
+        "id": "function.numeric_histogram_edges",
+        "c_name": "terlan_ndarray_v1_numeric_histogram_edges",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -25892,8 +25892,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogram_weighted",
-        "c_name": "terlan_ndarray_v1_numpy_histogram_weighted",
+        "id": "function.numeric_histogram_weighted",
+        "c_name": "terlan_ndarray_v1_numeric_histogram_weighted",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -25944,8 +25944,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogram_weighted_range",
-        "c_name": "terlan_ndarray_v1_numpy_histogram_weighted_range",
+        "id": "function.numeric_histogram_weighted_range",
+        "c_name": "terlan_ndarray_v1_numeric_histogram_weighted_range",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -26008,8 +26008,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogram_weighted_edges",
-        "c_name": "terlan_ndarray_v1_numpy_histogram_weighted_edges",
+        "id": "function.numeric_histogram_weighted_edges",
+        "c_name": "terlan_ndarray_v1_numeric_histogram_weighted_edges",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -26060,8 +26060,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogram_estimator",
-        "c_name": "terlan_ndarray_v1_numpy_histogram_estimator",
+        "id": "function.numeric_histogram_estimator",
+        "c_name": "terlan_ndarray_v1_numeric_histogram_estimator",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -26106,8 +26106,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogram_estimator_range",
-        "c_name": "terlan_ndarray_v1_numpy_histogram_estimator_range",
+        "id": "function.numeric_histogram_estimator_range",
+        "c_name": "terlan_ndarray_v1_numeric_histogram_estimator_range",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -26164,8 +26164,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogram_bin_edges",
-        "c_name": "terlan_ndarray_v1_numpy_histogram_bin_edges",
+        "id": "function.numeric_histogram_bin_edges",
+        "c_name": "terlan_ndarray_v1_numeric_histogram_bin_edges",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -26193,8 +26193,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogram_bin_edges_estimator",
-        "c_name": "terlan_ndarray_v1_numpy_histogram_bin_edges_estimator",
+        "id": "function.numeric_histogram_bin_edges_estimator",
+        "c_name": "terlan_ndarray_v1_numeric_histogram_bin_edges_estimator",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -27684,8 +27684,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogramdd",
-        "c_name": "terlan_ndarray_v1_numpy_histogramdd",
+        "id": "function.numeric_histogramdd",
+        "c_name": "terlan_ndarray_v1_numeric_histogramdd",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -27730,8 +27730,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogramdd_bins_array",
-        "c_name": "terlan_ndarray_v1_numpy_histogramdd_bins_array",
+        "id": "function.numeric_histogramdd_bins_array",
+        "c_name": "terlan_ndarray_v1_numeric_histogramdd_bins_array",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -27776,8 +27776,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogramdd_range_arrays",
-        "c_name": "terlan_ndarray_v1_numpy_histogramdd_range_arrays",
+        "id": "function.numeric_histogramdd_range_arrays",
+        "c_name": "terlan_ndarray_v1_numeric_histogramdd_range_arrays",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -27834,8 +27834,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogramdd_edges_packed",
-        "c_name": "terlan_ndarray_v1_numpy_histogramdd_edges_packed",
+        "id": "function.numeric_histogramdd_edges_packed",
+        "c_name": "terlan_ndarray_v1_numeric_histogramdd_edges_packed",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -27892,8 +27892,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogramdd_weighted",
-        "c_name": "terlan_ndarray_v1_numpy_histogramdd_weighted",
+        "id": "function.numeric_histogramdd_weighted",
+        "c_name": "terlan_ndarray_v1_numeric_histogramdd_weighted",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -27944,8 +27944,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogramdd_weighted_bins_array",
-        "c_name": "terlan_ndarray_v1_numpy_histogramdd_weighted_bins_array",
+        "id": "function.numeric_histogramdd_weighted_bins_array",
+        "c_name": "terlan_ndarray_v1_numeric_histogramdd_weighted_bins_array",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -27996,8 +27996,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogramdd_weighted_range_arrays",
-        "c_name": "terlan_ndarray_v1_numpy_histogramdd_weighted_range_arrays",
+        "id": "function.numeric_histogramdd_weighted_range_arrays",
+        "c_name": "terlan_ndarray_v1_numeric_histogramdd_weighted_range_arrays",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -28060,8 +28060,8 @@
         ]
       },
       {
-        "id": "function.numpy_histogramdd_weighted_edges_packed",
-        "c_name": "terlan_ndarray_v1_numpy_histogramdd_weighted_edges_packed",
+        "id": "function.numeric_histogramdd_weighted_edges_packed",
+        "c_name": "terlan_ndarray_v1_numeric_histogramdd_weighted_edges_packed",
         "kind": "function",
         "status": "bind",
         "returns": "TerlanNdArrayStatus",
@@ -40989,6 +40989,16 @@
     {
       "module": "ndarray.RandomStream",
       "documentation": "Generated bindings for an owned deterministic ndarray random stream.",
+      "imports": [
+        {
+          "module": "ndarray.Array",
+          "names": [
+            "Array",
+            "arange",
+            "full_int"
+          ]
+        }
+      ],
       "types": [
         {
           "name": "RandomStream",
@@ -44063,7 +44073,7 @@
       ]
     },
     {
-      "module": "ndarray.Numpy",
+      "module": "ndarray.Numeric",
       "documentation": "NumPy-compatible numerical completion operations.",
       "imports": [
         {
@@ -44098,7 +44108,7 @@
       "functions": [
         {
           "name": "lexsort",
-          "operation": "ndarray.numpy.lexsort",
+          "operation": "ndarray.numeric.lexsort",
           "c_symbol": "function.lexsort_axis",
           "role": "immutable_method",
           "args": [
@@ -44119,7 +44129,7 @@
         },
         {
           "name": "allclose",
-          "operation": "ndarray.numpy.allclose",
+          "operation": "ndarray.numeric.allclose",
           "c_symbol": "function.allclose",
           "role": "immutable_method",
           "args": [
@@ -44153,7 +44163,7 @@
         },
         {
           "name": "isclose",
-          "operation": "ndarray.numpy.isclose",
+          "operation": "ndarray.numeric.isclose",
           "c_symbol": "function.isclose",
           "role": "immutable_method",
           "args": [
@@ -44187,7 +44197,7 @@
         },
         {
           "name": "angle",
-          "operation": "ndarray.numpy.angle",
+          "operation": "ndarray.numeric.angle",
           "c_symbol": "function.angle",
           "role": "immutable_method",
           "args": [
@@ -44209,7 +44219,7 @@
         },
         {
           "name": "array_equal",
-          "operation": "ndarray.numpy.array_equal",
+          "operation": "ndarray.numeric.array_equal",
           "c_symbol": "function.array_equal",
           "role": "immutable_method",
           "args": [
@@ -44231,7 +44241,7 @@
         },
         {
           "name": "array_equal_nan",
-          "operation": "ndarray.numpy.array_equal_nan",
+          "operation": "ndarray.numeric.array_equal_nan",
           "c_symbol": "function.array_equal_nan",
           "role": "immutable_method",
           "args": [
@@ -44253,7 +44263,7 @@
         },
         {
           "name": "array_equiv",
-          "operation": "ndarray.numpy.array_equiv",
+          "operation": "ndarray.numeric.array_equiv",
           "c_symbol": "function.array_equiv",
           "role": "immutable_method",
           "args": [
@@ -44275,7 +44285,7 @@
         },
         {
           "name": "asarray_chkfinite",
-          "operation": "ndarray.numpy.asarray_chkfinite",
+          "operation": "ndarray.numeric.asarray_chkfinite",
           "c_symbol": "function.asarray_chkfinite",
           "role": "immutable_method",
           "args": [
@@ -44294,7 +44304,7 @@
         {
           "name": "asarray_chkfinite",
           "adapter_name": "asarray_chkfinite_as",
-          "operation": "ndarray.numpy.asarray_chkfinite_as",
+          "operation": "ndarray.numeric.asarray_chkfinite_as",
           "c_symbol": "function.asarray_chkfinite_as",
           "role": "immutable_method",
           "args": [
@@ -44320,7 +44330,7 @@
         },
         {
           "name": "asfarray",
-          "operation": "ndarray.numpy.asfarray",
+          "operation": "ndarray.numeric.asfarray",
           "c_symbol": "function.asfarray",
           "role": "immutable_method",
           "args": [
@@ -44338,7 +44348,7 @@
         },
         {
           "name": "difference_prepend",
-          "operation": "ndarray.numpy.difference_prepend",
+          "operation": "ndarray.numeric.difference_prepend",
           "c_symbol": "function.difference_prepend",
           "role": "immutable_method",
           "args": [
@@ -44367,7 +44377,7 @@
         },
         {
           "name": "difference_append",
-          "operation": "ndarray.numpy.difference_append",
+          "operation": "ndarray.numeric.difference_append",
           "c_symbol": "function.difference_append",
           "role": "immutable_method",
           "args": [
@@ -44396,7 +44406,7 @@
         },
         {
           "name": "difference_surround",
-          "operation": "ndarray.numpy.difference_surround",
+          "operation": "ndarray.numeric.difference_surround",
           "c_symbol": "function.difference_surround",
           "role": "immutable_method",
           "args": [
@@ -44429,7 +44439,7 @@
         },
         {
           "name": "gradient_edge",
-          "operation": "ndarray.numpy.gradient_edge",
+          "operation": "ndarray.numeric.gradient_edge",
           "c_symbol": "function.gradient_edge",
           "role": "immutable_method",
           "args": [
@@ -44458,7 +44468,7 @@
         },
         {
           "name": "gradient_coordinates",
-          "operation": "ndarray.numpy.gradient_coordinates",
+          "operation": "ndarray.numeric.gradient_coordinates",
           "c_symbol": "function.gradient_coordinates",
           "role": "immutable_method",
           "args": [
@@ -44487,7 +44497,7 @@
         },
         {
           "name": "gradient_all",
-          "operation": "ndarray.numpy.gradient_all",
+          "operation": "ndarray.numeric.gradient_all",
           "c_symbol": "function.gradient_all",
           "role": "immutable_method",
           "args": [
@@ -44513,7 +44523,7 @@
         },
         {
           "name": "gradient_uniform_axes",
-          "operation": "ndarray.numpy.gradient_uniform_axes",
+          "operation": "ndarray.numeric.gradient_uniform_axes",
           "c_symbol": "function.gradient_uniform_axes",
           "role": "immutable_method",
           "args": [
@@ -44543,7 +44553,7 @@
         },
         {
           "name": "gradient_axes",
-          "operation": "ndarray.numpy.gradient_axes",
+          "operation": "ndarray.numeric.gradient_axes",
           "c_symbol": "function.gradient_axes",
           "role": "immutable_method",
           "args": [
@@ -44573,7 +44583,7 @@
         },
         {
           "name": "unwrap_discontinuity",
-          "operation": "ndarray.numpy.unwrap_discontinuity",
+          "operation": "ndarray.numeric.unwrap_discontinuity",
           "c_symbol": "function.unwrap_discontinuity",
           "role": "immutable_method",
           "args": [
@@ -44602,7 +44612,7 @@
         },
         {
           "name": "unwrap_integer_period",
-          "operation": "ndarray.numpy.unwrap_integer_period",
+          "operation": "ndarray.numeric.unwrap_integer_period",
           "c_symbol": "function.unwrap_integer_period",
           "role": "immutable_method",
           "args": [
@@ -44631,7 +44641,7 @@
         },
         {
           "name": "interpolate_default",
-          "operation": "ndarray.numpy.interpolate_default",
+          "operation": "ndarray.numeric.interpolate_default",
           "c_symbol": "function.interpolate_default",
           "role": "immutable_method",
           "args": [
@@ -44656,7 +44666,7 @@
         },
         {
           "name": "interpolate_boundaries",
-          "operation": "ndarray.numpy.interpolate_boundaries",
+          "operation": "ndarray.numeric.interpolate_boundaries",
           "c_symbol": "function.interpolate_boundaries",
           "role": "immutable_method",
           "args": [
@@ -44689,7 +44699,7 @@
         },
         {
           "name": "interpolate_periodic",
-          "operation": "ndarray.numpy.interpolate_periodic",
+          "operation": "ndarray.numeric.interpolate_periodic",
           "c_symbol": "function.interpolate_periodic",
           "role": "immutable_method",
           "args": [
@@ -44718,9 +44728,9 @@
         },
         {
           "name": "bincount",
-          "operation": "ndarray.numpy.bincount",
+          "operation": "ndarray.numeric.bincount",
           "c_symbol": "function.bincount_unweighted",
-          "adapter_name": "numpy_bincount",
+          "adapter_name": "numeric_bincount",
           "role": "immutable_method",
           "args": [
             {
@@ -44741,7 +44751,7 @@
         },
         {
           "name": "average",
-          "operation": "ndarray.numpy.average",
+          "operation": "ndarray.numeric.average",
           "c_symbol": "function.average",
           "role": "immutable_method",
           "args": [
@@ -44767,7 +44777,7 @@
         },
         {
           "name": "bartlett",
-          "operation": "ndarray.numpy.bartlett",
+          "operation": "ndarray.numeric.bartlett",
           "c_symbol": "function.bartlett",
           "role": "free_function",
           "args": [
@@ -44785,7 +44795,7 @@
         },
         {
           "name": "blackman",
-          "operation": "ndarray.numpy.blackman",
+          "operation": "ndarray.numeric.blackman",
           "c_symbol": "function.blackman",
           "role": "free_function",
           "args": [
@@ -44803,7 +44813,7 @@
         },
         {
           "name": "hamming",
-          "operation": "ndarray.numpy.hamming",
+          "operation": "ndarray.numeric.hamming",
           "c_symbol": "function.hamming",
           "role": "free_function",
           "args": [
@@ -44821,7 +44831,7 @@
         },
         {
           "name": "hanning",
-          "operation": "ndarray.numpy.hanning",
+          "operation": "ndarray.numeric.hanning",
           "c_symbol": "function.hanning",
           "role": "free_function",
           "args": [
@@ -44839,7 +44849,7 @@
         },
         {
           "name": "kaiser",
-          "operation": "ndarray.numpy.kaiser",
+          "operation": "ndarray.numeric.kaiser",
           "c_symbol": "function.kaiser",
           "role": "free_function",
           "args": [
@@ -44861,7 +44871,7 @@
         },
         {
           "name": "bitwise_not",
-          "operation": "ndarray.numpy.bitwise_not",
+          "operation": "ndarray.numeric.bitwise_not",
           "c_symbol": "function.bitwise_not",
           "role": "immutable_method",
           "args": [
@@ -44879,7 +44889,7 @@
         },
         {
           "name": "convolve",
-          "operation": "ndarray.numpy.convolve",
+          "operation": "ndarray.numeric.convolve",
           "c_symbol": "function.convolve",
           "role": "immutable_method",
           "args": [
@@ -44905,7 +44915,7 @@
         },
         {
           "name": "correlate",
-          "operation": "ndarray.numpy.correlate",
+          "operation": "ndarray.numeric.correlate",
           "c_symbol": "function.correlate",
           "role": "immutable_method",
           "args": [
@@ -44931,7 +44941,7 @@
         },
         {
           "name": "divmod",
-          "operation": "ndarray.numpy.divmod",
+          "operation": "ndarray.numeric.divmod",
           "c_symbol": "function.divmod",
           "role": "immutable_method",
           "args": [
@@ -44953,7 +44963,7 @@
         },
         {
           "name": "fix",
-          "operation": "ndarray.numpy.fix",
+          "operation": "ndarray.numeric.fix",
           "c_symbol": "function.fix",
           "role": "immutable_method",
           "args": [
@@ -44971,7 +44981,7 @@
         },
         {
           "name": "float_power",
-          "operation": "ndarray.numpy.float_power",
+          "operation": "ndarray.numeric.float_power",
           "c_symbol": "function.float_power",
           "role": "immutable_method",
           "args": [
@@ -44993,7 +45003,7 @@
         },
         {
           "name": "fmod",
-          "operation": "ndarray.numpy.fmod",
+          "operation": "ndarray.numeric.fmod",
           "c_symbol": "function.fmod",
           "role": "immutable_method",
           "args": [
@@ -45015,7 +45025,7 @@
         },
         {
           "name": "heaviside",
-          "operation": "ndarray.numpy.heaviside",
+          "operation": "ndarray.numeric.heaviside",
           "c_symbol": "function.heaviside",
           "role": "immutable_method",
           "args": [
@@ -45037,7 +45047,7 @@
         },
         {
           "name": "i0",
-          "operation": "ndarray.numpy.i0",
+          "operation": "ndarray.numeric.i0",
           "c_symbol": "function.i0",
           "role": "immutable_method",
           "args": [
@@ -45055,7 +45065,7 @@
         },
         {
           "name": "real",
-          "operation": "ndarray.numpy.real",
+          "operation": "ndarray.numeric.real",
           "c_symbol": "function.real",
           "role": "immutable_method",
           "args": [
@@ -45073,7 +45083,7 @@
         },
         {
           "name": "imag",
-          "operation": "ndarray.numpy.imag",
+          "operation": "ndarray.numeric.imag",
           "c_symbol": "function.imag",
           "role": "immutable_method",
           "args": [
@@ -45091,7 +45101,7 @@
         },
         {
           "name": "iscomplex",
-          "operation": "ndarray.numpy.iscomplex",
+          "operation": "ndarray.numeric.iscomplex",
           "c_symbol": "function.iscomplex",
           "role": "immutable_method",
           "args": [
@@ -45109,7 +45119,7 @@
         },
         {
           "name": "isreal",
-          "operation": "ndarray.numpy.isreal",
+          "operation": "ndarray.numeric.isreal",
           "c_symbol": "function.isreal",
           "role": "immutable_method",
           "args": [
@@ -45127,7 +45137,7 @@
         },
         {
           "name": "iscomplexobj",
-          "operation": "ndarray.numpy.iscomplexobj",
+          "operation": "ndarray.numeric.iscomplexobj",
           "c_symbol": "function.iscomplexobj",
           "role": "immutable_method",
           "args": [
@@ -45145,7 +45155,7 @@
         },
         {
           "name": "isrealobj",
-          "operation": "ndarray.numpy.isrealobj",
+          "operation": "ndarray.numeric.isrealobj",
           "c_symbol": "function.isrealobj",
           "role": "immutable_method",
           "args": [
@@ -45163,7 +45173,7 @@
         },
         {
           "name": "isneginf",
-          "operation": "ndarray.numpy.isneginf",
+          "operation": "ndarray.numeric.isneginf",
           "c_symbol": "function.isneginf",
           "role": "immutable_method",
           "args": [
@@ -45181,7 +45191,7 @@
         },
         {
           "name": "isposinf",
-          "operation": "ndarray.numpy.isposinf",
+          "operation": "ndarray.numeric.isposinf",
           "c_symbol": "function.isposinf",
           "role": "immutable_method",
           "args": [
@@ -45199,7 +45209,7 @@
         },
         {
           "name": "ldexp",
-          "operation": "ndarray.numpy.ldexp",
+          "operation": "ndarray.numeric.ldexp",
           "c_symbol": "function.ldexp",
           "role": "immutable_method",
           "args": [
@@ -45221,7 +45231,7 @@
         },
         {
           "name": "nan_to_num",
-          "operation": "ndarray.numpy.nan_to_num",
+          "operation": "ndarray.numeric.nan_to_num",
           "c_symbol": "function.nan_to_num",
           "role": "immutable_method",
           "args": [
@@ -45251,7 +45261,7 @@
         },
         {
           "name": "real_if_close",
-          "operation": "ndarray.numpy.real_if_close",
+          "operation": "ndarray.numeric.real_if_close",
           "c_symbol": "function.real_if_close",
           "role": "immutable_method",
           "args": [
@@ -45273,7 +45283,7 @@
         },
         {
           "name": "sinc",
-          "operation": "ndarray.numpy.sinc",
+          "operation": "ndarray.numeric.sinc",
           "c_symbol": "function.sinc",
           "role": "immutable_method",
           "args": [
@@ -45291,7 +45301,7 @@
         },
         {
           "name": "spacing",
-          "operation": "ndarray.numpy.spacing",
+          "operation": "ndarray.numeric.spacing",
           "c_symbol": "function.spacing",
           "role": "immutable_method",
           "args": [
@@ -45309,7 +45319,7 @@
         },
         {
           "name": "sort_complex",
-          "operation": "ndarray.numpy.sort_complex",
+          "operation": "ndarray.numeric.sort_complex",
           "c_symbol": "function.sort_complex",
           "role": "immutable_method",
           "args": [
@@ -45327,7 +45337,7 @@
         },
         {
           "name": "trim_zeros",
-          "operation": "ndarray.numpy.trim_zeros",
+          "operation": "ndarray.numeric.trim_zeros",
           "c_symbol": "function.trim_zeros",
           "role": "immutable_method",
           "args": [
@@ -45349,7 +45359,7 @@
         },
         {
           "name": "unique",
-          "operation": "ndarray.numpy.unique",
+          "operation": "ndarray.numeric.unique",
           "c_symbol": "function.unique",
           "role": "immutable_method",
           "args": [
@@ -45367,7 +45377,7 @@
         },
         {
           "name": "invert",
-          "operation": "ndarray.numpy.invert",
+          "operation": "ndarray.numeric.invert",
           "c_symbol": "function.invert",
           "role": "immutable_method",
           "args": [
@@ -45385,7 +45395,7 @@
         },
         {
           "name": "trunc",
-          "operation": "ndarray.numpy.trunc",
+          "operation": "ndarray.numeric.trunc",
           "c_symbol": "function.trunc",
           "role": "immutable_method",
           "args": [
@@ -45403,7 +45413,7 @@
         },
         {
           "name": "frombuffer",
-          "operation": "ndarray.numpy.frombuffer",
+          "operation": "ndarray.numeric.frombuffer",
           "c_symbol": "function.frombuffer",
           "role": "constructor",
           "args": [
@@ -45421,7 +45431,7 @@
         },
         {
           "name": "nanargmax",
-          "operation": "ndarray.numpy.nanargmax",
+          "operation": "ndarray.numeric.nanargmax",
           "c_symbol": "function.nanargmax",
           "role": "immutable_method",
           "args": [
@@ -45439,7 +45449,7 @@
         },
         {
           "name": "nanargmin",
-          "operation": "ndarray.numpy.nanargmin",
+          "operation": "ndarray.numeric.nanargmin",
           "c_symbol": "function.nanargmin",
           "role": "immutable_method",
           "args": [
@@ -45457,7 +45467,7 @@
         },
         {
           "name": "nancumprod",
-          "operation": "ndarray.numpy.nancumprod",
+          "operation": "ndarray.numeric.nancumprod",
           "c_symbol": "function.nancumprod",
           "role": "immutable_method",
           "args": [
@@ -45479,7 +45489,7 @@
         },
         {
           "name": "nancumsum",
-          "operation": "ndarray.numpy.nancumsum",
+          "operation": "ndarray.numeric.nancumsum",
           "c_symbol": "function.nancumsum",
           "role": "immutable_method",
           "args": [
@@ -45501,7 +45511,7 @@
         },
         {
           "name": "nanmedian",
-          "operation": "ndarray.numpy.nanmedian",
+          "operation": "ndarray.numeric.nanmedian",
           "c_symbol": "function.nanmedian",
           "role": "immutable_method",
           "args": [
@@ -45519,7 +45529,7 @@
         },
         {
           "name": "nanpercentile",
-          "operation": "ndarray.numpy.nanpercentile",
+          "operation": "ndarray.numeric.nanpercentile",
           "c_symbol": "function.nanpercentile",
           "role": "immutable_method",
           "args": [
@@ -45541,7 +45551,7 @@
         },
         {
           "name": "nanquantile",
-          "operation": "ndarray.numpy.nanquantile",
+          "operation": "ndarray.numeric.nanquantile",
           "c_symbol": "function.nanquantile",
           "role": "immutable_method",
           "args": [
@@ -45563,7 +45573,7 @@
         },
         {
           "name": "nanquantile_axes",
-          "operation": "ndarray.numpy.nanquantile_axes",
+          "operation": "ndarray.numeric.nanquantile_axes",
           "c_symbol": "function.nanquantile_axes",
           "role": "immutable_method",
           "args": [
@@ -45597,7 +45607,7 @@
         },
         {
           "name": "nanpercentile_axes",
-          "operation": "ndarray.numpy.nanpercentile_axes",
+          "operation": "ndarray.numeric.nanpercentile_axes",
           "c_symbol": "function.nanpercentile_axes",
           "role": "immutable_method",
           "args": [
@@ -45631,7 +45641,7 @@
         },
         {
           "name": "nanquantiles",
-          "operation": "ndarray.numpy.nanquantiles",
+          "operation": "ndarray.numeric.nanquantiles",
           "c_symbol": "function.nanquantiles",
           "role": "immutable_method",
           "args": [
@@ -45665,7 +45675,7 @@
         },
         {
           "name": "nanpercentiles",
-          "operation": "ndarray.numpy.nanpercentiles",
+          "operation": "ndarray.numeric.nanpercentiles",
           "c_symbol": "function.nanpercentiles",
           "role": "immutable_method",
           "args": [
@@ -45699,7 +45709,7 @@
         },
         {
           "name": "nanmedian_axes",
-          "operation": "ndarray.numpy.nanmedian_axes",
+          "operation": "ndarray.numeric.nanmedian_axes",
           "c_symbol": "function.nanmedian_axes",
           "role": "immutable_method",
           "args": [
@@ -45725,7 +45735,7 @@
         },
         {
           "name": "median_into",
-          "operation": "ndarray.numpy.median_into",
+          "operation": "ndarray.numeric.median_into",
           "c_symbol": "function.median_into",
           "role": "mutable_method",
           "args": [
@@ -45755,7 +45765,7 @@
         },
         {
           "name": "nanmedian_into",
-          "operation": "ndarray.numpy.nanmedian_into",
+          "operation": "ndarray.numeric.nanmedian_into",
           "c_symbol": "function.nanmedian_into",
           "role": "mutable_method",
           "args": [
@@ -45785,7 +45795,7 @@
         },
         {
           "name": "quantile_into",
-          "operation": "ndarray.numpy.quantile_into",
+          "operation": "ndarray.numeric.quantile_into",
           "c_symbol": "function.quantile_into",
           "role": "mutable_method",
           "args": [
@@ -45823,7 +45833,7 @@
         },
         {
           "name": "percentile_into",
-          "operation": "ndarray.numpy.percentile_into",
+          "operation": "ndarray.numeric.percentile_into",
           "c_symbol": "function.percentile_into",
           "role": "mutable_method",
           "args": [
@@ -45861,7 +45871,7 @@
         },
         {
           "name": "quantiles_into",
-          "operation": "ndarray.numpy.quantiles_into",
+          "operation": "ndarray.numeric.quantiles_into",
           "c_symbol": "function.quantiles_into",
           "role": "mutable_method",
           "args": [
@@ -45899,7 +45909,7 @@
         },
         {
           "name": "percentiles_into",
-          "operation": "ndarray.numpy.percentiles_into",
+          "operation": "ndarray.numeric.percentiles_into",
           "c_symbol": "function.percentiles_into",
           "role": "mutable_method",
           "args": [
@@ -45937,7 +45947,7 @@
         },
         {
           "name": "nanquantile_into",
-          "operation": "ndarray.numpy.nanquantile_into",
+          "operation": "ndarray.numeric.nanquantile_into",
           "c_symbol": "function.nanquantile_into",
           "role": "mutable_method",
           "args": [
@@ -45975,7 +45985,7 @@
         },
         {
           "name": "nanpercentile_into",
-          "operation": "ndarray.numpy.nanpercentile_into",
+          "operation": "ndarray.numeric.nanpercentile_into",
           "c_symbol": "function.nanpercentile_into",
           "role": "mutable_method",
           "args": [
@@ -46013,7 +46023,7 @@
         },
         {
           "name": "nanquantiles_into",
-          "operation": "ndarray.numpy.nanquantiles_into",
+          "operation": "ndarray.numeric.nanquantiles_into",
           "c_symbol": "function.nanquantiles_into",
           "role": "mutable_method",
           "args": [
@@ -46051,7 +46061,7 @@
         },
         {
           "name": "nanpercentiles_into",
-          "operation": "ndarray.numpy.nanpercentiles_into",
+          "operation": "ndarray.numeric.nanpercentiles_into",
           "c_symbol": "function.nanpercentiles_into",
           "role": "mutable_method",
           "args": [
@@ -46089,7 +46099,7 @@
         },
         {
           "name": "packbits",
-          "operation": "ndarray.numpy.packbits",
+          "operation": "ndarray.numeric.packbits",
           "c_symbol": "function.packbits",
           "role": "immutable_method",
           "args": [
@@ -46111,7 +46121,7 @@
         },
         {
           "name": "unpackbits",
-          "operation": "ndarray.numpy.unpackbits",
+          "operation": "ndarray.numeric.unpackbits",
           "c_symbol": "function.unpackbits",
           "role": "immutable_method",
           "args": [
@@ -46137,7 +46147,7 @@
         },
         {
           "name": "unpackbits_all",
-          "operation": "ndarray.numpy.unpackbits_all",
+          "operation": "ndarray.numeric.unpackbits_all",
           "c_symbol": "function.unpackbits_all",
           "role": "immutable_method",
           "args": [
@@ -46159,7 +46169,7 @@
         },
         {
           "name": "packbits_axis",
-          "operation": "ndarray.numpy.packbits_axis",
+          "operation": "ndarray.numeric.packbits_axis",
           "c_symbol": "function.packbits_axis",
           "role": "immutable_method",
           "args": [
@@ -46185,7 +46195,7 @@
         },
         {
           "name": "unpackbits_axis",
-          "operation": "ndarray.numpy.unpackbits_axis",
+          "operation": "ndarray.numeric.unpackbits_axis",
           "c_symbol": "function.unpackbits_axis",
           "role": "immutable_method",
           "args": [
@@ -46215,7 +46225,7 @@
         },
         {
           "name": "unpackbits_axis_all",
-          "operation": "ndarray.numpy.unpackbits_axis_all",
+          "operation": "ndarray.numeric.unpackbits_axis_all",
           "c_symbol": "function.unpackbits_axis_all",
           "role": "immutable_method",
           "args": [
@@ -46241,7 +46251,7 @@
         },
         {
           "name": "alen",
-          "operation": "ndarray.numpy.alen",
+          "operation": "ndarray.numeric.alen",
           "c_symbol": "function.alen",
           "role": "immutable_method",
           "args": [
@@ -46259,7 +46269,7 @@
         },
         {
           "name": "append",
-          "operation": "ndarray.numpy.append",
+          "operation": "ndarray.numeric.append",
           "c_symbol": "function.append",
           "role": "immutable_method",
           "args": [
@@ -46285,7 +46295,7 @@
         },
         {
           "name": "block_native",
-          "operation": "ndarray.numpy.block_native",
+          "operation": "ndarray.numeric.block_native",
           "c_symbol": "function.block",
           "role": "free_function",
           "args": [
@@ -46308,7 +46318,7 @@
         },
         {
           "name": "broadcast_arrays",
-          "operation": "ndarray.numpy.broadcast_arrays",
+          "operation": "ndarray.numeric.broadcast_arrays",
           "c_symbol": "function.broadcast_arrays",
           "role": "immutable_method",
           "args": [
@@ -46330,7 +46340,7 @@
         },
         {
           "name": "broadcast_shapes",
-          "operation": "ndarray.numpy.broadcast_shapes",
+          "operation": "ndarray.numeric.broadcast_shapes",
           "c_symbol": "function.broadcast_shapes",
           "role": "constructor",
           "args": [
@@ -46352,7 +46362,7 @@
         },
         {
           "name": "as_strided",
-          "operation": "ndarray.numpy.as_strided",
+          "operation": "ndarray.numeric.as_strided",
           "c_symbol": "function.as_strided",
           "role": "immutable_method",
           "args": [
@@ -46378,7 +46388,7 @@
         },
         {
           "name": "sliding_window_view",
-          "operation": "ndarray.numpy.sliding_window_view",
+          "operation": "ndarray.numeric.sliding_window_view",
           "c_symbol": "function.sliding_window_view",
           "role": "immutable_method",
           "args": [
@@ -46405,7 +46415,7 @@
         },
         {
           "name": "column_stack",
-          "operation": "ndarray.numpy.column_stack",
+          "operation": "ndarray.numeric.column_stack",
           "c_symbol": "function.column_stack",
           "role": "free_function",
           "args": [
@@ -46423,7 +46433,7 @@
         },
         {
           "name": "copyto",
-          "operation": "ndarray.numpy.copyto",
+          "operation": "ndarray.numeric.copyto",
           "c_symbol": "function.copyto",
           "role": "mutable_method",
           "args": [
@@ -46446,7 +46456,7 @@
         {
           "name": "copyto",
           "adapter_name": "copyto_casting",
-          "operation": "ndarray.numpy.copyto_casting",
+          "operation": "ndarray.numeric.copyto_casting",
           "c_symbol": "function.copyto_casting",
           "role": "mutable_method",
           "args": [
@@ -46473,7 +46483,7 @@
         {
           "name": "copyto",
           "adapter_name": "copyto_where",
-          "operation": "ndarray.numpy.copyto_where",
+          "operation": "ndarray.numeric.copyto_where",
           "c_symbol": "function.copyto_where",
           "role": "mutable_method",
           "args": [
@@ -46503,7 +46513,7 @@
         },
         {
           "name": "delete",
-          "operation": "ndarray.numpy.delete",
+          "operation": "ndarray.numeric.delete",
           "c_symbol": "function.delete_indexes",
           "role": "immutable_method",
           "args": [
@@ -46526,7 +46536,7 @@
         {
           "name": "delete",
           "adapter_name": "delete_indexes_axis",
-          "operation": "ndarray.numpy.delete_axis",
+          "operation": "ndarray.numeric.delete_axis",
           "c_symbol": "function.delete_indexes_axis",
           "role": "immutable_method",
           "args": [
@@ -46553,7 +46563,7 @@
         {
           "name": "delete",
           "adapter_name": "delete_mask_axis",
-          "operation": "ndarray.numpy.delete_mask_axis",
+          "operation": "ndarray.numeric.delete_mask_axis",
           "c_symbol": "function.delete_mask_axis",
           "role": "immutable_method",
           "args": [
@@ -46579,7 +46589,7 @@
         },
         {
           "name": "diag",
-          "operation": "ndarray.numpy.diag",
+          "operation": "ndarray.numeric.diag",
           "c_symbol": "function.diag",
           "role": "immutable_method",
           "args": [
@@ -46602,7 +46612,7 @@
         },
         {
           "name": "diag_indices",
-          "operation": "ndarray.numpy.diag_indices",
+          "operation": "ndarray.numeric.diag_indices",
           "c_symbol": "function.diag_indices",
           "role": "constructor",
           "args": [
@@ -46624,7 +46634,7 @@
         },
         {
           "name": "diag_indices_from",
-          "operation": "ndarray.numpy.diag_indices_from",
+          "operation": "ndarray.numeric.diag_indices_from",
           "c_symbol": "function.diag_indices_from",
           "role": "immutable_method",
           "args": [
@@ -46642,7 +46652,7 @@
         },
         {
           "name": "dsplit",
-          "operation": "ndarray.numpy.dsplit",
+          "operation": "ndarray.numeric.dsplit",
           "c_symbol": "function.dsplit",
           "role": "immutable_method",
           "args": [
@@ -46664,7 +46674,7 @@
         },
         {
           "name": "dstack",
-          "operation": "ndarray.numpy.dstack",
+          "operation": "ndarray.numeric.dstack",
           "c_symbol": "function.dstack",
           "role": "free_function",
           "args": [
@@ -46682,7 +46692,7 @@
         },
         {
           "name": "ediff1d",
-          "operation": "ndarray.numpy.ediff1d",
+          "operation": "ndarray.numeric.ediff1d",
           "c_symbol": "function.ediff1d",
           "role": "immutable_method",
           "args": [
@@ -46700,7 +46710,7 @@
         },
         {
           "name": "fill_diagonal_native",
-          "operation": "ndarray.numpy.fill_diagonal_native",
+          "operation": "ndarray.numeric.fill_diagonal_native",
           "c_symbol": "function.fill_diagonal_with_wrap",
           "role": "mutable_method",
           "args": [
@@ -46727,7 +46737,7 @@
         },
         {
           "name": "full",
-          "operation": "ndarray.numpy.full",
+          "operation": "ndarray.numeric.full",
           "c_symbol": "function.full",
           "role": "constructor",
           "args": [
@@ -46749,7 +46759,7 @@
         },
         {
           "name": "full_like",
-          "operation": "ndarray.numpy.full_like",
+          "operation": "ndarray.numeric.full_like",
           "c_symbol": "function.full_like",
           "role": "immutable_method",
           "args": [
@@ -46771,9 +46781,9 @@
         },
         {
           "name": "histogram",
-          "operation": "ndarray.numpy.histogram",
-          "c_symbol": "function.numpy_histogram",
-          "adapter_name": "numpy_histogram",
+          "operation": "ndarray.numeric.histogram",
+          "c_symbol": "function.numeric_histogram",
+          "adapter_name": "numeric_histogram",
           "role": "immutable_method",
           "args": [
             {
@@ -46800,9 +46810,9 @@
         },
         {
           "name": "histogram_range",
-          "operation": "ndarray.numpy.histogram_range",
-          "c_symbol": "function.numpy_histogram_range",
-          "adapter_name": "numpy_histogram_range",
+          "operation": "ndarray.numeric.histogram_range",
+          "c_symbol": "function.numeric_histogram_range",
+          "adapter_name": "numeric_histogram_range",
           "role": "immutable_method",
           "args": [
             {
@@ -46836,9 +46846,9 @@
         },
         {
           "name": "histogram_edges",
-          "operation": "ndarray.numpy.histogram_edges",
-          "c_symbol": "function.numpy_histogram_edges",
-          "adapter_name": "numpy_histogram_edges",
+          "operation": "ndarray.numeric.histogram_edges",
+          "c_symbol": "function.numeric_histogram_edges",
+          "adapter_name": "numeric_histogram_edges",
           "role": "immutable_method",
           "args": [
             {
@@ -46864,9 +46874,9 @@
         },
         {
           "name": "histogram_weighted",
-          "operation": "ndarray.numpy.histogram_weighted",
-          "c_symbol": "function.numpy_histogram_weighted",
-          "adapter_name": "numpy_histogram_weighted",
+          "operation": "ndarray.numeric.histogram_weighted",
+          "c_symbol": "function.numeric_histogram_weighted",
+          "adapter_name": "numeric_histogram_weighted",
           "role": "immutable_method",
           "args": [
             {
@@ -46897,9 +46907,9 @@
         },
         {
           "name": "histogram_weighted_range",
-          "operation": "ndarray.numpy.histogram_weighted_range",
-          "c_symbol": "function.numpy_histogram_weighted_range",
-          "adapter_name": "numpy_histogram_weighted_range",
+          "operation": "ndarray.numeric.histogram_weighted_range",
+          "c_symbol": "function.numeric_histogram_weighted_range",
+          "adapter_name": "numeric_histogram_weighted_range",
           "role": "immutable_method",
           "args": [
             {
@@ -46937,9 +46947,9 @@
         },
         {
           "name": "histogram_weighted_edges",
-          "operation": "ndarray.numpy.histogram_weighted_edges",
-          "c_symbol": "function.numpy_histogram_weighted_edges",
-          "adapter_name": "numpy_histogram_weighted_edges",
+          "operation": "ndarray.numeric.histogram_weighted_edges",
+          "c_symbol": "function.numeric_histogram_weighted_edges",
+          "adapter_name": "numeric_histogram_weighted_edges",
           "role": "immutable_method",
           "args": [
             {
@@ -46969,9 +46979,9 @@
         },
         {
           "name": "histogram_estimator",
-          "operation": "ndarray.numpy.histogram_estimator",
-          "c_symbol": "function.numpy_histogram_estimator",
-          "adapter_name": "numpy_histogram_estimator",
+          "operation": "ndarray.numeric.histogram_estimator",
+          "c_symbol": "function.numeric_histogram_estimator",
+          "adapter_name": "numeric_histogram_estimator",
           "role": "immutable_method",
           "args": [
             {
@@ -46998,9 +47008,9 @@
         },
         {
           "name": "histogram_estimator_range",
-          "operation": "ndarray.numpy.histogram_estimator_range",
-          "c_symbol": "function.numpy_histogram_estimator_range",
-          "adapter_name": "numpy_histogram_estimator_range",
+          "operation": "ndarray.numeric.histogram_estimator_range",
+          "c_symbol": "function.numeric_histogram_estimator_range",
+          "adapter_name": "numeric_histogram_estimator_range",
           "role": "immutable_method",
           "args": [
             {
@@ -47035,9 +47045,9 @@
         },
         {
           "name": "histogram_bin_edges",
-          "operation": "ndarray.numpy.histogram_bin_edges",
-          "c_symbol": "function.numpy_histogram_bin_edges",
-          "adapter_name": "numpy_histogram_bin_edges",
+          "operation": "ndarray.numeric.histogram_bin_edges",
+          "c_symbol": "function.numeric_histogram_bin_edges",
+          "adapter_name": "numeric_histogram_bin_edges",
           "role": "immutable_method",
           "args": [
             {
@@ -47059,9 +47069,9 @@
         },
         {
           "name": "histogram_bin_edges_estimator",
-          "operation": "ndarray.numpy.histogram_bin_edges_estimator",
-          "c_symbol": "function.numpy_histogram_bin_edges_estimator",
-          "adapter_name": "numpy_histogram_bin_edges_estimator",
+          "operation": "ndarray.numeric.histogram_bin_edges_estimator",
+          "c_symbol": "function.numeric_histogram_bin_edges_estimator",
+          "adapter_name": "numeric_histogram_bin_edges_estimator",
           "role": "immutable_method",
           "args": [
             {
@@ -47083,7 +47093,7 @@
         },
         {
           "name": "histogram2d",
-          "operation": "ndarray.numpy.histogram2d",
+          "operation": "ndarray.numeric.histogram2d",
           "c_symbol": "function.histogram2d",
           "role": "immutable_method",
           "args": [
@@ -47115,7 +47125,7 @@
         },
         {
           "name": "histogram2d_range",
-          "operation": "ndarray.numpy.histogram2d_range",
+          "operation": "ndarray.numeric.histogram2d_range",
           "c_symbol": "function.histogram2d_range",
           "role": "immutable_method",
           "args": [
@@ -47158,7 +47168,7 @@
         },
         {
           "name": "histogram2d_edges",
-          "operation": "ndarray.numpy.histogram2d_edges",
+          "operation": "ndarray.numeric.histogram2d_edges",
           "c_symbol": "function.histogram2d_edges",
           "role": "immutable_method",
           "args": [
@@ -47193,7 +47203,7 @@
         },
         {
           "name": "histogram2d_x_edges",
-          "operation": "ndarray.numpy.histogram2d_x_edges",
+          "operation": "ndarray.numeric.histogram2d_x_edges",
           "c_symbol": "function.histogram2d_x_edges",
           "role": "immutable_method",
           "args": [
@@ -47236,7 +47246,7 @@
         },
         {
           "name": "histogram2d_y_edges",
-          "operation": "ndarray.numpy.histogram2d_y_edges",
+          "operation": "ndarray.numeric.histogram2d_y_edges",
           "c_symbol": "function.histogram2d_y_edges",
           "role": "immutable_method",
           "args": [
@@ -47279,9 +47289,9 @@
         },
         {
           "name": "histogramdd",
-          "adapter_name": "numpy_histogramdd",
-          "operation": "ndarray.numpy.histogramdd",
-          "c_symbol": "function.numpy_histogramdd",
+          "adapter_name": "numeric_histogramdd",
+          "operation": "ndarray.numeric.histogramdd",
+          "c_symbol": "function.numeric_histogramdd",
           "role": "immutable_method",
           "args": [
             {
@@ -47307,10 +47317,10 @@
         },
         {
           "name": "histogramdd_bins_array",
-          "adapter_name": "numpy_histogramdd_bins_array",
+          "adapter_name": "numeric_histogramdd_bins_array",
           "visibility": "private",
-          "operation": "ndarray.numpy.histogramdd_bins_array",
-          "c_symbol": "function.numpy_histogramdd_bins_array",
+          "operation": "ndarray.numeric.histogramdd_bins_array",
+          "c_symbol": "function.numeric_histogramdd_bins_array",
           "role": "immutable_method",
           "args": [
             {
@@ -47335,10 +47345,10 @@
         },
         {
           "name": "histogramdd_range_arrays",
-          "adapter_name": "numpy_histogramdd_range_arrays",
+          "adapter_name": "numeric_histogramdd_range_arrays",
           "visibility": "private",
-          "operation": "ndarray.numpy.histogramdd_range_arrays",
-          "c_symbol": "function.numpy_histogramdd_range_arrays",
+          "operation": "ndarray.numeric.histogramdd_range_arrays",
+          "c_symbol": "function.numeric_histogramdd_range_arrays",
           "role": "immutable_method",
           "args": [
             {
@@ -47371,10 +47381,10 @@
         },
         {
           "name": "histogramdd_edges_packed",
-          "adapter_name": "numpy_histogramdd_edges_packed",
+          "adapter_name": "numeric_histogramdd_edges_packed",
           "visibility": "private",
-          "operation": "ndarray.numpy.histogramdd_edges_packed",
-          "c_symbol": "function.numpy_histogramdd_edges_packed",
+          "operation": "ndarray.numeric.histogramdd_edges_packed",
+          "c_symbol": "function.numeric_histogramdd_edges_packed",
           "role": "immutable_method",
           "args": [
             {
@@ -47407,9 +47417,9 @@
         },
         {
           "name": "histogramdd_weighted",
-          "adapter_name": "numpy_histogramdd_weighted",
-          "operation": "ndarray.numpy.histogramdd_weighted",
-          "c_symbol": "function.numpy_histogramdd_weighted",
+          "adapter_name": "numeric_histogramdd_weighted",
+          "operation": "ndarray.numeric.histogramdd_weighted",
+          "c_symbol": "function.numeric_histogramdd_weighted",
           "role": "immutable_method",
           "args": [
             {
@@ -47439,10 +47449,10 @@
         },
         {
           "name": "histogramdd_weighted_bins_array",
-          "adapter_name": "numpy_histogramdd_weighted_bins_array",
+          "adapter_name": "numeric_histogramdd_weighted_bins_array",
           "visibility": "private",
-          "operation": "ndarray.numpy.histogramdd_weighted_bins_array",
-          "c_symbol": "function.numpy_histogramdd_weighted_bins_array",
+          "operation": "ndarray.numeric.histogramdd_weighted_bins_array",
+          "c_symbol": "function.numeric_histogramdd_weighted_bins_array",
           "role": "immutable_method",
           "args": [
             {
@@ -47471,10 +47481,10 @@
         },
         {
           "name": "histogramdd_weighted_range_arrays",
-          "adapter_name": "numpy_histogramdd_weighted_range_arrays",
+          "adapter_name": "numeric_histogramdd_weighted_range_arrays",
           "visibility": "private",
-          "operation": "ndarray.numpy.histogramdd_weighted_range_arrays",
-          "c_symbol": "function.numpy_histogramdd_weighted_range_arrays",
+          "operation": "ndarray.numeric.histogramdd_weighted_range_arrays",
+          "c_symbol": "function.numeric_histogramdd_weighted_range_arrays",
           "role": "immutable_method",
           "args": [
             {
@@ -47511,10 +47521,10 @@
         },
         {
           "name": "histogramdd_weighted_edges_packed",
-          "adapter_name": "numpy_histogramdd_weighted_edges_packed",
+          "adapter_name": "numeric_histogramdd_weighted_edges_packed",
           "visibility": "private",
-          "operation": "ndarray.numpy.histogramdd_weighted_edges_packed",
-          "c_symbol": "function.numpy_histogramdd_weighted_edges_packed",
+          "operation": "ndarray.numeric.histogramdd_weighted_edges_packed",
+          "c_symbol": "function.numeric_histogramdd_weighted_edges_packed",
           "role": "immutable_method",
           "args": [
             {
@@ -47551,7 +47561,7 @@
         },
         {
           "name": "hsplit",
-          "operation": "ndarray.numpy.hsplit",
+          "operation": "ndarray.numeric.hsplit",
           "c_symbol": "function.hsplit",
           "role": "immutable_method",
           "args": [
@@ -47573,7 +47583,7 @@
         },
         {
           "name": "hstack",
-          "operation": "ndarray.numpy.hstack",
+          "operation": "ndarray.numeric.hstack",
           "c_symbol": "function.hstack",
           "role": "free_function",
           "args": [
@@ -47591,7 +47601,7 @@
         },
         {
           "name": "insert",
-          "operation": "ndarray.numpy.insert",
+          "operation": "ndarray.numeric.insert",
           "c_symbol": "function.insert",
           "role": "immutable_method",
           "args": [
@@ -47618,7 +47628,7 @@
         {
           "name": "insert",
           "adapter_name": "insert_indexes",
-          "operation": "ndarray.numpy.insert_indexes",
+          "operation": "ndarray.numeric.insert_indexes",
           "c_symbol": "function.insert_indexes",
           "role": "immutable_method",
           "args": [
@@ -47645,7 +47655,7 @@
         {
           "name": "insert",
           "adapter_name": "insert_scalar_axis",
-          "operation": "ndarray.numpy.insert_scalar_axis",
+          "operation": "ndarray.numeric.insert_scalar_axis",
           "c_symbol": "function.insert_scalar_axis",
           "role": "immutable_method",
           "args": [
@@ -47676,7 +47686,7 @@
         {
           "name": "insert",
           "adapter_name": "insert_indexes_axis",
-          "operation": "ndarray.numpy.insert_indexes_axis",
+          "operation": "ndarray.numeric.insert_indexes_axis",
           "c_symbol": "function.insert_indexes_axis",
           "role": "immutable_method",
           "args": [
@@ -47706,7 +47716,7 @@
         },
         {
           "name": "ix_",
-          "operation": "ndarray.numpy.ix_",
+          "operation": "ndarray.numeric.ix_",
           "c_symbol": "function.ix",
           "role": "immutable_method",
           "args": [
@@ -47728,7 +47738,7 @@
         },
         {
           "name": "may_share_memory",
-          "operation": "ndarray.numpy.may_share_memory",
+          "operation": "ndarray.numeric.may_share_memory",
           "c_symbol": "function.may_share_memory",
           "role": "immutable_method",
           "args": [
@@ -47750,7 +47760,7 @@
         },
         {
           "name": "may_share_memory_with_work",
-          "operation": "ndarray.numpy.may_share_memory_with_work",
+          "operation": "ndarray.numeric.may_share_memory_with_work",
           "c_symbol": "function.may_share_memory_with_work",
           "role": "immutable_method",
           "args": [
@@ -47776,7 +47786,7 @@
         },
         {
           "name": "internal_overlap",
-          "operation": "ndarray.numpy.internal_overlap",
+          "operation": "ndarray.numeric.internal_overlap",
           "c_symbol": "function.internal_overlap",
           "role": "immutable_method",
           "args": [
@@ -47794,7 +47804,7 @@
         },
         {
           "name": "meshgrid_native",
-          "operation": "ndarray.numpy.meshgrid_native",
+          "operation": "ndarray.numeric.meshgrid_native",
           "c_symbol": "function.meshgrid",
           "role": "immutable_method",
           "args": [
@@ -47829,7 +47839,7 @@
         },
         {
           "name": "msort",
-          "operation": "ndarray.numpy.msort",
+          "operation": "ndarray.numeric.msort",
           "c_symbol": "function.msort",
           "role": "immutable_method",
           "args": [
@@ -47847,7 +47857,7 @@
         },
         {
           "name": "pad",
-          "operation": "ndarray.numpy.pad",
+          "operation": "ndarray.numeric.pad",
           "c_symbol": "function.pad",
           "role": "immutable_method",
           "args": [
@@ -47877,7 +47887,7 @@
         },
         {
           "name": "place",
-          "operation": "ndarray.numpy.place",
+          "operation": "ndarray.numeric.place",
           "c_symbol": "function.place",
           "role": "mutable_method",
           "args": [
@@ -47903,7 +47913,7 @@
         },
         {
           "name": "putmask",
-          "operation": "ndarray.numpy.putmask",
+          "operation": "ndarray.numeric.putmask",
           "c_symbol": "function.putmask",
           "role": "mutable_method",
           "args": [
@@ -47929,7 +47939,7 @@
         },
         {
           "name": "ravel_multi_index_native",
-          "operation": "ndarray.numpy.ravel_multi_index_native",
+          "operation": "ndarray.numeric.ravel_multi_index_native",
           "c_symbol": "function.ravel_multi_index_with",
           "role": "immutable_method",
           "args": [
@@ -47960,7 +47970,7 @@
         },
         {
           "name": "row_stack",
-          "operation": "ndarray.numpy.row_stack",
+          "operation": "ndarray.numeric.row_stack",
           "c_symbol": "function.row_stack",
           "role": "free_function",
           "args": [
@@ -47978,7 +47988,7 @@
         },
         {
           "name": "select",
-          "operation": "ndarray.numpy.select",
+          "operation": "ndarray.numeric.select",
           "c_symbol": "function.select",
           "role": "free_function",
           "args": [
@@ -48004,7 +48014,7 @@
         },
         {
           "name": "shares_memory",
-          "operation": "ndarray.numpy.shares_memory",
+          "operation": "ndarray.numeric.shares_memory",
           "c_symbol": "function.shares_memory",
           "role": "immutable_method",
           "args": [
@@ -48026,7 +48036,7 @@
         },
         {
           "name": "shares_memory_with_work",
-          "operation": "ndarray.numpy.shares_memory_with_work",
+          "operation": "ndarray.numeric.shares_memory_with_work",
           "c_symbol": "function.shares_memory_with_work",
           "role": "immutable_method",
           "args": [
@@ -48052,7 +48062,7 @@
         },
         {
           "name": "tril_indices",
-          "operation": "ndarray.numpy.tril_indices",
+          "operation": "ndarray.numeric.tril_indices",
           "c_symbol": "function.tril_indices",
           "role": "constructor",
           "args": [
@@ -48080,7 +48090,7 @@
         },
         {
           "name": "tril_indices_from",
-          "operation": "ndarray.numpy.tril_indices_from",
+          "operation": "ndarray.numeric.tril_indices_from",
           "c_symbol": "function.tril_indices_from",
           "role": "immutable_method",
           "args": [
@@ -48103,7 +48113,7 @@
         },
         {
           "name": "triu_indices",
-          "operation": "ndarray.numpy.triu_indices",
+          "operation": "ndarray.numeric.triu_indices",
           "c_symbol": "function.triu_indices",
           "role": "constructor",
           "args": [
@@ -48131,7 +48141,7 @@
         },
         {
           "name": "triu_indices_from",
-          "operation": "ndarray.numpy.triu_indices_from",
+          "operation": "ndarray.numeric.triu_indices_from",
           "c_symbol": "function.triu_indices_from",
           "role": "immutable_method",
           "args": [
@@ -48154,7 +48164,7 @@
         },
         {
           "name": "unravel_index_native",
-          "operation": "ndarray.numpy.unravel_index_native",
+          "operation": "ndarray.numeric.unravel_index_native",
           "c_symbol": "function.unravel_index_ordered",
           "role": "immutable_method",
           "args": [
@@ -48181,7 +48191,7 @@
         },
         {
           "name": "vsplit",
-          "operation": "ndarray.numpy.vsplit",
+          "operation": "ndarray.numeric.vsplit",
           "c_symbol": "function.vsplit",
           "role": "immutable_method",
           "args": [
@@ -48203,7 +48213,7 @@
         },
         {
           "name": "vstack",
-          "operation": "ndarray.numpy.vstack",
+          "operation": "ndarray.numeric.vstack",
           "c_symbol": "function.vstack",
           "role": "free_function",
           "args": [
@@ -48221,7 +48231,7 @@
         },
         {
           "name": "average_weighted",
-          "operation": "ndarray.numpy.average_weighted",
+          "operation": "ndarray.numeric.average_weighted",
           "c_symbol": "function.weighted_average_axes",
           "role": "immutable_method",
           "args": [
@@ -48251,7 +48261,7 @@
         },
         {
           "name": "average_with_sum",
-          "operation": "ndarray.numpy.average_with_sum",
+          "operation": "ndarray.numeric.average_with_sum",
           "c_symbol": "function.average_with_sum",
           "role": "immutable_method",
           "args": [
@@ -48277,7 +48287,7 @@
         },
         {
           "name": "average_weighted_with_sum",
-          "operation": "ndarray.numpy.average_weighted_with_sum",
+          "operation": "ndarray.numeric.average_weighted_with_sum",
           "c_symbol": "function.weighted_average_with_sum",
           "role": "immutable_method",
           "args": [
@@ -48307,7 +48317,7 @@
         },
         {
           "name": "covariance_typed",
-          "operation": "ndarray.numpy.covariance_typed",
+          "operation": "ndarray.numeric.covariance_typed",
           "c_symbol": "function.covariance_typed",
           "role": "immutable_method",
           "args": [
@@ -48336,7 +48346,7 @@
         },
         {
           "name": "covariance_pair",
-          "operation": "ndarray.numpy.covariance_pair",
+          "operation": "ndarray.numeric.covariance_pair",
           "c_symbol": "function.covariance_pair",
           "role": "immutable_method",
           "args": [
@@ -48369,7 +48379,7 @@
         },
         {
           "name": "covariance_frequency_weighted",
-          "operation": "ndarray.numpy.covariance_frequency_weighted",
+          "operation": "ndarray.numeric.covariance_frequency_weighted",
           "c_symbol": "function.covariance_frequency_weighted",
           "role": "immutable_method",
           "args": [
@@ -48402,7 +48412,7 @@
         },
         {
           "name": "covariance_analytic_weighted",
-          "operation": "ndarray.numpy.covariance_analytic_weighted",
+          "operation": "ndarray.numeric.covariance_analytic_weighted",
           "c_symbol": "function.covariance_analytic_weighted",
           "role": "immutable_method",
           "args": [
@@ -48435,7 +48445,7 @@
         },
         {
           "name": "covariance_weighted",
-          "operation": "ndarray.numpy.covariance_weighted",
+          "operation": "ndarray.numeric.covariance_weighted",
           "c_symbol": "function.covariance_weighted",
           "role": "immutable_method",
           "args": [
@@ -48472,7 +48482,7 @@
         },
         {
           "name": "covariance_pair_weighted",
-          "operation": "ndarray.numpy.covariance_pair_weighted",
+          "operation": "ndarray.numeric.covariance_pair_weighted",
           "c_symbol": "function.covariance_pair_weighted",
           "role": "immutable_method",
           "args": [
@@ -48513,7 +48523,7 @@
         },
         {
           "name": "correlation_typed",
-          "operation": "ndarray.numpy.correlation_typed",
+          "operation": "ndarray.numeric.correlation_typed",
           "c_symbol": "function.correlation_typed",
           "role": "immutable_method",
           "args": [
@@ -48538,7 +48548,7 @@
         },
         {
           "name": "correlation_pair",
-          "operation": "ndarray.numpy.correlation_pair",
+          "operation": "ndarray.numeric.correlation_pair",
           "c_symbol": "function.correlation_pair",
           "role": "immutable_method",
           "args": [
@@ -48567,7 +48577,7 @@
         },
         {
           "name": "nansum",
-          "operation": "ndarray.numpy.nansum",
+          "operation": "ndarray.numeric.nansum",
           "c_symbol": "function.nan_sum",
           "role": "immutable_method",
           "args": [
@@ -48592,7 +48602,7 @@
         },
         {
           "name": "nanprod",
-          "operation": "ndarray.numpy.nanprod",
+          "operation": "ndarray.numeric.nanprod",
           "c_symbol": "function.nan_product",
           "role": "immutable_method",
           "args": [
@@ -48617,7 +48627,7 @@
         },
         {
           "name": "nanmean",
-          "operation": "ndarray.numpy.nanmean",
+          "operation": "ndarray.numeric.nanmean",
           "c_symbol": "function.nan_mean",
           "role": "immutable_method",
           "args": [
@@ -48642,7 +48652,7 @@
         },
         {
           "name": "nanmin",
-          "operation": "ndarray.numpy.nanmin",
+          "operation": "ndarray.numeric.nanmin",
           "c_symbol": "function.nan_minimum",
           "role": "immutable_method",
           "args": [
@@ -48667,7 +48677,7 @@
         },
         {
           "name": "nanmax",
-          "operation": "ndarray.numpy.nanmax",
+          "operation": "ndarray.numeric.nanmax",
           "c_symbol": "function.nan_maximum",
           "role": "immutable_method",
           "args": [
@@ -48692,7 +48702,7 @@
         },
         {
           "name": "nanvar",
-          "operation": "ndarray.numpy.nanvar",
+          "operation": "ndarray.numeric.nanvar",
           "c_symbol": "function.nan_variance",
           "role": "immutable_method",
           "args": [
@@ -48721,7 +48731,7 @@
         },
         {
           "name": "nanstd",
-          "operation": "ndarray.numpy.nanstd",
+          "operation": "ndarray.numeric.nanstd",
           "c_symbol": "function.nan_standard_deviation",
           "role": "immutable_method",
           "args": [
@@ -48750,7 +48760,7 @@
         },
         {
           "name": "nansum_as",
-          "operation": "ndarray.numpy.nansum_as",
+          "operation": "ndarray.numeric.nansum_as",
           "c_symbol": "function.nan_sum_as",
           "role": "immutable_method",
           "args": [
@@ -48779,7 +48789,7 @@
         },
         {
           "name": "nanprod_as",
-          "operation": "ndarray.numpy.nanprod_as",
+          "operation": "ndarray.numeric.nanprod_as",
           "c_symbol": "function.nan_product_as",
           "role": "immutable_method",
           "args": [
@@ -48808,7 +48818,7 @@
         },
         {
           "name": "nanmean_as",
-          "operation": "ndarray.numpy.nanmean_as",
+          "operation": "ndarray.numeric.nanmean_as",
           "c_symbol": "function.nan_mean_as",
           "role": "immutable_method",
           "args": [
@@ -48837,7 +48847,7 @@
         },
         {
           "name": "nanvar_as",
-          "operation": "ndarray.numpy.nanvar_as",
+          "operation": "ndarray.numeric.nanvar_as",
           "c_symbol": "function.nan_variance_as",
           "role": "immutable_method",
           "args": [
@@ -48870,7 +48880,7 @@
         },
         {
           "name": "nanstd_as",
-          "operation": "ndarray.numpy.nanstd_as",
+          "operation": "ndarray.numeric.nanstd_as",
           "c_symbol": "function.nan_standard_deviation_as",
           "role": "immutable_method",
           "args": [
@@ -48903,7 +48913,7 @@
         },
         {
           "name": "nanargmin_axes",
-          "operation": "ndarray.numpy.nanargmin_axes",
+          "operation": "ndarray.numeric.nanargmin_axes",
           "c_symbol": "function.nan_argmin",
           "role": "immutable_method",
           "args": [
@@ -48928,7 +48938,7 @@
         },
         {
           "name": "nanargmax_axes",
-          "operation": "ndarray.numpy.nanargmax_axes",
+          "operation": "ndarray.numeric.nanargmax_axes",
           "c_symbol": "function.nan_argmax",
           "role": "immutable_method",
           "args": [
@@ -48953,7 +48963,7 @@
         },
         {
           "name": "nansum_into",
-          "operation": "ndarray.numpy.nansum_into",
+          "operation": "ndarray.numeric.nansum_into",
           "c_symbol": "function.nan_sum_into",
           "role": "mutable_method",
           "args": [
@@ -48982,7 +48992,7 @@
         },
         {
           "name": "nanprod_into",
-          "operation": "ndarray.numpy.nanprod_into",
+          "operation": "ndarray.numeric.nanprod_into",
           "c_symbol": "function.nan_product_into",
           "role": "mutable_method",
           "args": [
@@ -49011,7 +49021,7 @@
         },
         {
           "name": "nanmean_into",
-          "operation": "ndarray.numpy.nanmean_into",
+          "operation": "ndarray.numeric.nanmean_into",
           "c_symbol": "function.nan_mean_into",
           "role": "mutable_method",
           "args": [
@@ -49040,7 +49050,7 @@
         },
         {
           "name": "nanmin_into",
-          "operation": "ndarray.numpy.nanmin_into",
+          "operation": "ndarray.numeric.nanmin_into",
           "c_symbol": "function.nan_minimum_into",
           "role": "mutable_method",
           "args": [
@@ -49069,7 +49079,7 @@
         },
         {
           "name": "nanmax_into",
-          "operation": "ndarray.numpy.nanmax_into",
+          "operation": "ndarray.numeric.nanmax_into",
           "c_symbol": "function.nan_maximum_into",
           "role": "mutable_method",
           "args": [
@@ -49098,7 +49108,7 @@
         },
         {
           "name": "nanvar_into",
-          "operation": "ndarray.numpy.nanvar_into",
+          "operation": "ndarray.numeric.nanvar_into",
           "c_symbol": "function.nan_variance_into",
           "role": "mutable_method",
           "args": [
@@ -49131,7 +49141,7 @@
         },
         {
           "name": "nanstd_into",
-          "operation": "ndarray.numpy.nanstd_into",
+          "operation": "ndarray.numeric.nanstd_into",
           "c_symbol": "function.nan_standard_deviation_into",
           "role": "mutable_method",
           "args": [
@@ -49164,7 +49174,7 @@
         },
         {
           "name": "nancumsum_flat",
-          "operation": "ndarray.numpy.nancumsum_flat",
+          "operation": "ndarray.numeric.nancumsum_flat",
           "c_symbol": "function.nancumsum_flat",
           "role": "immutable_method",
           "args": [
@@ -49181,7 +49191,7 @@
         },
         {
           "name": "nancumprod_flat",
-          "operation": "ndarray.numpy.nancumprod_flat",
+          "operation": "ndarray.numeric.nancumprod_flat",
           "c_symbol": "function.nancumprod_flat",
           "role": "immutable_method",
           "args": [
@@ -49198,7 +49208,7 @@
         },
         {
           "name": "nancumsum_as",
-          "operation": "ndarray.numpy.nancumsum_as",
+          "operation": "ndarray.numeric.nancumsum_as",
           "c_symbol": "function.nancumsum_as",
           "role": "immutable_method",
           "args": [
@@ -49223,7 +49233,7 @@
         },
         {
           "name": "nancumprod_as",
-          "operation": "ndarray.numpy.nancumprod_as",
+          "operation": "ndarray.numeric.nancumprod_as",
           "c_symbol": "function.nancumprod_as",
           "role": "immutable_method",
           "args": [
@@ -49248,7 +49258,7 @@
         },
         {
           "name": "nancumsum_into",
-          "operation": "ndarray.numpy.nancumsum_into",
+          "operation": "ndarray.numeric.nancumsum_into",
           "c_symbol": "function.nancumsum_into",
           "role": "mutable_method",
           "args": [
@@ -49273,7 +49283,7 @@
         },
         {
           "name": "nancumprod_into",
-          "operation": "ndarray.numpy.nancumprod_into",
+          "operation": "ndarray.numeric.nancumprod_into",
           "c_symbol": "function.nancumprod_into",
           "role": "mutable_method",
           "args": [
@@ -49298,7 +49308,7 @@
         },
         {
           "name": "nancumsum_flat_into",
-          "operation": "ndarray.numpy.nancumsum_flat_into",
+          "operation": "ndarray.numeric.nancumsum_flat_into",
           "c_symbol": "function.nancumsum_flat_into",
           "role": "mutable_method",
           "args": [
@@ -49319,7 +49329,7 @@
         },
         {
           "name": "nancumprod_flat_into",
-          "operation": "ndarray.numpy.nancumprod_flat_into",
+          "operation": "ndarray.numeric.nancumprod_flat_into",
           "c_symbol": "function.nancumprod_flat_into",
           "role": "mutable_method",
           "args": [
@@ -49340,7 +49350,7 @@
         },
         {
           "name": "nan_to_num_default",
-          "operation": "ndarray.numpy.nan_to_num_default",
+          "operation": "ndarray.numeric.nan_to_num_default",
           "c_symbol": "function.nan_to_num_default",
           "role": "immutable_method",
           "args": [
@@ -49358,7 +49368,7 @@
         },
         {
           "name": "nan_to_num_into",
-          "operation": "ndarray.numpy.nan_to_num_into",
+          "operation": "ndarray.numeric.nan_to_num_into",
           "c_symbol": "function.nan_to_num_into",
         "role": "mutable_method",
           "args": [
@@ -49392,7 +49402,7 @@
         },
         {
           "name": "add_into",
-          "operation": "ndarray.numpy.add_into",
+          "operation": "ndarray.numeric.add_into",
           "c_symbol": "function.add_into",
           "role": "mutable_method",
           "args": [
@@ -49409,7 +49419,7 @@
         },
         {
           "name": "add_where_into",
-          "operation": "ndarray.numpy.add_where_into",
+          "operation": "ndarray.numeric.add_where_into",
           "c_symbol": "function.add_where_into",
           "role": "mutable_method",
           "args": [
@@ -49427,7 +49437,7 @@
         },
         {
           "name": "absolute_into",
-          "operation": "ndarray.numpy.absolute_into",
+          "operation": "ndarray.numeric.absolute_into",
           "c_symbol": "function.absolute_into",
           "role": "mutable_method",
           "args": [
@@ -49443,7 +49453,7 @@
         },
         {
           "name": "logical_not_into",
-          "operation": "ndarray.numpy.logical_not_into",
+          "operation": "ndarray.numeric.logical_not_into",
           "c_symbol": "function.logical_not_into",
           "role": "mutable_method",
           "args": [
@@ -49459,7 +49469,7 @@
         },
         {
           "name": "logical_and_into",
-          "operation": "ndarray.numpy.logical_and_into",
+          "operation": "ndarray.numeric.logical_and_into",
           "c_symbol": "function.logical_and_into",
           "role": "mutable_method",
           "args": [
@@ -49476,7 +49486,7 @@
         },
         {
           "name": "logical_or_into",
-          "operation": "ndarray.numpy.logical_or_into",
+          "operation": "ndarray.numeric.logical_or_into",
           "c_symbol": "function.logical_or_into",
           "role": "mutable_method",
           "args": [
@@ -49493,7 +49503,7 @@
         },
         {
           "name": "logical_xor_into",
-          "operation": "ndarray.numpy.logical_xor_into",
+          "operation": "ndarray.numeric.logical_xor_into",
           "c_symbol": "function.logical_xor_into",
           "role": "mutable_method",
           "args": [
@@ -49510,7 +49520,7 @@
         },
         {
           "name": "invert_into",
-          "operation": "ndarray.numpy.invert_into",
+          "operation": "ndarray.numeric.invert_into",
           "c_symbol": "function.invert_into",
           "role": "mutable_method",
           "args": [
@@ -49526,7 +49536,7 @@
         },
         {
           "name": "invert_where_into",
-          "operation": "ndarray.numpy.invert_where_into",
+          "operation": "ndarray.numeric.invert_where_into",
           "c_symbol": "function.invert_where_into",
           "role": "mutable_method",
           "args": [
@@ -49543,7 +49553,7 @@
         },
         {
           "name": "reciprocal_into",
-          "operation": "ndarray.numpy.reciprocal_into",
+          "operation": "ndarray.numeric.reciprocal_into",
           "c_symbol": "function.reciprocal_into",
           "role": "mutable_method",
           "args": [
@@ -49559,7 +49569,7 @@
         },
         {
           "name": "reciprocal_where_into",
-          "operation": "ndarray.numpy.reciprocal_where_into",
+          "operation": "ndarray.numeric.reciprocal_where_into",
           "c_symbol": "function.reciprocal_where_into",
           "role": "mutable_method",
           "args": [
@@ -49576,7 +49586,7 @@
         },
         {
           "name": "invert_at",
-          "operation": "ndarray.numpy.invert_at",
+          "operation": "ndarray.numeric.invert_at",
           "c_symbol": "function.invert_at",
           "role": "mutable_method",
           "args": [
@@ -49592,7 +49602,7 @@
         },
         {
           "name": "add_at",
-          "operation": "ndarray.numpy.add_at",
+          "operation": "ndarray.numeric.add_at",
           "c_symbol": "function.add_at",
           "role": "mutable_method",
           "args": [
@@ -49609,7 +49619,7 @@
         },
         {
           "name": "logical_xor_reduce",
-          "operation": "ndarray.numpy.logical_xor_reduce",
+          "operation": "ndarray.numeric.logical_xor_reduce",
           "c_symbol": "function.logical_xor_reduce",
           "role": "immutable_method",
           "args": [
@@ -49626,7 +49636,7 @@
         },
         {
           "name": "add_reduceat",
-          "operation": "ndarray.numpy.add_reduceat",
+          "operation": "ndarray.numeric.add_reduceat",
           "c_symbol": "function.add_reduceat",
           "role": "immutable_method",
           "args": [
@@ -49643,7 +49653,7 @@
         },
         {
           "name": "add_reduceat_into",
-          "operation": "ndarray.numpy.add_reduceat_into",
+          "operation": "ndarray.numeric.add_reduceat_into",
           "c_symbol": "function.add_reduceat_into",
           "role": "mutable_method",
           "args": [

@@ -404,7 +404,7 @@ fn eig_and_eigvals_cover_stacks_real_complex_dtypes_and_empty_matrices() {
 }
 
 #[test]
-fn eigen_build_regressions_match_numpy_reference_values() {
+fn eigen_build_regressions_match_reference_values() {
     unsafe {
         let source_values = (0..13 * 13)
             .map(|index| c64::new((index % 17) as f64, 0.0))

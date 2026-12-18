@@ -60,7 +60,7 @@ fn integer_signed(dtype_code: i32) -> bool {
 }
 
 #[test]
-fn scalar_math_creation_promotion_and_relations_match_numpy_dtypes() {
+fn scalar_math_creation_promotion_and_relations_match_reference_dtypes() {
     const PROMOTION: [[i32; 14]; 14] = [
         [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
         [2, 2, 3, 2, 2, 2, 2, 2, 2, 3, 3, 13, 13, 3],
@@ -137,7 +137,7 @@ fn scalar_math_creation_promotion_and_relations_match_numpy_dtypes() {
 }
 
 #[test]
-fn scalar_math_negation_subtraction_and_negative_power_match_numpy_errors() {
+fn scalar_math_negation_subtraction_and_negative_power_match_reference_errors() {
     unsafe {
         let boolean = scalar(1, 1.0, 0.0);
         let mut rejected = std::ptr::null_mut();
@@ -203,7 +203,7 @@ fn scalar_math_negation_subtraction_and_negative_power_match_numpy_errors() {
 }
 
 #[test]
-fn scalar_math_floor_divide_and_remainder_match_numpy_sign_and_zero_rules() {
+fn scalar_math_floor_divide_and_remainder_match_reference_sign_and_zero_rules() {
     unsafe {
         for lhs_dtype in [2, 4, 5, 6, 7, 8, 9, 10] {
             for rhs_dtype in [2, 4, 5, 6, 7, 8, 9, 10] {
@@ -288,7 +288,7 @@ fn scalar_math_floor_divide_and_remainder_match_numpy_sign_and_zero_rules() {
 }
 
 #[test]
-fn scalar_math_complex_zero_division_matches_numpy_classification() {
+fn scalar_math_complex_zero_division_matches_reference_classification() {
     unsafe {
         for dtype_code in [12, 13] {
             for (value, expect_infinite) in [
@@ -319,7 +319,7 @@ fn scalar_math_complex_zero_division_matches_numpy_classification() {
 }
 
 #[test]
-fn scalar_math_full_width_shifts_match_numpy_scalar_and_array_rules() {
+fn scalar_math_full_width_shifts_match_reference_scalar_and_array_rules() {
     unsafe {
         for dtype_code in [2, 4, 5, 6, 7, 8, 9, 10] {
             let bits = integer_bits(dtype_code);

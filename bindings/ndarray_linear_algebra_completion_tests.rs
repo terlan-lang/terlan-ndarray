@@ -189,7 +189,7 @@ fn linalg_completion_matches_reference_decompositions_and_tensor_shapes() {
 }
 
 #[test]
-fn numpy_condition_orders_and_singular_inputs_match() {
+fn numeric_condition_orders_and_singular_inputs_match() {
     unsafe {
         let matrix = array(&[1.0, 0.0, 1.0, 0.0, -2.0, 0.0, 0.0, 0.0, 3.0], &[3, 3]);
         for (order, expected) in [
@@ -224,7 +224,7 @@ fn numpy_condition_orders_and_singular_inputs_match() {
 }
 
 #[test]
-fn numpy_matrix_power_preserves_dtypes_and_integer_power_rules() {
+fn numeric_matrix_power_preserves_dtypes_and_integer_power_rules() {
     unsafe {
         let identity = [
             1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0,
@@ -313,7 +313,7 @@ fn numpy_matrix_power_preserves_dtypes_and_integer_power_rules() {
 }
 
 #[test]
-fn numpy_multi_dot_chains_and_vector_endpoints_match() {
+fn numeric_multi_dot_chains_and_vector_endpoints_match() {
     unsafe {
         let matrix = array(&[1.0, 2.0, 3.0, 4.0], &[2, 2]);
         let scale = array(&[2.0, 0.0, 0.0, 2.0], &[2, 2]);
@@ -440,7 +440,7 @@ fn numpy_multi_dot_chains_and_vector_endpoints_match() {
 }
 
 #[test]
-fn numpy_general_norm_orders_axes_keepdims_dtypes_and_empty_inputs_match() {
+fn numeric_general_norm_orders_axes_keepdims_dtypes_and_empty_inputs_match() {
     unsafe {
         let vector = array(&[1.0, 2.0, 3.0, 4.0], &[4]);
         for (kind, order, expected) in [
@@ -726,7 +726,7 @@ fn linalg_completion_rejects_bad_orders_shapes_axes_and_singular_inputs() {
 }
 
 #[test]
-fn tensor_inverse_matches_numpy_shapes_limits_and_tensor_solve_result() {
+fn tensor_inverse_matches_reference_shapes_limits_and_tensor_solve_result() {
     unsafe {
         let mut identity = vec![c64::new(0.0, 0.0); 24 * 24];
         for index in 0..24 {

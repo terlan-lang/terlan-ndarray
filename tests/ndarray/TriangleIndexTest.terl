@@ -1,10 +1,10 @@
 module ndarray.TriangleIndexTest.
 
 import ndarray.Array.{arange, dispose, from_ints, gather_coordinates, live_count, put_coordinates, reshape, to_ints_cast, transpose}.
-import ndarray.Numpy.{TriangleMask, mask_indices, tril_indices, tril_indices_from, triu_indices, triu_indices_from}.
+import ndarray.Numeric.{TriangleMask, mask_indices, tril_indices, tril_indices_from, triu_indices, triu_indices_from}.
 
 @test
-pub lower_triangle_indices_gather_and_assign_like_numpy(): Bool ->
+pub lower_triangle_indices_gather_and_assign_like_reference(): Bool ->
     let matrix_values = arange(1, 17);
     let matrix = reshape(matrix_values, [4, 4]);
     dispose(matrix_values);
@@ -27,7 +27,7 @@ let valid =
 (dispose(rectangular_selected); dispose(rectangular_coordinates); dispose(rectangular_lower); dispose(rectangular); dispose(negative_ten); dispose(offset_coordinates); dispose(offset); dispose(negative_one); dispose(selected); dispose(lower_coordinates); dispose(lower); dispose(matrix); valid and live_count() == 0)))).
 
 @test
-pub upper_mask_defaults_rectangles_and_from_forms_match_numpy(): Bool ->
+pub upper_mask_defaults_rectangles_and_from_forms_match_reference(): Bool ->
     let square_values = arange(0, 16);
     let square = reshape(square_values, [4, 4]);
     dispose(square_values);

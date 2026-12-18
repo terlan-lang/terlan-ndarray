@@ -4,7 +4,7 @@ import ndarray.Array.{dispose, from_ints, live_count, shape, to_ints_cast}.
 import ndarray.Indexing.{pad_constant, pad_constant_values, pad_edge, pad_empty, pad_linear_ramp, pad_maximum, pad_mean, pad_median, pad_minimum, pad_reflect, pad_reflect_odd, pad_symmetric, pad_symmetric_odd, pad_wrap}.
 
 @test
-pub standard_padding_modes_match_numpy(): Bool ->
+pub standard_padding_modes_match_reference(): Bool ->
     let source = from_ints([1, 2, 3], [3]);
     let constant = pad_constant(source, [2], [2], [-1.0], [9.0]);
     let default_constant = pad_constant(source, [1], [1]);
@@ -29,7 +29,7 @@ pub standard_padding_modes_match_numpy(): Bool ->
     valid and live_count() == 0.
 
 @test
-pub ramp_and_odd_reflections_match_numpy(): Bool ->
+pub ramp_and_odd_reflections_match_reference(): Bool ->
     let source = from_ints([1, 2, 3], [3]);
     let odd_reflect = pad_reflect_odd(source, [5], [5]);
     let odd_symmetric = pad_symmetric_odd(source, [5], [5]);
@@ -45,7 +45,7 @@ pub ramp_and_odd_reflections_match_numpy(): Bool ->
     valid and live_count() == 0.
 
 @test
-pub shared_widths_and_exact_constants_match_numpy(): Bool ->
+pub shared_widths_and_exact_constants_match_reference(): Bool ->
     let matrix = from_ints([1, 2, 3, 4], [2, 2]);
     let matrix_edge = pad_edge(matrix, [1], [1]);
     let large_source = from_ints([18_014_398_509_481_987], [1]);
@@ -65,7 +65,7 @@ pub shared_widths_and_exact_constants_match_numpy(): Bool ->
     valid and live_count() == 0.
 
 @test
-pub statistical_padding_defaults_and_clips_match_numpy(): Bool ->
+pub statistical_padding_defaults_and_clips_match_reference(): Bool ->
     let source = from_ints([1, 2, 3], [3]);
     let minimum = pad_minimum(source, [1], [1]);
     let maximum = pad_maximum(source, [1], [1]);

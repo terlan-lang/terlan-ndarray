@@ -1,12 +1,12 @@
 module ndarray.HistogramTest.
 
 import ndarray.Array.{complex_imags, complex_reals, dispose, from_complex, from_floats, from_ints, live_count, shape, to_floats, to_ints}.
-import ndarray.Numpy.{allclose, histogram, histogram2d, histogram2d_edges, histogram2d_range, histogram2d_x_edges, histogram2d_y_edges, histogram_bin_edges, histogram_edges, histogram_estimator, histogram_estimator_range, histogram_range, histogram_weighted_edges, histogramdd_bins, histogramdd_edges, histogramdd_range, histogramdd_weighted_bins}.
+import ndarray.Numeric.{allclose, histogram, histogram2d, histogram2d_edges, histogram2d_range, histogram2d_x_edges, histogram2d_y_edges, histogram_bin_edges, histogram_edges, histogram_estimator, histogram_estimator_range, histogram_range, histogram_weighted_edges, histogramdd_bins, histogramdd_edges, histogramdd_range, histogramdd_weighted_bins}.
 
-import ndarray.Numpy.{HistogramEstimator}.
+import ndarray.Numeric.{HistogramEstimator}.
 
 @test
-pub histogram_counts_edges_density_and_weights_match_numpy(): Bool ->
+pub histogram_counts_edges_density_and_weights_match_reference(): Bool ->
     let values = from_floats([0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0], [10]);
     when {
         [counts, inferred_edges] <- histogram(values, bins = 5)
@@ -53,7 +53,7 @@ let valid =
 (dispose(expected_weighted); dispose(expected_density); dispose(direct_edges); dispose(returned_complex_edges); dispose(complex_counts); dispose(complex_edges); dispose(complex_values); dispose(complex_weights); dispose(weighted_edges); dispose(weighted); dispose(weights); dispose(returned_edges); dispose(density); dispose(edges); dispose(inferred_edges); dispose(counts); dispose(values); valid and live_count() == 0)))))))).
 
 @test
-pub histogram_estimators_empty_constants_small_inputs_and_ranges_match_numpy(): Bool ->
+pub histogram_estimators_empty_constants_small_inputs_and_ranges_match_reference(): Bool ->
     let empty = from_floats([], [0]);
     when {
         [empty_counts, empty_edges] <- histogram_estimator(empty, HistogramEstimator.AUTO)
@@ -97,7 +97,7 @@ pub histogram_estimators_empty_constants_small_inputs_and_ranges_match_numpy(): 
 (dispose(last_edges); dispose(last_bin); dispose(range_edges); dispose(range_counts); dispose(ranged); dispose(small_edges); dispose(small_counts); dispose(small); dispose(constant_edges); dispose(constant_counts); dispose(constant); dispose(empty_edges); dispose(empty_counts); dispose(empty); valid and live_count() == 0))))))))).
 
 @test
-pub histogramdd_lists_ranges_edges_weights_and_density_match_numpy(): Bool ->
+pub histogramdd_lists_ranges_edges_weights_and_density_match_reference(): Bool ->
     let samples =
         from_floats(
             [
@@ -188,7 +188,7 @@ let valid =
 (dispose(expected_density); dispose(shaped_y); dispose(shaped_x); dispose(shaped); dispose(weighted_y); dispose(weighted_x); dispose(weighted); dispose(weights); dispose(uniform_samples); dispose(density_z); dispose(density_y); dispose(density_x); dispose(density); dispose(edge_z); dispose(edge_y); dispose(edge_x); dispose(expected); dispose(z_edges); dispose(y_edges); dispose(x_edges); dispose(counts); dispose(samples); valid and live_count() == 0))))))).
 
 @test
-pub histogram2d_defaults_edges_empty_and_mixed_bins_match_numpy(): Bool ->
+pub histogram2d_defaults_edges_empty_and_mixed_bins_match_reference(): Bool ->
     let diagonal = from_floats([0.0, 1.0, 2.0, 3.0], [4]);
     when {
         [counts, x_edges, y_edges] <- histogram2d(diagonal, diagonal, bins = 4)
@@ -236,7 +236,7 @@ let tenths = from_floats([0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
 (dispose(y_mixed_edges); dispose(y_uniform_edges); dispose(y_mixed); dispose(x_uniform_edges); dispose(x_mixed_edges); dispose(x_mixed); dispose(tenths); dispose(mixed_y); dispose(mixed_x); dispose(empty_y_edges); dispose(empty_x_edges); dispose(empty_counts); dispose(unit_edges); dispose(empty); dispose(expected_counts); dispose(y_edges); dispose(x_edges); dispose(counts); dispose(diagonal); valid and live_count() == 0))))))).
 
 @test
-pub histogram2d_asymmetric_density_ranges_and_outliers_match_numpy(): Bool ->
+pub histogram2d_asymmetric_density_ranges_and_outliers_match_reference(): Bool ->
     let x = from_floats([1.0, 1.0, 2.0, 3.0, 4.0, 4.0, 4.0, 5.0], [8]);
     let y = from_floats([1.0, 3.0, 2.0, 0.0, 1.0, 2.0, 3.0, 4.0], [8]);
     let minima = from_floats([0.0, 0.0], [2]);

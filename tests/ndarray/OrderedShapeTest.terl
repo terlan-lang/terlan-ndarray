@@ -10,7 +10,7 @@ import ndarray.Shape.{flatten_with_order, ravel_with_order}.
  * Verifies explicit C, Fortran, input-compatible, and physical traversal.
  */
 @test
-pub ordered_shape_methods_match_numpy(): Bool ->
+pub ordered_shape_methods_match_reference(): Bool ->
     let matrix = from_ints([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], [4, 3]);
     let reshaped = reshape_with_order(matrix, [3, 4], ArrayOrder.FORTRAN);
     let small = from_ints([0, 1, 2, 3], [2, 2]);

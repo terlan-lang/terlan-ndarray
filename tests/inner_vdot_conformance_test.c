@@ -113,7 +113,7 @@ static void assert_values(TerlanNdArrayHandle array, const int64_t *expected,
   }
 }
 
-static void test_numpy_inner_scalar_vector_and_contiguous_views(void) {
+static void test_numeric_inner_scalar_vector_and_contiguous_views(void) {
   const int64_t matrix_values[] = {1, 2, 3, 4};
   const int64_t rows_values[] = {1, 3, 2, 4};
   const int64_t vector_values[] = {1, 1};
@@ -174,7 +174,7 @@ static void test_numpy_inner_scalar_vector_and_contiguous_views(void) {
   }
 }
 
-static void test_numpy_inner_three_dimensional_dtype_and_shape_contract(void) {
+static void test_numeric_inner_three_dimensional_dtype_and_shape_contract(void) {
   const int64_t expected[] = {
       158, 182, 206, 230, 254, 278, 566, 654, 742,
       830, 918, 1006, 974, 1126, 1278, 1430, 1582, 1734,
@@ -209,7 +209,7 @@ static void test_numpy_inner_three_dimensional_dtype_and_shape_contract(void) {
   }
 }
 
-static void test_numpy_vdot_dtype_order_conjugation_and_strides(void) {
+static void test_numeric_vdot_dtype_order_conjugation_and_strides(void) {
   const int64_t identity[] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
   size_t dtype_index;
   for (dtype_index = 0;
@@ -259,7 +259,7 @@ static void test_numpy_vdot_dtype_order_conjugation_and_strides(void) {
   }
 }
 
-static void test_numpy_vdot_large_uncontiguous_views(void) {
+static void test_numeric_vdot_large_uncontiguous_views(void) {
   const int64_t sizes[] = {2, 1000};
   size_t size_index;
   for (size_index = 0; size_index < 2; ++size_index) {
@@ -305,7 +305,7 @@ static void test_numpy_vdot_large_uncontiguous_views(void) {
   }
 }
 
-static void test_numpy_inner_vdot_rejections_are_atomic(void) {
+static void test_numeric_inner_vdot_rejections_are_atomic(void) {
   TerlanNdArrayHandle pair = numeric_array(
       (const int64_t[]){1, 2}, NULL, 2, (const int64_t[]){2}, 1,
       TERLAN_NDARRAY_DTYPE_FLOAT64);
@@ -329,11 +329,11 @@ static void test_numpy_inner_vdot_rejections_are_atomic(void) {
 }
 
 int main(void) {
-  test_numpy_inner_scalar_vector_and_contiguous_views();
-  test_numpy_inner_three_dimensional_dtype_and_shape_contract();
-  test_numpy_vdot_dtype_order_conjugation_and_strides();
-  test_numpy_vdot_large_uncontiguous_views();
-  test_numpy_inner_vdot_rejections_are_atomic();
+  test_numeric_inner_scalar_vector_and_contiguous_views();
+  test_numeric_inner_three_dimensional_dtype_and_shape_contract();
+  test_numeric_vdot_dtype_order_conjugation_and_strides();
+  test_numeric_vdot_large_uncontiguous_views();
+  test_numeric_inner_vdot_rejections_are_atomic();
   assert(terlan_ndarray_v1_live_count() == 0);
   return 0;
 }

@@ -236,7 +236,7 @@ fn power_distribution_rejects_invalid_domains_without_advancing_stream() {
 }
 
 #[test]
-fn power_distribution_matches_numpy_nan_and_infinite_parameter_semantics() {
+fn power_distribution_matches_reference_nan_and_infinite_parameter_semantics() {
     let dimensions = [8i64];
     let stream = stream(922);
     let mut nan_values = std::ptr::null_mut();

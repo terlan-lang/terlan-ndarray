@@ -363,7 +363,7 @@ fn npy_round_trip_preserves_fortran_order_and_logical_values() {
 }
 
 #[test]
-fn path_save_and_bounded_load_preserve_numpy_files() {
+fn path_save_and_bounded_load_preserve_reference_files() {
     unsafe {
         let source = float_array(&[1.0, -2.0, 3.5, 4.25], &[2, 2]);
         let path = std::env::temp_dir().join(format!(

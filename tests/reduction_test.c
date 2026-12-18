@@ -287,7 +287,7 @@ static void test_nan_infinity_ties_and_correction_are_frozen(void) {
   assert(terlan_ndarray_v1_delete(values) == TERLAN_NDARRAY_OK);
 }
 
-static void test_truth_reductions_match_numpy_dtypes_axes_and_strides(void) {
+static void test_truth_reductions_match_reference_dtypes_axes_and_strides(void) {
   uint8_t false_values[256] = {0};
   uint8_t true_values[256];
   const int64_t vector_shape[] = {256};
@@ -476,7 +476,7 @@ static void test_statistic_keepdims_dtype_and_out_semantics(void) {
   assert(terlan_ndarray_v1_delete(array) == TERLAN_NDARRAY_OK);
 }
 
-static void test_masked_truth_reductions_match_numpy_identities(void) {
+static void test_masked_truth_reductions_match_reference_identities(void) {
   const uint8_t values[] = {1, 0, 1, 0, 0, 0, 1, 1, 1};
   const int64_t shape[] = {3, 3};
   const uint8_t all_full_values[] = {1, 0, 1, 0, 0, 0, 1, 0, 1};
@@ -950,9 +950,9 @@ int main(void) {
   test_empty_identities_and_domains();
   test_axis_and_correction_rejections();
   test_nan_infinity_ties_and_correction_are_frozen();
-  test_truth_reductions_match_numpy_dtypes_axes_and_strides();
+  test_truth_reductions_match_reference_dtypes_axes_and_strides();
   test_statistic_keepdims_dtype_and_out_semantics();
-  test_masked_truth_reductions_match_numpy_identities();
+  test_masked_truth_reductions_match_reference_identities();
   test_masked_statistics_broadcast_and_empty_groups();
   test_statistic_dtype_defaults_and_float16_accumulation();
   test_statistic_correction_and_complex_semantics();

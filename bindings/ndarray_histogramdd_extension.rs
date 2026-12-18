@@ -478,7 +478,7 @@ unsafe fn array_bin_axes(samples_array: Array, bins: Array) -> Result<Vec<Histog
 
 /// Builds an inferred-range multidimensional histogram.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogramdd(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogramdd(
     samples: Array,
     bins: i64,
     density: bool,
@@ -494,7 +494,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogramdd(
 
 /// Builds an inferred-range histogram with per-axis counts.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogramdd_bins_array(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogramdd_bins_array(
     samples: Array,
     bins: Array,
     density: bool,
@@ -510,7 +510,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogramdd_bins_array(
 
 /// Builds an explicit-range histogram with per-axis counts.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogramdd_range_arrays(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogramdd_range_arrays(
     samples: Array,
     bins: Array,
     minima: Array,
@@ -544,7 +544,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogramdd_range_arrays(
 
 /// Builds a histogram from packed explicit edge vectors.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogramdd_edges_packed(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogramdd_edges_packed(
     samples: Array,
     edges: Array,
     offsets: Array,
@@ -566,7 +566,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogramdd_edges_packed(
 
 /// Builds a weighted inferred-range histogram with one shared bin count.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogramdd_weighted(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogramdd_weighted(
     samples: Array,
     weights: Array,
     bins: i64,
@@ -583,7 +583,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogramdd_weighted(
 
 /// Builds a weighted inferred-range histogram with per-axis counts.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogramdd_weighted_bins_array(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogramdd_weighted_bins_array(
     samples: Array,
     weights: Array,
     bins: Array,
@@ -600,7 +600,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogramdd_weighted_bins_array
 
 /// Builds a weighted explicit-range histogram with per-axis counts.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogramdd_weighted_range_arrays(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogramdd_weighted_range_arrays(
     samples: Array,
     weights: Array,
     bins: Array,
@@ -635,7 +635,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogramdd_weighted_range_arra
 
 /// Builds a weighted histogram from packed explicit edge vectors.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogramdd_weighted_edges_packed(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogramdd_weighted_edges_packed(
     samples: Array,
     weights: Array,
     edges: Array,

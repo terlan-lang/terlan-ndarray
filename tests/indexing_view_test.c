@@ -202,7 +202,7 @@ static void test_take_uses_normalized_integer_indices(void) {
   assert(terlan_ndarray_v1_delete(array) == TERLAN_NDARRAY_OK);
 }
 
-static void test_numpy_take_preserves_index_shape_and_stages_outputs(void) {
+static void test_numeric_take_preserves_index_shape_and_stages_outputs(void) {
   const int64_t source_values[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
   const int64_t source_shape[] = {3, 4};
   const int64_t matrix_index_values[] = {0, 2};
@@ -315,7 +315,7 @@ static void test_numpy_take_preserves_index_shape_and_stages_outputs(void) {
   assert(terlan_ndarray_v1_live_count() == 0);
 }
 
-static void test_numpy_take_all_admitted_numeric_dtypes(void) {
+static void test_numeric_take_all_admitted_numeric_dtypes(void) {
   const int64_t values[] = {0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1,
                             0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1};
   const int64_t shape[] = {2, 3, 4};
@@ -420,8 +420,8 @@ int main(void) {
   test_index_slice_reverse_and_permute_views();
   test_scalar_and_empty_index_contracts();
   test_take_uses_normalized_integer_indices();
-  test_numpy_take_preserves_index_shape_and_stages_outputs();
-  test_numpy_take_all_admitted_numeric_dtypes();
+  test_numeric_take_preserves_index_shape_and_stages_outputs();
+  test_numeric_take_all_admitted_numeric_dtypes();
   test_nonzero_coordinate_family();
   return 0;
 }

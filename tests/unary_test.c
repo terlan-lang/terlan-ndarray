@@ -136,7 +136,7 @@ static void test_complex_absolute_conjugate_and_square(void) {
   assert(terlan_ndarray_v1_delete(array) == TERLAN_NDARRAY_OK);
 }
 
-static void test_reciprocal_zero_and_bool_negative_follow_numeric_rules(void) {
+static void test_reciprocal_zero_and_bool_negative_follow_reference_rules(void) {
   const double zero[] = {0.0};
   const uint8_t truth[] = {1};
   TerlanNdArrayHandle array = NULL;
@@ -309,7 +309,7 @@ int main(void) {
   test_real_unary_families();
   test_transcendental_and_non_finite_classification();
   test_complex_absolute_conjugate_and_square();
-  test_reciprocal_zero_and_bool_negative_follow_numeric_rules();
+  test_reciprocal_zero_and_bool_negative_follow_reference_rules();
   test_extended_transcendental_family();
   test_round_decimals_and_output_contracts();
   assert(terlan_ndarray_v1_live_count() == 0);

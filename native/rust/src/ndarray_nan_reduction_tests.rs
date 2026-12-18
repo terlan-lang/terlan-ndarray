@@ -404,7 +404,7 @@ fn nan_reductions_preserve_integer_defaults_and_honor_explicit_dtypes() {
 }
 
 #[test]
-fn nan_reduction_input_dtypes_follow_numpy_precision_rules() {
+fn nan_reduction_input_dtypes_follow_reference_precision_rules() {
     unsafe {
         for input_dtype in [3, 11, 14] {
             let source =

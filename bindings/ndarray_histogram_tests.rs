@@ -58,13 +58,13 @@ unsafe fn selected_bins(values: &[f64], estimator: i64, range: Option<(f64, f64)
 }
 
 #[test]
-fn inferred_edges_ranges_density_weights_and_right_edge_match_numpy() {
+fn inferred_edges_ranges_density_weights_and_right_edge_match_reference() {
     unsafe {
         let values = real(&[0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]);
         let mut output = std::ptr::null_mut();
         let mut length = 0;
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram(values, 5, false, &mut output, &mut length),
+            terlan_ndarray_v1_numeric_histogram(values, 5, false, &mut output, &mut length),
             0
         );
         let (counts, edges) = result(output, length);
@@ -78,7 +78,7 @@ fn inferred_edges_ranges_density_weights_and_right_edge_match_numpy() {
 
         let custom_edges = real(&[0.0, 1.0, 3.0, 6.0, 10.0]);
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_edges(
+            terlan_ndarray_v1_numeric_histogram_edges(
                 values,
                 custom_edges,
                 true,
@@ -98,7 +98,7 @@ fn inferred_edges_ranges_density_weights_and_right_edge_match_numpy() {
         let weighted_values = real(&[0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]);
         let weights = real(&[2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]);
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_weighted_edges(
+            terlan_ndarray_v1_numeric_histogram_weighted_edges(
                 weighted_values,
                 weights,
                 custom_edges,
@@ -114,7 +114,7 @@ fn inferred_edges_ranges_density_weights_and_right_edge_match_numpy() {
 
         let infinite_edges = real(&[0.0, 1.0, 3.0, 6.0, f64::INFINITY]);
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_edges(
+            terlan_ndarray_v1_numeric_histogram_edges(
                 values,
                 infinite_edges,
                 true,
@@ -133,7 +133,7 @@ fn inferred_edges_ranges_density_weights_and_right_edge_match_numpy() {
         let one_bin_values = integer(&[1, 2, 3, 4]);
         let one_bin_edges = integer(&[1, 2]);
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_edges(
+            terlan_ndarray_v1_numeric_histogram_edges(
                 one_bin_values,
                 one_bin_edges,
                 false,
@@ -148,7 +148,7 @@ fn inferred_edges_ranges_density_weights_and_right_edge_match_numpy() {
 
         let edge_case_values = integer(&[337, 404, 739, 806, 1007, 1811, 2012]);
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_range(
+            terlan_ndarray_v1_numeric_histogram_range(
                 edge_case_values,
                 8296,
                 2.0,
@@ -180,7 +180,7 @@ fn inferred_edges_ranges_density_weights_and_right_edge_match_numpy() {
             (integer_weights, 3, true),
         ] {
             assert_eq!(
-                terlan_ndarray_v1_numpy_histogram_weighted_range(
+                terlan_ndarray_v1_numeric_histogram_weighted_range(
                     type_values,
                     weights,
                     4,
@@ -202,7 +202,7 @@ fn inferred_edges_ranges_density_weights_and_right_edge_match_numpy() {
 }
 
 #[test]
-fn estimators_empty_constant_small_and_range_limited_data_match_numpy() {
+fn estimators_empty_constant_small_and_range_limited_data_match_reference() {
     unsafe {
         let empty = real(&[]);
         let constant = real(&[1.0; 100]);
@@ -212,7 +212,7 @@ fn estimators_empty_constant_small_and_range_limited_data_match_numpy() {
         let mut length = 0;
         for estimator in 0..=7 {
             assert_eq!(
-                terlan_ndarray_v1_numpy_histogram_estimator(
+                terlan_ndarray_v1_numeric_histogram_estimator(
                     empty,
                     estimator,
                     false,
@@ -227,7 +227,7 @@ fn estimators_empty_constant_small_and_range_limited_data_match_numpy() {
             delete_arrays(&[counts, edges]);
 
             assert_eq!(
-                terlan_ndarray_v1_numpy_histogram_estimator(
+                terlan_ndarray_v1_numeric_histogram_estimator(
                     constant,
                     estimator,
                     false,
@@ -244,7 +244,7 @@ fn estimators_empty_constant_small_and_range_limited_data_match_numpy() {
         let expected_small_bins = [2usize, 3, 3, 2, 1, 3, 2, 3];
         for (estimator, expected) in expected_small_bins.into_iter().enumerate() {
             assert_eq!(
-                terlan_ndarray_v1_numpy_histogram_estimator(
+                terlan_ndarray_v1_numeric_histogram_estimator(
                     small,
                     estimator as i64,
                     false,
@@ -258,7 +258,7 @@ fn estimators_empty_constant_small_and_range_limited_data_match_numpy() {
             delete_arrays(&[counts, edges]);
         }
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_estimator_range(
+            terlan_ndarray_v1_numeric_histogram_estimator_range(
                 ranged,
                 ESTIMATOR_AUTO,
                 0.0,
@@ -279,7 +279,7 @@ fn estimators_empty_constant_small_and_range_limited_data_match_numpy() {
 }
 
 #[test]
-fn estimator_bin_counts_match_numpy_reference_fixtures() {
+fn estimator_bin_counts_match_reference_fixtures() {
     unsafe {
         let estimators = [
             ESTIMATOR_FD,
@@ -358,7 +358,7 @@ fn estimator_bin_counts_match_numpy_reference_fixtures() {
 }
 
 #[test]
-fn signed_extremes_edge_precision_and_estimator_convergence_match_numpy() {
+fn signed_extremes_edge_precision_and_estimator_convergence_match_reference() {
     unsafe {
         let mut output = std::ptr::null_mut();
         let mut length = 0;
@@ -370,7 +370,7 @@ fn signed_extremes_edge_precision_and_estimator_convergence_match_numpy() {
         ] {
             let values = owned_int_as(&[lower, upper], &[2], dtype_id).unwrap();
             assert_eq!(
-                terlan_ndarray_v1_numpy_histogram(values, 2, false, &mut output, &mut length,),
+                terlan_ndarray_v1_numeric_histogram(values, 2, false, &mut output, &mut length,),
                 0
             );
             let (counts, edges) = result(output, length);
@@ -384,7 +384,7 @@ fn signed_extremes_edge_precision_and_estimator_convergence_match_numpy() {
             let values = owned_real(&[1.0], &[1], dtype_id).unwrap();
             for (lower, upper) in [(1.0 + epsilon, 2.0), (0.0, 1.0 - epsilon)] {
                 assert_eq!(
-                    terlan_ndarray_v1_numpy_histogram_range(
+                    terlan_ndarray_v1_numeric_histogram_range(
                         values,
                         1,
                         lower,
@@ -423,7 +423,7 @@ fn signed_extremes_edge_precision_and_estimator_convergence_match_numpy() {
 }
 
 #[test]
-fn float32_boolean_nan_dtype_and_immutability_regressions_match_numpy() {
+fn float32_boolean_nan_dtype_and_immutability_regressions_match_reference() {
     unsafe {
         let x = owned_real(&[276.318359, -69.593948, 21.329449], &[3], 11).unwrap();
         let y = owned_real(&[5005.689453, 4481.327637, 6010.369629], &[3], 11).unwrap();
@@ -450,7 +450,7 @@ fn float32_boolean_nan_dtype_and_immutability_regressions_match_numpy() {
 
         let booleans = owned_bool(&[1, 1, 0], &[3]).unwrap();
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram(booleans, 10, false, &mut output, &mut length,),
+            terlan_ndarray_v1_numeric_histogram(booleans, 10, false, &mut output, &mut length,),
             0
         );
         let (counts, edges) = result(output, length);
@@ -460,7 +460,7 @@ fn float32_boolean_nan_dtype_and_immutability_regressions_match_numpy() {
 
         let with_nan = real(&[0.0, 1.0, f64::NAN]);
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_estimator(
+            terlan_ndarray_v1_numeric_histogram_estimator(
                 with_nan,
                 ESTIMATOR_AUTO,
                 false,
@@ -470,7 +470,7 @@ fn float32_boolean_nan_dtype_and_immutability_regressions_match_numpy() {
             DOMAIN_ERROR
         );
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_estimator_range(
+            terlan_ndarray_v1_numeric_histogram_estimator_range(
                 with_nan,
                 ESTIMATOR_AUTO,
                 0.0,
@@ -489,7 +489,7 @@ fn float32_boolean_nan_dtype_and_immutability_regressions_match_numpy() {
         let unit_edges = real(&[0.0, 1.0]);
         for (input, expected) in [(with_nan, 2.0), (all_nan, 0.0)] {
             assert_eq!(
-                terlan_ndarray_v1_numpy_histogram_edges(
+                terlan_ndarray_v1_numeric_histogram_edges(
                     input,
                     unit_edges,
                     false,
@@ -505,7 +505,7 @@ fn float32_boolean_nan_dtype_and_immutability_regressions_match_numpy() {
 
         let immutable = real(&[1.3, 2.5, 2.3]);
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_range(
+            terlan_ndarray_v1_numeric_histogram_range(
                 immutable,
                 100,
                 -10.0,
@@ -534,7 +534,7 @@ fn histogram_rejects_bad_edges_ranges_weights_estimators_and_outputs() {
         let mut output = std::ptr::null_mut();
         let mut length = 0;
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_range(
+            terlan_ndarray_v1_numeric_histogram_range(
                 values,
                 0,
                 0.0,
@@ -546,7 +546,7 @@ fn histogram_rejects_bad_edges_ranges_weights_estimators_and_outputs() {
             INVALID_ARGUMENT
         );
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_range(
+            terlan_ndarray_v1_numeric_histogram_range(
                 values,
                 2,
                 f64::NAN,
@@ -558,7 +558,7 @@ fn histogram_rejects_bad_edges_ranges_weights_estimators_and_outputs() {
             INVALID_ARGUMENT
         );
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_range(
+            terlan_ndarray_v1_numeric_histogram_range(
                 values,
                 2,
                 0.0,
@@ -570,7 +570,7 @@ fn histogram_rejects_bad_edges_ranges_weights_estimators_and_outputs() {
             INVALID_ARGUMENT
         );
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_range(
+            terlan_ndarray_v1_numeric_histogram_range(
                 values,
                 2,
                 1.0,
@@ -582,7 +582,7 @@ fn histogram_rejects_bad_edges_ranges_weights_estimators_and_outputs() {
             INVALID_ARGUMENT
         );
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_edges(
+            terlan_ndarray_v1_numeric_histogram_edges(
                 values,
                 reversed,
                 false,
@@ -592,7 +592,7 @@ fn histogram_rejects_bad_edges_ranges_weights_estimators_and_outputs() {
             INVALID_ARGUMENT
         );
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_edges(
+            terlan_ndarray_v1_numeric_histogram_edges(
                 values,
                 matrix_edges,
                 false,
@@ -602,7 +602,7 @@ fn histogram_rejects_bad_edges_ranges_weights_estimators_and_outputs() {
             SHAPE_MISMATCH
         );
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_weighted(
+            terlan_ndarray_v1_numeric_histogram_weighted(
                 values,
                 short_weights,
                 2,
@@ -613,7 +613,7 @@ fn histogram_rejects_bad_edges_ranges_weights_estimators_and_outputs() {
             SHAPE_MISMATCH
         );
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram_estimator(
+            terlan_ndarray_v1_numeric_histogram_estimator(
                 values,
                 99,
                 false,
@@ -623,7 +623,7 @@ fn histogram_rejects_bad_edges_ranges_weights_estimators_and_outputs() {
             INVALID_ARGUMENT
         );
         assert_eq!(
-            terlan_ndarray_v1_numpy_histogram(values, 2, false, std::ptr::null_mut(), &mut length),
+            terlan_ndarray_v1_numeric_histogram(values, 2, false, std::ptr::null_mut(), &mut length),
             INVALID_ARGUMENT
         );
         assert!(output.is_null());

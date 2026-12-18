@@ -621,5 +621,5 @@ pub unsafe extern "C" fn terlan_ndarray_v1_polyconvert(
 mod tests;
 
 #[cfg(test)]
-#[path = "ndarray_polynomial_numpy_tests.rs"]
-mod numpy_tests;
+#[path = "ndarray_polynomial_numeric_tests.rs"]
+mod numeric_tests;

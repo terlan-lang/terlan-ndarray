@@ -372,7 +372,7 @@ unsafe fn estimated_edges(
 
 /// Builds an inferred-range one-dimensional histogram.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogram(
     array: Array,
     bins: i64,
     density: bool,
@@ -402,7 +402,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram(
 
 /// Builds an explicit-range one-dimensional histogram.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_range(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogram_range(
     array: Array,
     bins: i64,
     lower: f64,
@@ -438,7 +438,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_range(
 
 /// Builds an explicit-edge one-dimensional histogram.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_edges(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogram_edges(
     array: Array,
     edges: Array,
     density: bool,
@@ -468,7 +468,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_edges(
 
 /// Builds an inferred-range weighted histogram.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_weighted(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogram_weighted(
     array: Array,
     weights: Array,
     bins: i64,
@@ -499,7 +499,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_weighted(
 
 /// Builds an explicit-range weighted histogram.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_weighted_range(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogram_weighted_range(
     array: Array,
     weights: Array,
     bins: i64,
@@ -536,7 +536,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_weighted_range(
 
 /// Builds an explicit-edge weighted histogram.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_weighted_edges(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogram_weighted_edges(
     array: Array,
     weights: Array,
     edges: Array,
@@ -567,7 +567,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_weighted_edges(
 
 /// Builds an inferred-range estimator-selected histogram.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_estimator(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogram_estimator(
     array: Array,
     estimator: i64,
     density: bool,
@@ -597,7 +597,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_estimator(
 
 /// Builds an explicit-range estimator-selected histogram.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_estimator_range(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogram_estimator_range(
     array: Array,
     estimator: i64,
     lower: f64,
@@ -638,7 +638,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_estimator_range(
 
 /// Returns inferred fixed-count histogram edges without counting samples.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_bin_edges(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogram_bin_edges(
     array: Array,
     bins: i64,
     output: *mut Array,
@@ -670,7 +670,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_bin_edges(
 
 /// Returns estimator-selected histogram edges without counting samples.
 #[no_mangle]
-pub unsafe extern "C" fn terlan_ndarray_v1_numpy_histogram_bin_edges_estimator(
+pub unsafe extern "C" fn terlan_ndarray_v1_numeric_histogram_bin_edges_estimator(
     array: Array,
     estimator: i64,
     output: *mut Array,

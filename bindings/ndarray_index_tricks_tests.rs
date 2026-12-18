@@ -5,8 +5,8 @@ use super::native_support::{
     delete_arrays, dtype, ints, owned_bool, owned_int, owned_int_as, owned_real, shape, Array,
     AXIS_OUT_OF_RANGE, INVALID_ARGUMENT, OK, SHAPE_MISMATCH, SIZE_OVERFLOW, UNSUPPORTED_DTYPE,
 };
-use super::numpy_index_extension::terlan_ndarray_v1_ix;
-use super::numpy_shape_extension::{
+use super::numeric_index_extension::terlan_ndarray_v1_ix;
+use super::numeric_shape_extension::{
     terlan_ndarray_v1_diag_indices, terlan_ndarray_v1_diag_indices_from,
 };
 
@@ -176,7 +176,7 @@ fn ravel_round_trips_every_admitted_signed_and_unsigned_index_dtype() {
 }
 
 #[test]
-fn boolean_ix_and_repeated_inputs_preserve_numpy_open_mesh_shapes() {
+fn boolean_ix_and_repeated_inputs_preserve_reference_open_mesh_shapes() {
     unsafe {
         let mask = owned_bool(&[1, 0, 1, 1], &[4]).unwrap();
         let mut raw = std::ptr::null_mut();

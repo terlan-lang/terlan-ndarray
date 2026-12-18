@@ -1,13 +1,13 @@
 use super::*;
 
 pub(super) fn accepts_chunk_40(operation: &str) -> bool {
-    matches!(operation, "ndarray.numpy.trim_zeros" | "ndarray.numpy.unique" | "ndarray.numpy.invert" | "ndarray.numpy.trunc" | "ndarray.numpy.frombuffer" | "ndarray.numpy.nanargmax" | "ndarray.numpy.nanargmin" | "ndarray.numpy.nancumprod" | "ndarray.numpy.nancumsum" | "ndarray.numpy.nanmedian" | "ndarray.numpy.nanpercentile" | "ndarray.numpy.nanquantile" | "ndarray.numpy.nanquantile_axes" | "ndarray.numpy.nanpercentile_axes" | "ndarray.numpy.nanquantiles" | "ndarray.numpy.nanpercentiles")
+    matches!(operation, "ndarray.numeric.trim_zeros" | "ndarray.numeric.unique" | "ndarray.numeric.invert" | "ndarray.numeric.trunc" | "ndarray.numeric.frombuffer" | "ndarray.numeric.nanargmax" | "ndarray.numeric.nanargmin" | "ndarray.numeric.nancumprod" | "ndarray.numeric.nancumsum" | "ndarray.numeric.nanmedian" | "ndarray.numeric.nanpercentile" | "ndarray.numeric.nanquantile" | "ndarray.numeric.nanquantile_axes" | "ndarray.numeric.nanpercentile_axes" | "ndarray.numeric.nanquantiles" | "ndarray.numeric.nanpercentiles")
 }
 
 impl Worker {
     pub(super) fn execute_chunk_40(&mut self, request: Request) -> String {
         match request.operation.as_str() {
-            "ndarray.numpy.trim_zeros" => {
+            "ndarray.numeric.trim_zeros" => {
                 let [Arg::Handle(array), Arg::Int(mode)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "trim_zeros expects its declared arguments");
                 };
@@ -25,7 +25,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.unique" => {
+            "ndarray.numeric.unique" => {
                 let [Arg::Handle(array)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "unique expects its declared arguments");
                 };
@@ -43,7 +43,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.invert" => {
+            "ndarray.numeric.invert" => {
                 let [Arg::Handle(array)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "invert expects its declared arguments");
                 };
@@ -61,7 +61,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.trunc" => {
+            "ndarray.numeric.trunc" => {
                 let [Arg::Handle(array)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "trunc expects its declared arguments");
                 };
@@ -79,7 +79,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.frombuffer" => {
+            "ndarray.numeric.frombuffer" => {
                 let [Arg::Bytes(bytes)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "frombuffer expects its declared arguments");
                 };
@@ -93,7 +93,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanargmax" => {
+            "ndarray.numeric.nanargmax" => {
                 let [Arg::Handle(array)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanargmax expects its declared arguments");
                 };
@@ -103,7 +103,7 @@ impl Worker {
                 };
                 match value_array.nanargmax() { Ok(value) => format!("ok_int {value}"), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.nanargmin" => {
+            "ndarray.numeric.nanargmin" => {
                 let [Arg::Handle(array)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanargmin expects its declared arguments");
                 };
@@ -113,7 +113,7 @@ impl Worker {
                 };
                 match value_array.nanargmin() { Ok(value) => format!("ok_int {value}"), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.nancumprod" => {
+            "ndarray.numeric.nancumprod" => {
                 let [Arg::Handle(array), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nancumprod expects its declared arguments");
                 };
@@ -131,7 +131,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nancumsum" => {
+            "ndarray.numeric.nancumsum" => {
                 let [Arg::Handle(array), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nancumsum expects its declared arguments");
                 };
@@ -149,7 +149,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanmedian" => {
+            "ndarray.numeric.nanmedian" => {
                 let [Arg::Handle(array)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanmedian expects its declared arguments");
                 };
@@ -167,7 +167,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanpercentile" => {
+            "ndarray.numeric.nanpercentile" => {
                 let [Arg::Handle(array), Arg::Float(percentile)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanpercentile expects its declared arguments");
                 };
@@ -185,7 +185,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanquantile" => {
+            "ndarray.numeric.nanquantile" => {
                 let [Arg::Handle(array), Arg::Float(quantile)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanquantile expects its declared arguments");
                 };
@@ -203,7 +203,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanquantile_axes" => {
+            "ndarray.numeric.nanquantile_axes" => {
                 let [Arg::Handle(array), Arg::Float(quantile), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Int(keep_dims), Arg::Int(interpolation)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanquantile_axes expects its declared arguments");
                 };
@@ -221,7 +221,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanpercentile_axes" => {
+            "ndarray.numeric.nanpercentile_axes" => {
                 let [Arg::Handle(array), Arg::Float(percentile), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Int(keep_dims), Arg::Int(interpolation)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanpercentile_axes expects its declared arguments");
                 };
@@ -239,7 +239,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanquantiles" => {
+            "ndarray.numeric.nanquantiles" => {
                 let [Arg::Handle(array), quantiles @ (Arg::Floats(_) | Arg::EmptyList), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Int(keep_dims), Arg::Int(interpolation)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanquantiles expects its declared arguments");
                 };
@@ -257,7 +257,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.nanpercentiles" => {
+            "ndarray.numeric.nanpercentiles" => {
                 let [Arg::Handle(array), percentiles @ (Arg::Floats(_) | Arg::EmptyList), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Int(keep_dims), Arg::Int(interpolation)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "nanpercentiles expects its declared arguments");
                 };

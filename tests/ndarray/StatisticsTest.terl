@@ -1,10 +1,10 @@
 module ndarray.StatisticsTest.
 
 import ndarray.Array.{dispose, dtype_code, from_bools, from_complex, from_floats, from_floats_as, from_ints, is_nan, live_count, mean, mean_as, mean_into, mean_where, median, percentiles, quantiles, shape, standard_deviation, standard_deviation_as, standard_deviation_into, standard_deviation_where, to_bools, to_floats, to_floats_cast, variance, variance_as, variance_into, variance_where}.
-import ndarray.Numpy.{average, average_weighted, average_weighted_with_sum, average_with_sum, correlation_pair, covariance_analytic_weighted, covariance_frequency_weighted, covariance_pair, covariance_typed, covariance_weighted, median_into, nanmedian_axes, nanmedian_into, nanpercentile_axes, nanpercentiles, percentiles_into}.
+import ndarray.Numeric.{average, average_weighted, average_weighted_with_sum, average_with_sum, correlation_pair, covariance_analytic_weighted, covariance_frequency_weighted, covariance_pair, covariance_typed, covariance_weighted, median_into, nanmedian_axes, nanmedian_into, nanpercentile_axes, nanpercentiles, percentiles_into}.
 
 @test
-pub masked_statistics_broadcast_and_preserve_numpy_shapes(): Bool ->
+pub masked_statistics_broadcast_and_preserve_reference_shapes(): Bool ->
     let source = from_ints([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], [4, 4]);
     let mask =
         from_bools(
@@ -54,7 +54,7 @@ pub masked_statistics_broadcast_and_preserve_numpy_shapes(): Bool ->
     valid and live_count() == 0.
 
 @test
-pub statistic_dtype_out_empty_and_complex_semantics_match_numpy(): Bool ->
+pub statistic_dtype_out_empty_and_complex_semantics_match_reference(): Bool ->
     let source = from_ints([1, 0, 0, 0, 1, 0, 0, 0, 1], [3, 3]);
     let typed_mean = mean_as(source, [1], 0, 11);
     let typed_variance = variance_as(source, [1], 0, 0, 11);
@@ -86,7 +86,7 @@ let valid =
 (dispose(complex_variance); dispose(complex); dispose(deviation_nans); dispose(variance_nans); dispose(mean_nans); dispose(empty_deviation); dispose(empty_variance); dispose(empty_mean); dispose(empty); dispose(destination); dispose(typed_deviation); dispose(typed_variance); dispose(typed_mean); dispose(source); valid and live_count() == 0))).
 
 @test
-pub percentile_sequences_axes_keepdims_and_nan_dispatch_match_numpy(): Bool ->
+pub percentile_sequences_axes_keepdims_and_nan_dispatch_match_reference(): Bool ->
     let matrix = from_floats([0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0], [3, 4]);
     let rows = percentiles(matrix, [25.0, 50.0, 100.0], [1], 0, 0);
     let cube = from_floats([0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0], [2, 2, 2]);
@@ -108,7 +108,7 @@ pub percentile_sequences_axes_keepdims_and_nan_dispatch_match_numpy(): Bool ->
     (dispose(destination); dispose(kept); dispose(skipped); dispose(bounds); dispose(cube); dispose(rows); dispose(matrix); valid and live_count() == 0).
 
 @test
-pub median_axes_empty_and_destination_semantics_match_numpy(): Bool ->
+pub median_axes_empty_and_destination_semantics_match_reference(): Bool ->
     let matrix = from_floats([0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0], [3, 4]);
     let rows = median(matrix, [1], 0);
     let kept = nanmedian_axes(matrix, [0], 1);
@@ -133,7 +133,7 @@ let valid =
 (dispose(empty_nanmedian_nans); dispose(empty_median_nans); dispose(empty_nanmedian); dispose(empty_median); dispose(empty); dispose(destination); dispose(kept); dispose(rows); dispose(matrix); valid and live_count() == 0)).
 
 @test
-pub average_weights_returned_sums_and_dtypes_match_numpy(): Bool ->
+pub average_weights_returned_sums_and_dtypes_match_reference(): Bool ->
     let matrix = from_ints([1, 2, 3, 4, 5, 6], [2, 3]);
     let rows = average(matrix, [1], false);
     let row_weights = from_ints([1, 2], [2]);
@@ -166,7 +166,7 @@ let valid =
 (dispose(wide); dispose(narrow); dispose(float64_weights); dispose(float32_weights); dispose(float32); dispose(row_counts); dispose(unweighted_rows); dispose(row_weight_sums); dispose(weighted_rows); dispose(column_weights); dispose(columns); dispose(row_weights); dispose(rows); dispose(matrix); valid and live_count() == 0))).
 
 @test
-pub covariance_pair_weights_and_dtype_match_numpy(): Bool ->
+pub covariance_pair_weights_and_dtype_match_reference(): Bool ->
     let matrix = from_floats([0.0, 1.0, 2.0, 2.0, 1.0, 0.0], [2, 3]);
     let other = from_floats([0.0, 1.0, 2.0], [1, 3]);
     let frequency = from_ints([1, 4, 1], [3]);

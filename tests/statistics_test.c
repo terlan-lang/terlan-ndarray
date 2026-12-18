@@ -509,7 +509,7 @@ static void test_weighted_covariance_and_correlation(void) {
   assert(terlan_ndarray_v1_delete(array) == 0);
 }
 
-static void test_covariance_numpy_pair_weight_dtype_and_empty_semantics(void) {
+static void test_covariance_numeric_pair_weight_dtype_and_empty_semantics(void) {
   TerlanNdArrayHandle x = floats((double[]){0, 1, 2, 2, 1, 0}, 6,
                                  (int64_t[]){2, 3}, 2);
   TerlanNdArrayHandle y = complex_values(
@@ -603,7 +603,7 @@ static void test_covariance_numpy_pair_weight_dtype_and_empty_semantics(void) {
   assert(terlan_ndarray_v1_delete(x) == 0);
 }
 
-static void test_correlation_numpy_pair_complex_degenerate_and_extreme(void) {
+static void test_correlation_numeric_pair_complex_degenerate_and_extreme(void) {
   TerlanNdArrayHandle x = complex_values(
       (double[]){1, 2, 3, 0, 0, 0}, (double[]){0, 0, 0, 1, 2, 3}, 6,
       (int64_t[]){2, 3}, 2, TERLAN_NDARRAY_DTYPE_COMPLEX128);
@@ -931,8 +931,8 @@ int main(void) {
   test_median_axes_empty_dtype_and_nan_semantics();
   test_nanmedian_large_infinity_and_destination_semantics();
   test_weighted_covariance_and_correlation();
-  test_covariance_numpy_pair_weight_dtype_and_empty_semantics();
-  test_correlation_numpy_pair_complex_degenerate_and_extreme();
+  test_covariance_numeric_pair_weight_dtype_and_empty_semantics();
+  test_correlation_numeric_pair_complex_degenerate_and_extreme();
   test_covariance_rejects_invalid_weights_and_shapes();
   test_average_weights_returned_dtype_and_axes();
   test_nan_reductions_skip_non_finite_missing_values();

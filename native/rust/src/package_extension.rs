@@ -46,16 +46,16 @@ pub use polynomial_extension::*;
 mod polynomial_power_extension;
 pub use polynomial_power_extension::*;
 
-#[path = "ndarray_polynomial_numpy_completion.rs"]
-mod polynomial_numpy_completion;
-pub use polynomial_numpy_completion::*;
+#[path = "ndarray_polynomial_numeric_completion.rs"]
+mod polynomial_numeric_completion;
+pub use polynomial_numeric_completion::*;
 
 #[path = "ndarray_polynomial_basis_support.rs"]
 mod polynomial_basis_support;
 
-#[path = "ndarray_polynomial_basis_numpy_completion.rs"]
-mod polynomial_basis_numpy_completion;
-pub use polynomial_basis_numpy_completion::*;
+#[path = "ndarray_polynomial_basis_numeric_completion.rs"]
+mod polynomial_basis_numeric_completion;
+pub use polynomial_basis_numeric_completion::*;
 
 #[path = "ndarray_polynomial_chebyshev_extension.rs"]
 mod polynomial_chebyshev_extension;
@@ -65,32 +65,32 @@ pub use polynomial_chebyshev_extension::*;
 mod polynomial_legendre_extension;
 pub use polynomial_legendre_extension::*;
 
-#[path = "ndarray_numpy_numeric_extension.rs"]
-mod numpy_numeric_extension;
-pub use numpy_numeric_extension::*;
+#[path = "ndarray_numeric_math_extension.rs"]
+mod numeric_math_extension;
+pub use numeric_math_extension::*;
 
-#[path = "ndarray_numpy_average_extension.rs"]
-mod numpy_average_extension;
-pub use numpy_average_extension::*;
+#[path = "ndarray_numeric_average_extension.rs"]
+mod numeric_average_extension;
+pub use numeric_average_extension::*;
 
 #[path = "ndarray_float_spacing_support.rs"]
 mod float_spacing_support;
 
-#[path = "ndarray_numpy_comparison_extension.rs"]
-mod numpy_comparison_extension;
-pub use numpy_comparison_extension::*;
+#[path = "ndarray_numeric_comparison_extension.rs"]
+mod numeric_comparison_extension;
+pub use numeric_comparison_extension::*;
 
-#[path = "ndarray_numpy_data_extension.rs"]
-mod numpy_data_extension;
-pub use numpy_data_extension::*;
+#[path = "ndarray_numeric_data_extension.rs"]
+mod numeric_data_extension;
+pub use numeric_data_extension::*;
 
 #[path = "ndarray_type_check_extension.rs"]
 mod type_check_extension;
 pub use type_check_extension::*;
 
-#[path = "ndarray_numpy_shape_extension.rs"]
-mod numpy_shape_extension;
-pub use numpy_shape_extension::*;
+#[path = "ndarray_numeric_shape_extension.rs"]
+mod numeric_shape_extension;
+pub use numeric_shape_extension::*;
 
 #[path = "ndarray_creation_sparse_extension.rs"]
 mod creation_sparse_extension;
@@ -144,13 +144,13 @@ mod umath_parity_tests;
 #[path = "ndarray_umath_boundary_tests.rs"]
 mod umath_boundary_tests;
 
-#[path = "ndarray_numpy_block_extension.rs"]
-mod numpy_block_extension;
-pub use numpy_block_extension::*;
+#[path = "ndarray_numeric_block_extension.rs"]
+mod numeric_block_extension;
+pub use numeric_block_extension::*;
 
-#[path = "ndarray_numpy_index_extension.rs"]
-mod numpy_index_extension;
-pub use numpy_index_extension::*;
+#[path = "ndarray_numeric_index_extension.rs"]
+mod numeric_index_extension;
+pub use numeric_index_extension::*;
 
 #[path = "ndarray_index_tricks_extension.rs"]
 mod index_tricks_extension;

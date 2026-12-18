@@ -19,7 +19,7 @@ static void assert_ints(TerlanNdArrayHandle array, const int64_t *expected,
   terlan_ndarray_v1_delete_int_values(values);
 }
 
-static void test_numpy_minmax_scalar_and_axis_contract(void) {
+static void test_numeric_minmax_scalar_and_axis_contract(void) {
   const int64_t scalar_value[] = {1};
   const int64_t matrix_values[] = {1, 2, 3};
   const int64_t scalar_axis[] = {0};
@@ -86,7 +86,7 @@ static void test_numpy_minmax_scalar_and_axis_contract(void) {
   assert(terlan_ndarray_v1_live_count() == 0);
 }
 
-static void test_numpy_bool_sum_and_unaligned_count_nonzero(void) {
+static void test_numeric_bool_sum_and_unaligned_count_nonzero(void) {
   uint8_t ones[101];
   int64_t offset;
   TerlanNdArrayHandle source = NULL;
@@ -164,7 +164,7 @@ static void test_numpy_bool_sum_and_unaligned_count_nonzero(void) {
   assert(terlan_ndarray_v1_live_count() == 0);
 }
 
-static void test_numpy_scalar_conversion_contract(void) {
+static void test_numeric_scalar_conversion_contract(void) {
   const uint8_t false_value[] = {0};
   const uint8_t true_value[] = {1};
   const int64_t integer_values[] = {0, 1, 42};
@@ -243,7 +243,7 @@ static void test_numpy_scalar_conversion_contract(void) {
   assert(terlan_ndarray_v1_live_count() == 0);
 }
 
-static void test_numpy_logical_xor_reduction_contract(void) {
+static void test_numeric_logical_xor_reduction_contract(void) {
   const uint8_t none_values[] = {0, 0, 0, 0};
   const uint8_t some_values[] = {1, 0, 1, 1};
   const uint8_t every_values[] = {1, 1, 1, 1};
@@ -335,7 +335,7 @@ static void assert_scalar_nan(TerlanNdArrayHandle array) {
   assert(isnan(value.real) || isnan(value.imag));
 }
 
-static void test_numpy_minmax_offsets_nan_and_extremes(void) {
+static void test_numeric_minmax_offsets_nan_and_extremes(void) {
   const int32_t dtypes[] = {
       TERLAN_NDARRAY_DTYPE_FLOAT16, TERLAN_NDARRAY_DTYPE_FLOAT32,
       TERLAN_NDARRAY_DTYPE_FLOAT64, TERLAN_NDARRAY_DTYPE_COMPLEX64,
@@ -418,10 +418,10 @@ static void test_numpy_minmax_offsets_nan_and_extremes(void) {
 }
 
 int main(void) {
-  test_numpy_minmax_scalar_and_axis_contract();
-  test_numpy_bool_sum_and_unaligned_count_nonzero();
-  test_numpy_scalar_conversion_contract();
-  test_numpy_logical_xor_reduction_contract();
-  test_numpy_minmax_offsets_nan_and_extremes();
+  test_numeric_minmax_scalar_and_axis_contract();
+  test_numeric_bool_sum_and_unaligned_count_nonzero();
+  test_numeric_scalar_conversion_contract();
+  test_numeric_logical_xor_reduction_contract();
+  test_numeric_minmax_offsets_nan_and_extremes();
   return 0;
 }

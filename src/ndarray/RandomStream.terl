@@ -3,7 +3,7 @@
  */
 module ndarray.RandomStream.
 
-import ndarray.Array.
+import ndarray.Array.{Array, arange, full_int}.
 
 /**
  * Thread-confined ChaCha8 random state advanced explicitly by package operations.

@@ -35,7 +35,7 @@ fn close(actual: &[f64], expected: &[f64], tolerance: f64) {
 }
 
 #[test]
-fn histogram2d_matches_numpy_counts_ranges_edges_density_empty_and_mixed_bins() {
+fn histogram2d_matches_reference_counts_ranges_edges_density_empty_and_mixed_bins() {
     unsafe {
         let x = array(
             &[

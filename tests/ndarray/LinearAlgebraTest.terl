@@ -2,14 +2,14 @@ module ndarray.LinearAlgebraTest.
 
 import ndarray.Array.{dispose, dtype_code, from_complex, from_floats, from_floats_as, from_ints_as, inverse, live_count, shape, solve, to_floats_cast, to_ints_cast, zeros}.
 import ndarray.LinearAlgebra.{HermitianTriangle, NormOrder, QrMode, cholesky, cond, condition, det, eig, eigvals, eigvalsh, lstsq, matrix_power, matrix_rank, multi_dot, multi_dot_into, norm, qr, singular_values, svd, symmetric_eigen}.
-import ndarray.Numpy.{allclose}.
+import ndarray.Numeric.{allclose}.
 import std.core.Float.{abs}.
 
 close(actual: Float, expected: Float): Bool ->
     (actual - expected).abs() < 1e-12.
 
 @test
-pub condition_orders_match_numpy_matrix_norms(): Bool ->
+pub condition_orders_match_reference_matrix_norms(): Bool ->
     let matrix = from_floats([1.0, 0.0, 1.0, 0.0, -2.0, 0.0, 0.0, 0.0, 3.0], [3, 3]);
     let valid =
         close(cond(matrix, 3), 4.0)
@@ -240,7 +240,7 @@ pub stacked_system_operations_preserve_shapes_dtypes_and_broadcast_rhs(): Bool -
     valid and live_count() == 0.
 
 @test
-pub rank_least_squares_and_qr_modes_match_numpy_result_contracts(): Bool ->
+pub rank_least_squares_and_qr_modes_match_reference_result_contracts(): Bool ->
     let stacked = from_floats([1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0], [2, 2, 2]);
     let ranks = matrix_rank(stacked);
     let coefficients = from_floats([1.0, 0.0, 0.0, 1.0], [2, 2]);

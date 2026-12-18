@@ -34,7 +34,7 @@ unsafe fn dispose_output(output: &mut Array) {
 }
 
 #[test]
-fn real_and_imag_preserve_numpy_component_dtypes_and_values() {
+fn real_and_imag_preserve_reference_component_dtypes_and_values() {
     unsafe {
         for dtype_code in [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 14, 3] {
             let source = if dtype_code == 1 {
@@ -47,11 +47,11 @@ fn real_and_imag_preserve_numpy_component_dtypes_and_values() {
             let mut real = std::ptr::null_mut();
             let mut imag = std::ptr::null_mut();
             assert_eq!(
-                super::super::numpy_numeric_extension::terlan_ndarray_v1_real(source, &mut real),
+                super::super::numeric_math_extension::terlan_ndarray_v1_real(source, &mut real),
                 OK
             );
             assert_eq!(
-                super::super::numpy_numeric_extension::terlan_ndarray_v1_imag(source, &mut imag),
+                super::super::numeric_math_extension::terlan_ndarray_v1_imag(source, &mut imag),
                 OK
             );
             assert_eq!(dtype(real).unwrap(), dtype_code);
@@ -72,11 +72,11 @@ fn real_and_imag_preserve_numpy_component_dtypes_and_values() {
             let mut real = std::ptr::null_mut();
             let mut imag = std::ptr::null_mut();
             assert_eq!(
-                super::super::numpy_numeric_extension::terlan_ndarray_v1_real(source, &mut real),
+                super::super::numeric_math_extension::terlan_ndarray_v1_real(source, &mut real),
                 OK
             );
             assert_eq!(
-                super::super::numpy_numeric_extension::terlan_ndarray_v1_imag(source, &mut imag),
+                super::super::numeric_math_extension::terlan_ndarray_v1_imag(source, &mut imag),
                 OK
             );
             assert_eq!(dtype(real).unwrap(), component_dtype);
@@ -163,7 +163,7 @@ fn asfarray_and_nan_to_num_cover_defaults_complex_components_and_atomic_destinat
         ] {
             let mut output = std::ptr::null_mut();
             assert_eq!(
-                super::super::numpy_numeric_extension::terlan_ndarray_v1_asfarray(
+                super::super::numeric_math_extension::terlan_ndarray_v1_asfarray(
                     source,
                     &mut output
                 ),

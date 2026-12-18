@@ -25,7 +25,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_nan_to_num_default(
     };
     let maximum = finite_maximum(dtype);
     unsafe {
-        super::numpy_numeric_extension::terlan_ndarray_v1_nan_to_num(
+        super::numeric_math_extension::terlan_ndarray_v1_nan_to_num(
             array, 0.0, maximum, -maximum, output,
         )
     }
@@ -64,7 +64,7 @@ pub unsafe extern "C" fn terlan_ndarray_v1_nan_to_num_into(
     }
     let mut staged = std::ptr::null_mut();
     let status = unsafe {
-        super::numpy_numeric_extension::terlan_ndarray_v1_nan_to_num(
+        super::numeric_math_extension::terlan_ndarray_v1_nan_to_num(
             array,
             nan,
             positive_infinity,

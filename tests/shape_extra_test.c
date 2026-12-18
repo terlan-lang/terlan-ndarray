@@ -39,7 +39,7 @@ static TerlanNdArrayHandle int_array(const int64_t *values, size_t count,
   return array;
 }
 
-static void test_atleast_rank_promotion_matches_numpy(void) {
+static void test_atleast_rank_promotion_matches_reference(void) {
   TerlanNdArrayHandle scalar = int_array((const int64_t[]){7}, 1, NULL, 0);
   TerlanNdArrayHandle vector =
       int_array((const int64_t[]){1, 2, 3}, 3, (const int64_t[]){3}, 1);
@@ -152,7 +152,7 @@ static void test_flips_rotations_and_rejections(void) {
   assert(terlan_ndarray_v1_live_count() == 0);
 }
 
-static void test_flip_numpy_axes_and_rank_semantics(void) {
+static void test_flip_numeric_axes_and_rank_semantics(void) {
   const int64_t values[] = {0, 1, 2, 3, 4, 5, 6, 7};
   TerlanNdArrayHandle cube =
       int_array(values, 8, (const int64_t[]){2, 2, 2}, 3);
@@ -196,7 +196,7 @@ static void test_flip_numpy_axes_and_rank_semantics(void) {
   assert(terlan_ndarray_v1_live_count() == 0);
 }
 
-static void test_rot90_numpy_turns_axes_and_views(void) {
+static void test_rot90_numeric_turns_axes_and_views(void) {
   const int64_t matrix_values[] = {0, 1, 2, 3, 4, 5};
   const int64_t cube_values[] = {0, 1, 2, 3, 4, 5, 6, 7};
   TerlanNdArrayHandle matrix =
@@ -264,11 +264,11 @@ static void test_rot90_numpy_turns_axes_and_views(void) {
 }
 
 int main(void) {
-  test_atleast_rank_promotion_matches_numpy();
+  test_atleast_rank_promotion_matches_reference();
   test_ravel_and_flatten_use_logical_order();
   test_moveaxis_and_rollaxis_permute_strides();
   test_flips_rotations_and_rejections();
-  test_flip_numpy_axes_and_rank_semantics();
-  test_rot90_numpy_turns_axes_and_views();
+  test_flip_numeric_axes_and_rank_semantics();
+  test_rot90_numeric_turns_axes_and_views();
   return 0;
 }

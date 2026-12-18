@@ -27,7 +27,7 @@ fn handles(arrays: &[Array]) -> Vec<u64> {
 }
 
 #[test]
-fn function_base_reductions_match_numpy_axes_values_and_accumulator_rules() {
+fn function_base_reductions_match_reference_axes_values_and_accumulator_rules() {
     unsafe {
         let values = [3.0, 6.0, 9.0, 4.0, 10.0, 5.0, 8.0, 3.0, 2.0];
         let matrix = owned_real(&values, &[3, 3], 3).unwrap();
@@ -128,7 +128,7 @@ fn function_base_copy_and_chkfinite_preserve_layout_and_reject_nonfinite_values(
         let not_a_number = owned_real(&[1.0, f64::NAN], &[2], 3).unwrap();
         let mut checked = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_numeric_extension::terlan_ndarray_v1_asarray_chkfinite(
+            super::numeric_math_extension::terlan_ndarray_v1_asarray_chkfinite(
                 finite,
                 &mut checked,
             ),
@@ -138,7 +138,7 @@ fn function_base_copy_and_chkfinite_preserve_layout_and_reject_nonfinite_values(
         assert_eq!(floats(checked, false).unwrap(), [1.0, 2.0, 3.0]);
         let mut ordered = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_numeric_extension::terlan_ndarray_v1_asarray_chkfinite_as(
+            super::numeric_math_extension::terlan_ndarray_v1_asarray_chkfinite_as(
                 source,
                 3,
                 1,
@@ -149,14 +149,14 @@ fn function_base_copy_and_chkfinite_preserve_layout_and_reject_nonfinite_values(
         assert_eq!(dtype(ordered).unwrap(), 3);
         assert_eq!(contiguous_flags(ordered), (false, true));
         assert_eq!(
-            super::numpy_numeric_extension::terlan_ndarray_v1_asarray_chkfinite(
+            super::numeric_math_extension::terlan_ndarray_v1_asarray_chkfinite(
                 infinity,
                 &mut std::ptr::null_mut(),
             ),
             DOMAIN_ERROR
         );
         assert_eq!(
-            super::numpy_numeric_extension::terlan_ndarray_v1_asarray_chkfinite(
+            super::numeric_math_extension::terlan_ndarray_v1_asarray_chkfinite(
                 not_a_number,
                 &mut std::ptr::null_mut(),
             ),
@@ -191,7 +191,7 @@ fn function_base_select_broadcasts_promotes_and_accepts_many_conditions() {
         let choice_handles = handles(&[first, second, third]);
         let mut selected = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_select(
+            super::numeric_index_extension::terlan_ndarray_v1_select(
                 condition_handles.as_ptr(),
                 3,
                 choice_handles.as_ptr(),
@@ -211,7 +211,7 @@ fn function_base_select_broadcasts_promotes_and_accepts_many_conditions() {
         let int8_choices = handles(&[int8_first, int8_second, int8_third]);
         let mut selected_int8 = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_select(
+            super::numeric_index_extension::terlan_ndarray_v1_select(
                 condition_handles.as_ptr(),
                 3,
                 int8_choices.as_ptr(),
@@ -228,7 +228,7 @@ fn function_base_select_broadcasts_promotes_and_accepts_many_conditions() {
             super::native_support::owned_complex(&[Complex64::new(0.0, 1.0)], &[], 13).unwrap();
         let mut selected_complex = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_select(
+            super::numeric_index_extension::terlan_ndarray_v1_select(
                 condition_handles.as_ptr(),
                 3,
                 choice_handles.as_ptr(),
@@ -258,7 +258,7 @@ fn function_base_select_broadcasts_promotes_and_accepts_many_conditions() {
         let broadcast_choices = handles(&[scalar_choice, matrix_choice]);
         let mut broadcast = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_select(
+            super::numeric_index_extension::terlan_ndarray_v1_select(
                 broadcast_conditions.as_ptr(),
                 2,
                 broadcast_choices.as_ptr(),
@@ -277,7 +277,7 @@ fn function_base_select_broadcasts_promotes_and_accepts_many_conditions() {
         let choice_handles = handles(&hundred_choices);
         let mut many = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_select(
+            super::numeric_index_extension::terlan_ndarray_v1_select(
                 condition_handles.as_ptr(),
                 100,
                 choice_handles.as_ptr(),
@@ -292,7 +292,7 @@ fn function_base_select_broadcasts_promotes_and_accepts_many_conditions() {
         let one_choice = handles(&[second]);
         let mut rejected = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_select(
+            super::numeric_index_extension::terlan_ndarray_v1_select(
                 non_bool_conditions.as_ptr(),
                 1,
                 one_choice.as_ptr(),
@@ -304,7 +304,7 @@ fn function_base_select_broadcasts_promotes_and_accepts_many_conditions() {
         );
         assert!(rejected.is_null());
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_select(
+            super::numeric_index_extension::terlan_ndarray_v1_select(
                 std::ptr::null(),
                 0,
                 std::ptr::null(),
@@ -390,7 +390,7 @@ fn function_base_trim_zeros_handles_full_width_unsigned_values_exactly() {
             let source = owned_uint(&[0, value, 0], &[3]).unwrap();
             let mut trimmed = std::ptr::null_mut();
             assert_eq!(
-                super::numpy_numeric_extension::terlan_ndarray_v1_trim_zeros(
+                super::numeric_math_extension::terlan_ndarray_v1_trim_zeros(
                     source,
                     2,
                     &mut trimmed,
@@ -411,7 +411,7 @@ fn function_base_delete_supports_axes_masks_duplicates_and_order_preservation() 
         let vector = owned_int(&[0, 1, 2, 3, 4], &[5]).unwrap();
         let mut indexed = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_shape_extension::terlan_ndarray_v1_delete_indexes_axis(
+            super::numeric_shape_extension::terlan_ndarray_v1_delete_indexes_axis(
                 vector,
                 [0_i64, -4, 2, 2].as_ptr(),
                 4,
@@ -425,7 +425,7 @@ fn function_base_delete_supports_axes_masks_duplicates_and_order_preservation() 
         let remove = owned_bool(&[1, 0, 0, 1, 0], &[5]).unwrap();
         let mut masked = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_shape_extension::terlan_ndarray_v1_delete_mask_axis(
+            super::numeric_shape_extension::terlan_ndarray_v1_delete_mask_axis(
                 vector,
                 remove,
                 0,
@@ -438,7 +438,7 @@ fn function_base_delete_supports_axes_masks_duplicates_and_order_preservation() 
         let cube = owned_int(&(0..10).collect::<Vec<_>>(), &[1, 5, 2]).unwrap();
         let mut axis_deleted = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_shape_extension::terlan_ndarray_v1_delete_indexes_axis(
+            super::numeric_shape_extension::terlan_ndarray_v1_delete_indexes_axis(
                 cube,
                 [0_i64, 2].as_ptr(),
                 2,
@@ -458,7 +458,7 @@ fn function_base_delete_supports_axes_masks_duplicates_and_order_preservation() 
             OK
         );
         assert_eq!(
-            super::numpy_shape_extension::terlan_ndarray_v1_delete_indexes_axis(
+            super::numeric_shape_extension::terlan_ndarray_v1_delete_indexes_axis(
                 fortran,
                 std::ptr::null(),
                 0,
@@ -474,7 +474,7 @@ fn function_base_delete_supports_axes_masks_duplicates_and_order_preservation() 
         let scalar_mask = owned_bool(&[1], &[]).unwrap();
         let mut rejected = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_shape_extension::terlan_ndarray_v1_delete_indexes_axis(
+            super::numeric_shape_extension::terlan_ndarray_v1_delete_indexes_axis(
                 scalar,
                 std::ptr::null(),
                 0,
@@ -484,7 +484,7 @@ fn function_base_delete_supports_axes_masks_duplicates_and_order_preservation() 
             super::native_support::AXIS_OUT_OF_RANGE
         );
         assert_eq!(
-            super::numpy_shape_extension::terlan_ndarray_v1_delete_mask_axis(
+            super::numeric_shape_extension::terlan_ndarray_v1_delete_mask_axis(
                 vector,
                 short_mask,
                 0,
@@ -493,7 +493,7 @@ fn function_base_delete_supports_axes_masks_duplicates_and_order_preservation() 
             super::native_support::SHAPE_MISMATCH
         );
         assert_eq!(
-            super::numpy_shape_extension::terlan_ndarray_v1_delete_mask_axis(
+            super::numeric_shape_extension::terlan_ndarray_v1_delete_mask_axis(
                 vector,
                 scalar_mask,
                 0,
@@ -531,17 +531,17 @@ fn function_base_insert_supports_scalar_list_axis_and_stable_index_semantics() {
         let mut repeated = std::ptr::null_mut();
         let mut scalar_sequence = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_insert(vector, 0, one, &mut front,),
+            super::numeric_index_extension::terlan_ndarray_v1_insert(vector, 0, one, &mut front,),
             OK
         );
         assert_eq!(ints(front).unwrap(), [1, 1, 2, 3]);
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_insert(vector, 3, one, &mut end,),
+            super::numeric_index_extension::terlan_ndarray_v1_insert(vector, 3, one, &mut end,),
             OK
         );
         assert_eq!(ints(end).unwrap(), [1, 2, 3, 1]);
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_insert_indexes(
+            super::numeric_index_extension::terlan_ndarray_v1_insert_indexes(
                 vector,
                 [1_i64, 1, 1].as_ptr(),
                 3,
@@ -552,7 +552,7 @@ fn function_base_insert_supports_scalar_list_axis_and_stable_index_semantics() {
         );
         assert_eq!(ints(repeated).unwrap(), [1, 1, 2, 3, 2, 3]);
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_insert(
+            super::numeric_index_extension::terlan_ndarray_v1_insert(
                 vector,
                 1,
                 sequence,
@@ -566,7 +566,7 @@ fn function_base_insert_supports_scalar_list_axis_and_stable_index_semantics() {
         let indexes = [1_i64, -1, 3];
         let mut scalar_broadcast = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_insert_indexes(
+            super::numeric_index_extension::terlan_ndarray_v1_insert_indexes(
                 vector,
                 indexes.as_ptr(),
                 indexes.len() as i64,
@@ -581,7 +581,7 @@ fn function_base_insert_supports_scalar_list_axis_and_stable_index_semantics() {
         let replacement = owned_int(&[7, 8, 9], &[3]).unwrap();
         let mut reordered = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_insert_indexes(
+            super::numeric_index_extension::terlan_ndarray_v1_insert_indexes(
                 vector,
                 [-1_i64, 1, 3].as_ptr(),
                 3,
@@ -600,7 +600,7 @@ fn function_base_insert_supports_scalar_list_axis_and_stable_index_semantics() {
         let mut scalar_columns = std::ptr::null_mut();
         let mut list_columns = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_insert_scalar_axis(
+            super::numeric_index_extension::terlan_ndarray_v1_insert_scalar_axis(
                 matrix,
                 1,
                 row_values,
@@ -612,7 +612,7 @@ fn function_base_insert_supports_scalar_list_axis_and_stable_index_semantics() {
         assert_eq!(shape(scalar_row).unwrap(), [3, 3]);
         assert_eq!(ints(scalar_row).unwrap(), [1, 1, 1, 2, 2, 2, 3, 3, 3]);
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_insert_indexes_axis(
+            super::numeric_index_extension::terlan_ndarray_v1_insert_indexes_axis(
                 matrix,
                 [1_i64].as_ptr(),
                 1,
@@ -624,7 +624,7 @@ fn function_base_insert_supports_scalar_list_axis_and_stable_index_semantics() {
         );
         assert_eq!(ints(list_column).unwrap(), ints(scalar_row).unwrap());
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_insert_scalar_axis(
+            super::numeric_index_extension::terlan_ndarray_v1_insert_scalar_axis(
                 matrix,
                 1,
                 column_values,
@@ -635,7 +635,7 @@ fn function_base_insert_supports_scalar_list_axis_and_stable_index_semantics() {
         );
         assert_eq!(shape(scalar_columns).unwrap(), [3, 5]);
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_insert_indexes_axis(
+            super::numeric_index_extension::terlan_ndarray_v1_insert_indexes_axis(
                 matrix,
                 [1_i64].as_ptr(),
                 1,
@@ -650,7 +650,7 @@ fn function_base_insert_supports_scalar_list_axis_and_stable_index_semantics() {
         let scalar = owned_int(&[1], &[]).unwrap();
         let mut rejected = std::ptr::null_mut();
         assert_eq!(
-            super::numpy_index_extension::terlan_ndarray_v1_insert_indexes_axis(
+            super::numeric_index_extension::terlan_ndarray_v1_insert_indexes_axis(
                 scalar,
                 std::ptr::null(),
                 0,

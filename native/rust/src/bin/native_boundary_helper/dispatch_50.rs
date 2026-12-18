@@ -1,13 +1,13 @@
 use super::*;
 
 pub(super) fn accepts_chunk_50(operation: &str) -> bool {
-    matches!(operation, "ndarray.numpy.add_at" | "ndarray.numpy.logical_xor_reduce" | "ndarray.numpy.add_reduceat" | "ndarray.numpy.add_reduceat_into")
+    matches!(operation, "ndarray.numeric.add_at" | "ndarray.numeric.logical_xor_reduce" | "ndarray.numeric.add_reduceat" | "ndarray.numeric.add_reduceat_into")
 }
 
 impl Worker {
     pub(super) fn execute_chunk_50(&mut self, request: Request) -> String {
         match request.operation.as_str() {
-            "ndarray.numpy.add_at" => {
+            "ndarray.numeric.add_at" => {
                 let [Arg::Handle(array), Arg::Handle(indexes), Arg::Handle(values)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "add_at expects its declared arguments");
                 };
@@ -44,7 +44,7 @@ impl Worker {
                 };
                 match value_array.add_at(value_indexes, value_values) { Ok(()) => "ok_unit".to_string(), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.logical_xor_reduce" => {
+            "ndarray.numeric.logical_xor_reduce" => {
                 let [Arg::Handle(array), axes @ (Arg::Ints(_) | Arg::EmptyList), Arg::Int(keep_dims)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "logical_xor_reduce expects its declared arguments");
                 };
@@ -62,7 +62,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.add_reduceat" => {
+            "ndarray.numeric.add_reduceat" => {
                 let [Arg::Handle(array), Arg::Handle(indexes), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "add_reduceat expects its declared arguments");
                 };
@@ -84,7 +84,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.add_reduceat_into" => {
+            "ndarray.numeric.add_reduceat_into" => {
                 let [Arg::Handle(destination), Arg::Handle(array), Arg::Handle(indexes), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "add_reduceat_into expects its declared arguments");
                 };

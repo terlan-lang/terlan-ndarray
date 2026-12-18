@@ -1,7 +1,7 @@
 module ndarray.StrideTricksTest.
 
 import ndarray.Array.{dispose, from_ints, live_count, shape, strides, to_ints}.
-import ndarray.Numpy.{as_strided, sliding_window_view}.
+import ndarray.Numeric.{as_strided, sliding_window_view}.
 
 @test
 pub explicit_strides_create_checked_shared_numeric_views(): Bool ->

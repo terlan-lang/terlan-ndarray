@@ -1,10 +1,10 @@
 module ndarray.SortingTest.
 
 import ndarray.Array.{argpartition, argpartition_flat, argsort, argsort_flat, complex_imags, complex_reals, dispose, from_complex, from_ints, from_ints_as, live_count, partition, partition_flat, partition_inplace, searchsorted, searchsorted_with_sorter, shape, slice_axis, sort, sort_flat, sort_inplace, to_ints, to_ints_cast}.
-import ndarray.Numpy.{lexsort}.
+import ndarray.Numeric.{lexsort}.
 
 @test
-pub sorting_defaults_axes_flattening_and_inplace_match_numpy(): Bool ->
+pub sorting_defaults_axes_flattening_and_inplace_match_reference(): Bool ->
     let array = from_ints([3, 2, 1, 0], [2, 2]);
     let default_sorted = sort(array);
     let first_axis = sort(array, 0);
@@ -44,7 +44,7 @@ pub sorting_preserves_empty_shapes_and_orders_complex_values(): Bool ->
     valid and live_count() == 0.
 
 @test
-pub partition_scalar_sequence_flattening_and_mutation_match_numpy(): Bool ->
+pub partition_scalar_sequence_flattening_and_mutation_match_reference(): Bool ->
     let array = from_ints([6, 1, 5, 2, 4, 3], [2, 3]);
     let kth_storage = from_ints_as([0, 99, -1, 99, 1, 99], [6], 5);
     let kths = slice_axis(kth_storage, 0, 0, 6, 2);

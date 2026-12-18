@@ -30,7 +30,7 @@ static void assert_shape(TerlanNdArrayHandle array, const int64_t *expected,
   }
 }
 
-static void test_numpy_argmin_argmax_cover_every_axis(void) {
+static void test_numeric_argmin_argmax_cover_every_axis(void) {
   const int64_t values[] = {4, 9, 2, 8, 5, 7, 6, 1, 3, 0, 5, 10};
   const int64_t shape[] = {2, 3, 2};
   const int64_t expected_minimums[][6] = {
@@ -94,7 +94,7 @@ static void test_numpy_argmin_argmax_cover_every_axis(void) {
   assert(terlan_ndarray_v1_delete(source) == TERLAN_NDARRAY_OK);
 }
 
-static void test_numpy_argmin_argmax_numeric_combinations(void) {
+static void test_numeric_argmin_argmax_numeric_combinations(void) {
   const double non_finite[] = {0.0, 1.0, NAN, 3.0, NAN};
   const double complex_real[] = {1.0, 0.0, 1.0};
   const double complex_imag[] = {0.0, 2.0, 1.0};
@@ -157,7 +157,7 @@ static void test_numpy_argmin_argmax_numeric_combinations(void) {
   assert(terlan_ndarray_v1_delete(source) == TERLAN_NDARRAY_OK);
 }
 
-static void test_numpy_argmin_signed_integer_minima(void) {
+static void test_numeric_argmin_signed_integer_minima(void) {
   const int32_t dtypes[] = {
       TERLAN_NDARRAY_DTYPE_INT8,
       TERLAN_NDARRAY_DTYPE_INT16,
@@ -182,7 +182,7 @@ static void test_numpy_argmin_signed_integer_minima(void) {
   }
 }
 
-static void test_numpy_argument_reduction_destinations_are_exact_and_atomic(
+static void test_numeric_argument_reduction_destinations_are_exact_and_atomic(
     void) {
   const int64_t values[] = {4, 1, 3, 0, 7, 2};
   const int64_t axis[] = {1};
@@ -231,10 +231,10 @@ static void test_numpy_argument_reduction_destinations_are_exact_and_atomic(
 }
 
 int main(void) {
-  test_numpy_argmin_argmax_cover_every_axis();
-  test_numpy_argmin_argmax_numeric_combinations();
-  test_numpy_argmin_signed_integer_minima();
-  test_numpy_argument_reduction_destinations_are_exact_and_atomic();
+  test_numeric_argmin_argmax_cover_every_axis();
+  test_numeric_argmin_argmax_numeric_combinations();
+  test_numeric_argmin_signed_integer_minima();
+  test_numeric_argument_reduction_destinations_are_exact_and_atomic();
   assert(terlan_ndarray_v1_live_count() == 0);
   return 0;
 }

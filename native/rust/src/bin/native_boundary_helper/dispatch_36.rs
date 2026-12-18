@@ -1,7 +1,7 @@
 use super::*;
 
 pub(super) fn accepts_chunk_36(operation: &str) -> bool {
-    matches!(operation, "ndarray.array.leggrid3d" | "ndarray.array.legvander" | "ndarray.array.legvander2d" | "ndarray.array.legvander3d" | "ndarray.array.leggauss" | "ndarray.array.legweight" | "ndarray.array.legder_axis" | "ndarray.array.legint_axis" | "ndarray.array.legval_tensor" | "ndarray.array.legfit_degrees" | "ndarray.array.legfit_weighted_degrees" | "ndarray.numpy.lexsort" | "ndarray.numpy.allclose" | "ndarray.numpy.isclose" | "ndarray.numpy.angle" | "ndarray.numpy.array_equal")
+    matches!(operation, "ndarray.array.leggrid3d" | "ndarray.array.legvander" | "ndarray.array.legvander2d" | "ndarray.array.legvander3d" | "ndarray.array.leggauss" | "ndarray.array.legweight" | "ndarray.array.legder_axis" | "ndarray.array.legint_axis" | "ndarray.array.legval_tensor" | "ndarray.array.legfit_degrees" | "ndarray.array.legfit_weighted_degrees" | "ndarray.numeric.lexsort" | "ndarray.numeric.allclose" | "ndarray.numeric.isclose" | "ndarray.numeric.angle" | "ndarray.numeric.array_equal")
 }
 
 impl Worker {
@@ -253,7 +253,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.lexsort" => {
+            "ndarray.numeric.lexsort" => {
                 let [Arg::Handle(keys), Arg::Int(axis)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "lexsort expects its declared arguments");
                 };
@@ -271,7 +271,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.allclose" => {
+            "ndarray.numeric.allclose" => {
                 let [Arg::Handle(lhs), Arg::Handle(rhs), Arg::Float(relative_tolerance), Arg::Float(absolute_tolerance), Arg::Bool(equal_nan)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "allclose expects its declared arguments");
                 };
@@ -285,7 +285,7 @@ impl Worker {
                 };
                 match value_lhs.allclose(value_rhs, *relative_tolerance, *absolute_tolerance, *equal_nan) { Ok(value) => format!("ok_bool {value}"), Err(error) => native_error(&error) }
             }
-            "ndarray.numpy.isclose" => {
+            "ndarray.numeric.isclose" => {
                 let [Arg::Handle(lhs), Arg::Handle(rhs), Arg::Float(relative_tolerance), Arg::Float(absolute_tolerance), Arg::Bool(equal_nan)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "isclose expects its declared arguments");
                 };
@@ -307,7 +307,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.angle" => {
+            "ndarray.numeric.angle" => {
                 let [Arg::Handle(array), Arg::Bool(degrees)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "angle expects its declared arguments");
                 };
@@ -325,7 +325,7 @@ impl Worker {
                 };
                 format!("ok_handle {} {id} {generation} {}", STANDARD.encode(self.owner.as_bytes()), STANDARD.encode("ndarray.Array.Array"))
             }
-            "ndarray.numpy.array_equal" => {
+            "ndarray.numeric.array_equal" => {
                 let [Arg::Handle(lhs), Arg::Handle(rhs)] = request.args.as_slice() else {
                     return protocol_error("invalid_arguments", "array_equal expects its declared arguments");
                 };

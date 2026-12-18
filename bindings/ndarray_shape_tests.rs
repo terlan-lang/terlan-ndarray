@@ -234,7 +234,7 @@ fn shape_composition_rejects_empty_handles_and_malformed_specs() {
 }
 
 #[test]
-fn concatenate_and_stack_match_numpy_copy_axis_shape_and_empty_rules() {
+fn concatenate_and_stack_match_reference_copy_axis_shape_and_empty_rules() {
     unsafe {
         let vector = fixture(&[1.0, 2.0], &[2], 3);
         let vector_two = fixture(&[3.0, 4.0], &[2], 3);
@@ -364,7 +364,7 @@ fn concatenate_and_stack_match_numpy_copy_axis_shape_and_empty_rules() {
 }
 
 #[test]
-fn concatenate_flat_matches_numpy_axis_none_and_large_input_rules() {
+fn concatenate_flat_matches_reference_axis_none_and_large_input_rules() {
     unsafe {
         let matrix = fixture(&[1.0, 2.0, 3.0, 4.0], &[2, 2], 6);
         let vector = fixture(&[5.0, 6.0], &[2], 6);
@@ -477,7 +477,7 @@ fn concatenate_dtype_and_destination_paths_are_exact_atomic_and_alias_safe() {
 }
 
 #[test]
-fn integer_split_families_match_numpy_uneven_and_boundary_rules() {
+fn integer_split_families_match_reference_uneven_and_boundary_rules() {
     unsafe {
         let source = fixture(&(0..10).map(f64::from).collect::<Vec<_>>(), &[10], 3);
         for sections in 1_i64..=11 {
@@ -728,7 +728,7 @@ fn along_axis_operations_broadcast_alias_and_fail_atomically() {
 }
 
 #[test]
-fn expand_dims_accepts_numpy_final_position_axis_lists() {
+fn expand_dims_accepts_numeric_final_position_axis_lists() {
     unsafe {
         let source = fixture(&(0..27).map(f64::from).collect::<Vec<_>>(), &[3, 3, 3], 3);
         let cases: &[(&[i64], &[i64])] = &[
@@ -828,7 +828,7 @@ fn squeeze_removes_selected_or_all_singleton_dimensions() {
 }
 
 #[test]
-fn tile_matches_numpy_rank_promotion_empty_and_copy_rules() {
+fn tile_matches_reference_rank_promotion_empty_and_copy_rules() {
     unsafe {
         let vector = fixture(&[0.0, 1.0, 2.0], &[3], 3);
         let matrix = fixture(&[1.0, 2.0, 3.0, 4.0], &[2, 2], 3);

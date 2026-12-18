@@ -2,7 +2,7 @@ module ndarray.CreationTest.
 
 import ndarray.Array.{ArrayOrder, dispose, dtype_code, from_complex, from_floats, from_ints, live_count, shape, strides, to_floats, to_ints_cast}.
 import ndarray.Creation.{eye, geomspace_arrays, linspace_with_step, logspace_arrays}.
-import ndarray.Numpy.{allclose, diag, full_from}.
+import ndarray.Numeric.{allclose, diag, full_from}.
 
 @test
 pub linspace_spacing_wrapper_owns_samples_and_step(): Bool ->
@@ -70,7 +70,7 @@ pub logarithmic_spaces_broadcast_axis_and_complex_values(): Bool ->
     valid and live_count() == 0.
 
 @test
-pub eye_defaults_rectangles_diagonals_dtypes_and_orders_match_numpy(): Bool ->
+pub eye_defaults_rectangles_diagonals_dtypes_and_orders_match_reference(): Bool ->
     let square = eye(3);
     let rectangular = eye(3, columns = 4, diagonal = 2, dtype = 1);
     let column_major = eye(4, columns = 3, diagonal = -1, dtype = 2, order = ArrayOrder.FORTRAN);

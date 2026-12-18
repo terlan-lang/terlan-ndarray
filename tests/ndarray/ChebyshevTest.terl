@@ -2,10 +2,10 @@ module ndarray.ChebyshevTest.
 
 import ndarray.Array.{dispose, from_floats, from_ints, live_count, shape}.
 import ndarray.Chebyshev.{chebder, chebfit, chebint, chebval}.
-import ndarray.Numpy.{allclose}.
+import ndarray.Numeric.{allclose}.
 
 @test
-pub calculus_matches_numpy_axis_scaling_and_bound_semantics(): Bool ->
+pub calculus_matches_reference_axis_scaling_and_bound_semantics(): Bool ->
     let coefficients = from_floats([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0], [3, 4]);
     let constants = from_floats([3.0], [1]);
     let derivative = chebder(coefficients, 1, 0.5, 1);
@@ -46,7 +46,7 @@ pub calculus_matches_numpy_axis_scaling_and_bound_semantics(): Bool ->
     valid and live_count() == 0.
 
 @test
-pub tensor_evaluation_and_selected_weighted_fitting_match_numpy(): Bool ->
+pub tensor_evaluation_and_selected_weighted_fitting_match_reference(): Bool ->
     let evaluation_coordinates = from_floats([0.0, 0.5], [2]);
     let evaluation_coefficients = from_floats([1.0, 2.0, 3.0, 4.0, 5.0, 6.0], [3, 2]);
     let tensor = chebval(evaluation_coordinates, evaluation_coefficients, true);
