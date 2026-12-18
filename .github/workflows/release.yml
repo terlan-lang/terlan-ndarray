@@ -27,9 +27,10 @@ jobs:
           path: terlan
 
       - name: Build compiler
+        working-directory: terlan
         run: >-
-          cargo build --manifest-path terlan/Cargo.toml -p terlan
-          --bin terlc --bin terlan-vm
+          cargo build --locked -p terlan
+          --bin terlc --bin terlan-vm --bin terlan-native-worker
 
       - name: Verify native build tools
         run: command -v cc && command -v curl && command -v make && command -v pkg-config
